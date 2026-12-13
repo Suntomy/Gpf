@@ -1,0 +1,46 @@
+# GLOBAL PILGRIM — Static Web Platform Build
+
+## 0. Foundation
+- [x] Inspect uploaded owner assets (banner + ID card) and extract branding
+- [x] Create project scaffold `global-pilgrim/` (pure HTML/CSS/JS, no Node runtime)
+- [x] Write design system `css/gp.css` (navy/gold Global Pilgrim identity)
+- [x] Write `js/gp-core.js` — state store, ledger, utils, owner identity resolution, integrations config
+
+## 1. Access Layer
+- [x] `index.html` master cover page: owner branding, anti-hacking warning, Google Sign-In + TOTP 2FA
+- [x] `js/gp-auth.js` — real RFC 6238 TOTP, SHA-256 password hashing, session guards
+- [x] `hub.html` multi-choice cover (Sections A–G)
+
+## 2. Section A — Global Pilgrim Bank
+- [x] `bank.html` + `js/gp-bank.js` — admin dashboard, customer creation, customer dashboard, transfers, double-entry ledger, statements
+
+## 3. Section B — Global Pilgrim Trading
+- [x] `trading.html` + `js/gp-trading.js` — manual/auto/human-sense robot, 6-second up/down logic, profit balance, MT4/MT5 terminal containers
+
+## 4. Section C — Global Pilgrim Mining
+- [x] `mining.html` + `js/gp-mining.js` — manual/auto/robot mining, wallet generation, folders, $100 admin credit, 24/7 loop
+
+## 5. Section D — Global Pilgrim Wallet
+- [x] `wallet.html` + `js/gp-wallet.js` — multi-chain addresses, send/receive, crypto↔bank, exchange links, owner-controlled double dashboard
+
+## 6. Section E — Pilgrim Engine Blockchain
+- [ ] `blockchain.html` + `js/gp-chain.js` — PGC chain, explorer, nodes, mining status
+
+## 7. Section F — Global Pilgrim Network
+- [ ] `network.html` + `js/gp-network.js` — project registry, credentials, signatures, connection monitor, baby centrals
+
+## 8. Section G — Customer Portal (detachable)
+- [ ] `customer.html` + `js/gp-portal.js` — standalone registration (KYC upload), login, dashboard, API/IP-only linkage
+
+## 9. Security & Media
+- [ ] `security.html` + `js/gp-security.js` — camera, map/satellite, device fingerprint, IP, alarms, Google+TOTP gate
+- [ ] `media.html` + `js/gp-media.js` — floating window manager: TV, radio, movie box, calls, Google search
+
+## 10. Admin, Notifications, Extras
+- [ ] `admin.html` + `js/gp-admin.js` — master control, approvals queue, freeze/credit/debit, integrations panel
+- [ ] Notifications (SMS/Email adapters), customer↔admin messaging, cards, bills, certificates
+
+## 11. PWA & Delivery
+- [ ] `manifest.json`, `sw.js`, `robots.txt`, `sitemap.xml`, `README.md`
+- [ ] Serve, verify in browser, fix errors
+- [ ] Attach deliverables

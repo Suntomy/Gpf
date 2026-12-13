@@ -1,0 +1,2 @@
+JS result: clicked
+JS result: Account created successfully.

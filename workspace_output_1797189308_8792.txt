@@ -1,0 +1,3 @@
+OK
+574:    GP.modal.html("Receipt", body, '<button class="btn btn-ghost" onclick="GP.modal.close(\'gp-dyn-modal\')">Close</button><button class="btn btn-gold" onclick="GP.printNode(document.querySelector(\'.modal .receipt\').outerHTML)">Print</button>');
+606:    GP.modal.html("Receive " + cur, body, '<button class="btn btn-gold" onclick="GP.modal.close(\'gp-dyn-modal\')">Done</button>');

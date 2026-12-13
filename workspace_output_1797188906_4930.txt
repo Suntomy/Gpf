@@ -1,0 +1,11 @@
+167:  U.money = function (n, cur) {
+1185:      '<div class="r-total"><span>TOTAL</span><span>' + U.money(tx.amount, tx.currency) + "</span></div>" +
+---
+134:  const U = (GP.util = {});
+  const U = (GP.util = {});
+
+  U.esc = function (s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  };

@@ -1,0 +1,191 @@
+  GP.seed = async function () {
+    const s = {
+      meta: { version: GP.VERSION, createdAt: U.now(), updatedAt: U.now(), seeded: true, environment: "PILGRIM-LIVE-CLIENT" },
+      customers: [],
+      accounts: [],
+      transactions: [],
+      journals: [],
+      approvals: [],
+      wallets: [],
+      folders: [],
+      mining: { wallets: [], sessions: [], totalCredited: 0, robot: { enabled: false, mode: "AUTO", startedAt: null, hashes: 0 } },
+      trading: { positions: [], closed: [], robot: { enabled: false, mode: "HUMAN_SENSE", startedAt: null, signals: 0 }, capital: 0, profit: 0 },
+      messages: [],
+      notifications: [],
+      audit: [],
+      certificates: [],
+      settings: {
+        totpSecret: C.newTotpSecret(),
+        totpEnabled: true,
+        googleClientId: "",
+        ownerVerified: false,
+        safetyMode: true,
+        baseCurrency: "NGN",
+        depositLimitUSD: 50000000,
+        maintenance: false,
+        warningAccepted: false
+      },
+      integrations: {
+        pilgrimEngine: { baseUrl: "https://globalpilgrimengine.com", publicKey: "", status: "PRIMARY" },
+        supabase: { url: "", anonKey: "", enabled: false },
+        firebase: { projectId: "", apiKey: "", enabled: false },
+        binancePay: { certSn: "", secret: "", enabled: false },
+        btcpay: { url: "", storeId: "", enabled: false },
+        cryptomus: { merchantId: "", enabled: false },
+        nowpayments: { apiKey: "", enabled: false },
+        termii: { apiKey: "", sender: "GlobalPilgm", enabled: false },
+        emailjs: { serviceId: "", templateId: "", publicKey: "", enabled: false },
+        tmdb: { apiKey: "", enabled: false },
+        googleCse: { key: "", cx: "", enabled: false },
+        agorA: { appId: "", enabled: false },
+        metaapi: { token: "", enabled: false },
+        vtpass: { apiKey: "", publicKey: "", enabled: false }
+      }
+    };
+
+    /* ---- Owner customer ---- */
+    const pw = await C.hashPassword(GP.OWNER.password);
+    const owner = {
+      id: "CUS-0001",
+      name: GP.OWNER.name,
+      alias: GP.OWNER.alias,
+      role: "owner",
+      email: GP.OWNER.email,
+      emails: GP.OWNER.emails,
+      phone: GP.OWNER.phone,
+      bvn: GP.OWNER.bvn,
+      nin: GP.OWNER.nin,
+      dob: GP.OWNER.dob,
+      state: GP.OWNER.state,
+      city: GP.OWNER.city,
+      nationality: GP.OWNER.nationality,
+      address: GP.OWNER.address,
+      gpNo: GP.OWNER.gpNo,
+      serial: GP.OWNER.serial,
+      tier: 3,
+      status: "ACTIVE",
+      kyc: { level: "TIER 3", verified: true, passport: null, idDoc: null, selfie: null, verifiedAt: U.now() },
+      password: pw,
+      pin: "2290",
+      createdAt: U.now(),
+      linkedWallets: [],
+      photo: "assets/owner-id.png"
+    };
+    s.customers.push(owner);
+
+    /* ---- Owner accounts: every account has a wallet + send/receive address ---- */
+    const ownerAccts = [
+      ["1000000001", "NGN", "CURRENT", 125000000],
+      ["1000000002", "USD", "CURRENT", 480000],
+      ["1000000003", "GBP", "CURRENT", 95000],
+      ["1000000004", "EUR", "CURRENT", 62000],
+      ["1000000005", "USDT", "CRYPTO", 250000],
+      ["1000000006", "BTC", "CRYPTO", 12.5],
+      ["1000000007", "PGC", "PILGRIM", 1000000]
+=== transfer ===
+  GP.transfer = function (opts) {
+    const o = opts || {};
+    const amount = U.round(Number(o.amount), 8);
+    if (!(amount > 0)) throw new Error("Amount must be greater than zero");
+    const fromAcct = GP.account(o.from);
+    const toAcct = GP.account(o.to);
+
+    if (fromAcct) {
+      if (fromAcct.status !== "ACTIVE") throw new Error("Source account is " + fromAcct.status);
+      const cust = GP.customer(fromAcct.customerId);
+      if (cust && cust.status === "FROZEN" && !o.force) throw new Error("Account holder is frozen");
+      if (Number(fromAcct.available) < amount) throw new Error("Insufficient available balance");
+      fromAcct.available = U.round(Number(fromAcct.available) - amount, 8);
+      fromAcct.balance = U.round(Number(fromAcct.balance) - amount, 8);
+    }
+    if (toAcct) {
+      if (toAcct.status !== "ACTIVE" && !o.force) throw new Error("Destination account is " + toAcct.status);
+      toAcct.available = U.round(Number(toAcct.available) + amount, 8);
+      toAcct.balance = U.round(Number(toAcct.balance) + amount, 8);
+    }
+
+    const tx = {
+      id: U.uid("TX"),
+      ref: o.ref || U.ref(),
+      ts: U.now(),
+      type: o.type || "TRANSFER",
+      from: o.from || null,
+      to: o.to || null,
+      amount: amount,
+      currency: o.currency || (fromAcct ? fromAcct.currency : (toAcct ? toAcct.currency : "NGN")),
+      narration: o.narration || "",
+      status: o.status || "SUCCESS",
+      channel: o.channel || "INTERNAL",
+      actor: o.actor || "SYSTEM",
+      meta: o.meta || {}
+    };
+    GP.state.transactions.unshift(tx);
+
+    GP.ledger.post(o.narration || (tx.type + " " + tx.ref), [
+      { account: o.from || "2100", dr: amount, cr: 0 },
+      { account: o.to || "2100", dr: 0, cr: amount }
+    ], { txId: tx.id });
+
+    GP.save();
+    GP.emit("tx", tx);
+    return tx;
+  };
+
+  /* ---------------------------------------------------------
+     11. APPROVALS
+     --------------------------------------------------------- */
+  GP.approval = {
+    create: function (kind, payload, requestedBy) {
+=== session ===
+  GP.session = null;
+
+  GP.setSession = function (s) {
+    GP.session = s;
+    try { localStorage.setItem(GP.SESSION_KEY, JSON.stringify(s)); } catch (e) { }
+    GP.emit("session", s);
+  };
+
+  GP.getSession = function () {
+    if (GP.session) return GP.session;
+    try {
+      const raw = localStorage.getItem(GP.SESSION_KEY);
+      if (!raw) return null;
+      const s = JSON.parse(raw);
+      if (!s || !s.ts) return null;
+      if (Date.now() - new Date(s.ts).getTime() > 12 * 3600 * 1000) {
+        localStorage.removeItem(GP.SESSION_KEY);
+        return null;
+      }
+      GP.session = s;
+      return s;
+    } catch (e) { return null; }
+  };
+
+  GP.logout = function () {
+    GP.audit("LOGOUT", "Session terminated");
+    GP.session = null;
+    localStorage.removeItem(GP.SESSION_KEY);
+    location.href = "index.html";
+  };
+
+  /* Route guards */
+  GP.guard = function (level) {
+    const s = GP.getSession();
+    if (!s) { location.href = "index.html?next=" + encodeURIComponent(location.pathname.split("/").pop()); return null; }
+    if (level === "master" && s.role !== "master") {
+      U.toast("Master access only", "err");
+      location.href = "hub.html";
+      return null;
+    }
+    if (level === "customer" && s.role !== "customer" && s.role !== "master") {
+      location.href = "index.html";
+      return null;
+    }
+    return s;
+  };
+
+  /* ---------------------------------------------------------
+     17. SHELL RENDER HELPERS
+     --------------------------------------------------------- */
+  GP.shell = {
+    side: function (active) {

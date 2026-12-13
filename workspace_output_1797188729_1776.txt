@@ -1,0 +1,23 @@
+total 64
+drwxr-xr-x 5 root root  4096 Dec 13 19:04 .
+drwxr-xr-x 9 user user  4096 Dec 13 19:01 ..
+drwxr-xr-x 2 root root  4096 Dec 13 18:59 assets
+-rw-r--r-- 1 root root  7913 Dec 13 19:03 bank.html
+drwxr-xr-x 2 root root  4096 Dec 13 18:59 css
+-rw-r--r-- 1 root root  9686 Dec 13 19:00 hub.html
+-rw-r--r-- 1 root root 11154 Dec 13 19:00 index.html
+drwxr-xr-x 2 root root  4096 Dec 13 19:04 js
+-rw-r--r-- 1 root root 10766 Dec 13 19:04 trading.html
+---JS---
+total 140
+drwxr-xr-x 2 root root  4096 Dec 13 19:04 .
+drwxr-xr-x 5 root root  4096 Dec 13 19:04 ..
+-rw-r--r-- 1 root root 15798 Dec 13 19:00 gp-auth.js
+-rw-r--r-- 1 root root 34925 Dec 13 19:04 gp-bank.js
+-rw-r--r-- 1 root root 54679 Dec 13 18:59 gp-core.js
+-rw-r--r-- 1 root root 22716 Dec 13 19:05 gp-trading.js
+---CHECK---
+OK js/gp-auth.js
+OK js/gp-bank.js
+OK js/gp-core.js
+OK js/gp-trading.js

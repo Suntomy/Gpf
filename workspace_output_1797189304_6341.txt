@@ -1,0 +1,9 @@
+/workspace/global-pilgrim/js/gp-portal.js:574
+    GP.modal.html("Receipt", body, '<button class="btn btn-ghost" onclick="GP.modal.close('gp-dyn-modal')">Close</button><button class="btn btn-gold" onclick="GP.printNode(document.querySelector(\'.modal .receipt\').outerHTML)">Print</button>');
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+SyntaxError: missing ) after argument list
+    at wrapSafe (node:internal/modules/cjs/loader:1713:18)
+    at checkSyntax (node:internal/main/check_syntax:78:3)
+
+Node.js v22.23.5

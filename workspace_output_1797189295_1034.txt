@@ -1,0 +1,9 @@
+/workspace/global-pilgrim/js/gp-portal.js:720
+    }).join("") : '<div class="muted">No messages yet. Anything you send here appears on the administrator's dashboard.</div>';
+                                                                                                           ^
+
+SyntaxError: Unexpected identifier 's'
+    at wrapSafe (node:internal/modules/cjs/loader:1713:18)
+    at checkSyntax (node:internal/main/check_syntax:78:3)
+
+Node.js v22.23.5

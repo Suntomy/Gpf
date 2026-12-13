@@ -1,0 +1,40 @@
+  [4] a "CGlobal Pilgrim Mining" -> mining.html
+  [5] a "DGlobal Pilgrim Wallet" -> wallet.html
+  [6] a "EPilgrim Blockchain" -> blockchain.html
+  [7] a "FGlobal Pilgrim Network" -> network.html
+  [8] a "⚙Master Admin" -> admin.html
+  [9] a "🛡Security Terminal" -> security.html
+  [10] a "▶Media & Calls" -> media.html
+  [11] button "Sign out"
+  [13] a "Open master admin" -> admin.html
+  [14] a "Bank operations" -> bank.html
+  [15] a "Security terminal" -> security.html
+  [16] button "Owner ID card"
+  [17] a "AGlobal Pilgrim BankCore banking: admin dashboard, customer" -> bank.html
+  [18] a "BGlobal Pilgrim TradingForex, MT4/MT5 terminals and the huma" -> trading.html
+  [19] a "CGlobal Pilgrim MiningManual, automatic and robot mining. Ge" -> mining.html
+  [20] a "DGlobal Pilgrim WalletMulti-chain wallet. Send, receive, con" -> wallet.html
+  [21] a "EPilgrim Engine BlockchainPilgrim Coin (PGC) as its own chai" -> blockchain.html
+  [22] a "FGlobal Pilgrim NetworkThe vacuum satellite network carrying" -> network.html
+  [23] a "GCustomer PortalDetachable customer section. Registers, logs" -> customer.html
+  [24] a "⚙Master AdminApprove every payment, freeze or credit any acc" -> admin.html
+  [25] a "▶Media & CallsTelevision, DStv, radio, Movie Box, phone call" -> media.html
+
+Accessibility tree:
+Page text: GP Global Pilgrim MOTHER BANK PLC GLOBAL PILGRIM ◈ Section Hub 👤 Customer Portal SECTIONS A Global Pilgrim Bank B Global Pilgrim Trading C Global Pilgrim Mining D Global Pilgrim Wallet E Pilgrim Blockchain F Global Pilgrim Network CONTROL ⚙ Master Admin 🛡 Security Terminal ▶ Media & Calls Olawale Abdul-ganiyu Adeshina MASTER Sign out Global Pilgrim · Head Office Section Hub LIVE OA Olawale Abdul-ganiyu Adeshina Master Administrator MASTER CONSOLE · GLOBAL PILGRIM MARKET SERVER Welcome back, Owner Olawale Abdul-ganiyu Adeshina · GP00000001 · adegan95@gmail.com CENTRAL ALLIANCE ONLINE HEAD OFFICE LINUX / CHROME / GPSN-71E9D032D818 TOTAL CONSOLIDATED BALANCE ₦3,606,472,500.00 19 accounts · 7 customers Open master admin Bank operations Security terminal Owner ID card CUSTOMERS 7 6 active ACCOUNTS 19 every account has a wallet PENDING APPROVALS 0 queue clear NGN VOLUME ₦5,297,150.00 9 transactions ⚠ Do not hack or edit this project. Every section below is wired to the same ledger and the same satellite network. Altering, injecting into or cloning this codebase damages the entire Pilgrim project, corrupts the double-entry ledger of every baby central, and will be traced through the security terminal (device serial, IP, geolocation and camera). CHOOSE A SECTION Seven doors, one engine A – G A Global Pilgrim Bank Core banking: admin dashboard, customer accounts, NIP/SWIFT transfers and a live double-entry ledger. Enter section → B Global Pilgrim Trading Forex, MT4/MT5 terminals and the human-sense robot that reads six seconds of market motion. Enter section → C Global Pilgrim Mining Manual, automatic and robot mining. Generates wallet addresses into folders and credits the admin $100 per wallet. Enter section → D Global Pilgrim Wallet Multi-chain wallet. Send, receive, convert crypto to bank cash and back — linked straight to the owner account. Enter section → E Pilgrim Engine Blockchain Pilgrim Coin (PGC) as its own chain: explorer, validator nodes and block production. En
+
+Errors: Console Errors (6):
+   • Failed to load resource: the server responded with a status of 404 (File not found) (http://127.0.0.1:8090/manifest.json:0)
+   • Manifest fetch from http://127.0.0.1:8090/manifest.json failed, code 404 (http://127.0.0.1:8090/index.html:0)
+   • Failed to load resource: the server responded with a status of 404 (File not found) (http://127.0.0.1:8090/manifest.json:0)
+   • Manifest fetch from http://127.0.0.1:8090/manifest.json failed, code 404 (http://127.0.0.1:8090/hub.html:0)
+   • Failed to load resource: the server responded with a status of 404 (File not found) (http://127.0.0.1:8090/manifest.json:0)
+   • Manifest fetch from http://127.0.0.1:8090/manifest.json failed, code 404 (http://127.0.0.1:8090/hub.html:0)
+Network Errors (3):
+   • GET http://127.0.0.1:8090/manifest.json → 404 File not found
+   • GET http://127.0.0.1:8090/manifest.json → 404 File not found
+   • GET http://127.0.0.1:8090/manifest.json → 404 File not found
+
+Screenshot: /workspace/.screenshots/step_008.png
+Use see-image to view: /workspace/.screenshots/step_008.png
+=== END ===

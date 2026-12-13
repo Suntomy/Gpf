@@ -1,0 +1,7 @@
+1148:  GP.modal = {
+1152:      let host = document.getElementById("gp-modal-host");
+1155:        host.id = "gp-modal-host";
+1158:      host.innerHTML = '<div class="modal open" id="gp-dyn-modal"><div class="modal-box' + (wide ? " wide" : "") + '">' +
+1159:        '<div class="modal-h"><h3>' + title + '</h3><button class="x" onclick="GP.modal.close(\'gp-dyn-modal\')">×</button></div>' +
+1160:        '<div class="modal-b">' + bodyHtml + "</div>" +
+1161:        (footerHtml ? '<div class="modal-f">' + footerHtml + "</div>" : "") +

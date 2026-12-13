@@ -1,0 +1,48 @@
+347:  C.hmacHex = async function (algo, keyStr, msgStr) {
+348-    const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(keyStr), { name: "HMAC", hash: algo }, false, ["sign"]);
+349-    const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(msgStr));
+350-    return buf2hex(sig);
+351-  };
+352-
+353-  /* ---------------------------------------------------------
+354-     5. EVENT BUS
+355-     --------------------------------------------------------- */
+356-  const listeners = {};
+357-  GP.on = function (evt, fn) { (listeners[evt] = listeners[evt] || []).push(fn); };
+358-  GP.emit = function (evt, data) {
+359-    (listeners[evt] || []).forEach(function (fn) { try { fn(data); } catch (e) { console.error(e); } });
+=== device ===
+  GP.device = {
+    info: function () {
+      const ua = navigator.userAgent;
+      const platform = navigator.platform || "unknown";
+      const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+      const browser = /Edg\//.test(ua) ? "Edge" : /OPR\//.test(ua) ? "Opera" : /Chrome\//.test(ua) ? "Chrome" : /Safari\//.test(ua) ? "Safari" : /Firefox\//.test(ua) ? "Firefox" : "Unknown";
+      const os = /Windows/.test(ua) ? "Windows" : /Mac OS X/.test(ua) ? "macOS" : /Android/.test(ua) ? "Android" : /iPhone|iPad|iPod/.test(ua) ? "iOS" : /Linux/.test(ua) ? "Linux" : "Unknown";
+      return {
+        ua: ua, platform: platform, browser: browser, os: os,
+        deviceType: isMobile ? "Mobile" : "Desktop",
+        cores: navigator.hardwareConcurrency || "n/a",
+        memory: navigator.deviceMemory || "n/a",
+        lang: navigator.language,
+        tz: Intl.DateTimeFormat().resolvedOptions().timeZone,
+        screen: screen.width + "x" + screen.height,
+        dpr: window.devicePixelRatio,
+        online: navigator.onLine,
+        connection: (navigator.connection && (navigator.connection.effectiveType || navigator.connection.type)) || "unknown",
+        serial: GP.device.serial()
+      };
+    },
+    serial: function () {
+      let s = localStorage.getItem("gp_device_serial");
+      if (!s) {
+        s = "GPSN-" + C.randomHex(6).toUpperCase();
+        localStorage.setItem("gp_device_serial", s);
+      }
+      return s;
+    },
+    summary: function () {
+      const i = GP.device.info();
+      return i.os + " / " + i.browser + " / " + i.serial;
+    }
+  };

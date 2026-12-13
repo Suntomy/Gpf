@@ -1,0 +1,74 @@
+  GP.ledger = {
+    post: function (memo, entries, meta) {
+      let dr = 0, cr = 0;
+      entries.forEach(function (e) { dr += Number(e.dr || 0); cr += Number(e.cr || 0); });
+      if (U.round(dr, 6) !== U.round(cr, 6)) {
+        throw new Error("Unbalanced journal: DR " + dr + " ≠ CR " + cr);
+      }
+      const j = {
+        id: U.uid("JRN"),
+        ts: U.now(),
+        memo: memo,
+        entries: entries,
+        meta: meta || {}
+      };
+      GP.state.journals.unshift(j);
+      return j;
+    },
+    balanceOf: function (accountNo) {
+      let net = 0;
+      (GP.state.journals || []).forEach(function (j) {
+        (j.entries || []).forEach(function (e) {
+          if (String(e.account) === String(accountNo)) net += Number(e.dr || 0) - Number(e.cr || 0);
+        });
+      });
+      return net;
+    },
+    trialBalance: function () {
+      const map = {};
+      (GP.state.journals || []).forEach(function (j) {
+        (j.entries || []).forEach(function (e) {
+          const k = String(e.account);
+          map[k] = map[k] || { account: k, dr: 0, cr: 0 };
+          map[k].dr += Number(e.dr || 0);
+          map[k].cr += Number(e.cr || 0);
+        });
+      });
+      return Object.keys(map).map(function (k) {
+        return { account: k, dr: U.round(map[k].dr, 2), cr: U.round(map[k].cr, 2), net: U.round(map[k].dr - map[k].cr, 2) };
+      }).sort(function (a, b) { return a.account.localeCompare(b.account); });
+    }
+  };
+
+  /* Core money movement. from/to may be account numbers or COA codes. */
+  GP.transfer = function (opts) {
+    const o = opts || {};
+    const amount = U.round(Number(o.amount), 8);
+    if (!(amount > 0)) throw new Error("Amount must be greater than zero");
+=== audit/notify ===
+  GP.audit = function (action, detail, actor) {
+    if (!GP.state) return;
+    GP.state.audit.unshift({
+      id: U.uid("AUD"), ts: U.now(), action: action, detail: detail,
+      actor: actor || (GP.session && GP.session.name) || "SYSTEM",
+      device: GP.device ? GP.device.summary() : "unknown"
+    });
+    if (GP.state.audit.length > 800) GP.state.audit.length = 800;
+    GP.save();
+  };
+
+  GP.notify = function (customerId, title, body, kind) {
+    GP.state.notifications.unshift({
+      id: U.uid("NTF"), ts: U.now(), customerId: customerId || "ALL",
+      title: title, body: body, kind: kind || "info", read: false
+    });
+    GP.save();
+    GP.emit("notify", { customerId: customerId, title: title });
+  };
+
+  /* ---------------------------------------------------------
+     13. DEVICE FINGERPRINT (used by Security Terminal)
+     --------------------------------------------------------- */
+  GP.device = {
+    info: function () {
+      const ua = navigator.userAgent;

@@ -1,0 +1,103 @@
+/* ============================================================
+   SECTION B — GLOBAL PILGRIM TRADING  (gp-trading.js)
+   Manual / automatic / human-sense robot trading.
+   6-second up-window entry · 6-second down-window exit.
+   Profit sweeps into the profit balance, withdrawable to bank.
+   ============================================================ */
+(function (global) {
+  "use strict";
+  const GP = global.GP;
+  const U = GP.util;
+  const T = (global.GPTrade = {});
+
+  let me = null, isMaster = false;
+  let symbol = "BTCUSD";
+  let tickTimer = null;
+  let ticks = 0;
+  const HISTORY = {};      /* symbol -> [{t,p}] */
+  const PRICE = {};        /* symbol -> current price */
+  const BASE = { BTCUSD: 96420, ETHUSD: 3280.5, XAUUSD: 2640.8, EURUSD: 1.0862, GBPUSD: 1.2714, USDTUSD: 1.0, PGCUSD: 0.045 };
+
+  function S() { return GP.state.trading; }
+
+  T.boot = async function () {
+    await GP.init();
+    const s = GP.getSession();
+    if (!s) { location.replace("index.html?next=trading.html"); return; }
+    isMaster = s.role === "master";
+    me = isMaster ? GP.customer("CUS-0001") : GP.customer(s.customerId);
+
+    GP.shell.mount("trading.html", "Global Pilgrim Trading", "Section B · Markets");
+=== MINING STATE ===
+
+  GP.seed = async function () {
+    const s = {
+      meta: { version: GP.VERSION, createdAt: U.now(), updatedAt: U.now(), seeded: true, environment: "PILGRIM-LIVE-CLIENT" },
+      customers: [],
+      accounts: [],
+      transactions: [],
+      journals: [],
+      approvals: [],
+      wallets: [],
+      folders: [],
+      mining: { wallets: [], sessions: [], totalCredited: 0, robot: { enabled: false, mode: "AUTO", startedAt: null, hashes: 0 } },
+      trading: { positions: [], closed: [], robot: { enabled: false, mode: "HUMAN_SENSE", startedAt: null, signals: 0 }, capital: 0, profit: 0 },
+      messages: [],
+      notifications: [],
+      audit: [],
+      certificates: [],
+      settings: {
+        totpSecret: C.newTotpSecret(),
+        totpEnabled: true,
+        googleClientId: "",
+        ownerVerified: false,
+        safetyMode: true,
+        baseCurrency: "NGN",
+        depositLimitUSD: 50000000,
+        maintenance: false,
+=== DERIVE ===
+437:      addresses: GP.deriveAddresses(no, currency)
+438-    };
+439-    return acct;
+440-  }
+441-
+442-  /* Deterministic derived addresses. Marked DERIVED until the Wallet
+443-     module generates real on-chain keys (status becomes ONCHAIN). */
+444:  GP.deriveAddresses = function (accountNo, currency) {
+445-    const seed = String(accountNo) + "|" + currency + "|GLOBALPILGRIM";
+446-    let h = 0;
+447-    for (let i = 0; i < seed.length; i++) { h = (h * 31 + seed.charCodeAt(i)) >>> 0; }
+448-    const hex = function (n) {
+449-      let s = "", x = h;
+450-      for (let i = 0; i < n; i++) { x = (x * 1103515245 + 12345) >>> 0; s += "0123456789abcdef"[x % 16]; }
+451-      return s;
+452-    };
+453-    const base58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+454-    const b58 = function (n) {
+455-      let s = "", x = h;
+456-      for (let i = 0; i < n; i++) { x = (x * 1103515245 + 12345) >>> 0; s += base58[x % 58]; }
+457-      return s;
+458-    };
+459-    const map = {
+460-      NGN: { send: "0" + String(accountNo).slice(0, 9), receive: String(accountNo), network: "NIBSS NIP" },
+461-      USD: { send: "GPUSD" + hex(10).toUpperCase(), receive: "GPUSD" + hex(10).toUpperCase(), network: "SWIFT/SEPA" },
+462-      GBP: { send: "GPGBP" + hex(10).toUpperCase(), receive: "GPGBP" + hex(10).toUpperCase(), network: "Faster Payments" },
+463-      EUR: { send: "GPEUR" + hex(10).toUpperCase(), receive: "GPEUR" + hex(10).toUpperCase(), network: "SEPA" },
+464-      USDT: { send: "0x" + hex(40), receive: "0x" + hex(40), network: "BEP20 / TRC20 / CELO" },
+465-      USDC: { send: "0x" + hex(40), receive: "0x" + hex(40), network: "ERC20 / CELO" },
+466-      BTC: { send: "bc1q" + b58(38).toLowerCase(), receive: "bc1q" + b58(38).toLowerCase(), network: "Bitcoin" },
+467-      ETH: { send: "0x" + hex(40), receive: "0x" + hex(40), network: "Ethereum" },
+468-      TRX: { send: "T" + b58(33), receive: "T" + b58(33), network: "Tron" },
+469-      CELO: { send: "0x" + hex(40), receive: "0x" + hex(40), network: "Celo" },
+470-      PGC: { send: "pgc1" + b58(38).toLowerCase(), receive: "pgc1" + b58(38).toLowerCase(), network: "Pilgrim Engine" }
+471-    };
+472-    const m = map[currency] || { send: "GP" + hex(12).toUpperCase(), receive: "GP" + hex(12).toUpperCase(), network: "Global Pilgrim" };
+473-    return { send: m.send, receive: m.receive, network: m.network, status: "DERIVED", generatedAt: U.now() };
+474-  };
+--
+658:      if (!a.addresses) a.addresses = GP.deriveAddresses(a.no, a.currency);
+659-      if (typeof a.available !== "number") a.available = a.balance;
+660-      if (typeof a.ledger !== "number") a.ledger = a.balance;
+661-    });
+662-  };
+663-

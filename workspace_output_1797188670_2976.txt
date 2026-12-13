@@ -1,0 +1,4 @@
+Result: JS result: sent
+Result: JS result: {"tx":"GP20261213990120","amt":5000,"from":"1000000001","to":"1000001010","bal":124995000,"apr":0}
+Warning: Overlay/modal detected - consider using dismiss_overlay
+

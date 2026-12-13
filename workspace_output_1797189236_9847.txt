@@ -1,0 +1,45 @@
+total 120
+drwxr-xr-x 5 root root  4096 Dec 13 19:13 .
+drwxr-xr-x 9 user user  4096 Dec 13 19:01 ..
+drwxr-xr-x 2 root root  4096 Dec 13 18:59 assets
+-rw-r--r-- 1 root root  7929 Dec 13 19:09 bank.html
+-rw-r--r-- 1 root root  5719 Dec 13 19:12 blockchain.html
+drwxr-xr-x 2 root root  4096 Dec 13 18:59 css
+-rw-r--r-- 1 root root 12760 Dec 13 19:13 customer.html
+-rw-r--r-- 1 root root  9698 Dec 13 19:09 hub.html
+-rw-r--r-- 1 root root 11166 Dec 13 19:09 index.html
+drwxr-xr-x 2 root root  4096 Dec 13 19:13 js
+-rw-r--r-- 1 root root 10228 Dec 13 19:09 mining.html
+-rw-r--r-- 1 root root  5808 Dec 13 19:12 network.html
+-rw-r--r-- 1 root root 10782 Dec 13 19:09 trading.html
+-rw-r--r-- 1 root root  9017 Dec 13 19:10 wallet.html
+---JS---
+total 232
+drwxr-xr-x 2 root root  4096 Dec 13 19:13 .
+drwxr-xr-x 5 root root  4096 Dec 13 19:13 ..
+-rw-r--r-- 1 root root 15798 Dec 13 19:00 gp-auth.js
+-rw-r--r-- 1 root root 34925 Dec 13 19:04 gp-bank.js
+-rw-r--r-- 1 root root 12887 Dec 13 19:12 gp-chain.js
+-rw-r--r-- 1 root root 54732 Dec 13 19:09 gp-core.js
+-rw-r--r-- 1 root root 21898 Dec 13 19:09 gp-mining.js
+-rw-r--r-- 1 root root 13251 Dec 13 19:13 gp-network.js
+-rw-r--r-- 1 root root 22716 Dec 13 19:05 gp-trading.js
+-rw-r--r-- 1 root root 34829 Dec 13 19:11 gp-wallet.js
+---HTML---
+bank.html
+blockchain.html
+customer.html
+hub.html
+index.html
+mining.html
+network.html
+trading.html
+wallet.html
+---CSS tail---
+.topo-node{padding:.8rem;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);text-align:center}
+.topo-node .tn-ico{font-size:1.4rem}
+.topo-node .tn-name{font-weight:600;font-size:.82rem;margin-top:.2rem}
+.topo-node .tn-sub{font-size:.68rem;color:var(--muted)}
+.topo-node.on{border-color:rgba(34,197,94,.4);box-shadow:0 0 18px rgba(34,197,94,.12)}
+---server---
+200

@@ -1,0 +1,1 @@
+JS result: 19 rows, 8 providers

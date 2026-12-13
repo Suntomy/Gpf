@@ -1,0 +1,62 @@
+  GP.approval = {
+    create: function (kind, payload, requestedBy) {
+      const a = {
+        id: U.uid("APR"),
+        ts: U.now(),
+        kind: kind,
+        payload: payload,
+        status: "PENDING",
+        requestedBy: requestedBy || "CUSTOMER",
+        decidedBy: null,
+        decidedAt: null,
+        note: ""
+      };
+      GP.state.approvals.unshift(a);
+      GP.save();
+      GP.emit("approval", a);
+      return a;
+    },
+    decide: function (id, decision, note) {
+      const a = (GP.state.approvals || []).find(function (x) { return x.id === id; });
+      if (!a) throw new Error("Approval not found");
+      a.status = decision;
+      a.decidedBy = GP.OWNER.name;
+      a.decidedAt = U.now();
+      a.note = note || "";
+      GP.save();
+      GP.emit("approval:decided", a);
+      return a;
+    },
+    pending: function () {
+      return (GP.state.approvals || []).filter(function (a) { return a.status === "PENDING"; });
+    }
+  };
+
+  /* ---------------------------------------------------------
+     12. AUDIT + NOTIFICATIONS
+     --------------------------------------------------------- */
+  GP.audit = function (action, detail, actor) {
+    if (!GP.state) return;
+    GP.state.audit.unshift({
+      id: U.uid("AUD"), ts: U.now(), action: action, detail: detail,
+      actor: actor || (GP.session && GP.session.name) || "SYSTEM",
+      device: GP.device ? GP.device.summary() : "unknown"
+    });
+    if (GP.state.audit.length > 800) GP.state.audit.length = 800;
+    GP.save();
+  };
+
+  GP.notify = function (customerId, title, body, kind) {
+    GP.state.notifications.unshift({
+      id: U.uid("NTF"), ts: U.now(), customerId: customerId || "ALL",
+      title: title, body: body, kind: kind || "info", read: false
+    });
+    GP.save();
+    GP.emit("notify", { customerId: customerId, title: title });
+  };
+
+  /* ---------------------------------------------------------
+     13. DEVICE FINGERPRINT (used by Security Terminal)
+     --------------------------------------------------------- */
+  GP.device = {
+    info: function () {

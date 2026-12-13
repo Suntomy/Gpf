@@ -1,0 +1,61 @@
+600:        id: t[0], ref: "GP2026" + String(100000 + i), ts: new Date(Date.now() - (8 - i) * 3600000 * 7).toISOString(),
+601-        type: t[1], from: t[2], to: t[3], amount: t[4], currency: t[5], narration: t[6],
+602-        status: t[7], channel: t[8], actor: "SYSTEM"
+603-      });
+--
+810:      ref: o.ref || U.ref(),
+811-      ts: U.now(),
+812-      type: o.type || "TRANSFER",
+813-      from: o.from || null,
+--
+1069:        { href: "hub.html", icon: "◈", label: "Section Hub" },
+1070:        { href: "customer.html", icon: "👤", label: "Customer Portal" },
+1071-        { sec: "Sections" },
+1072:        { href: "bank.html", icon: "A", label: "Global Pilgrim Bank" },
+1073:        { href: "trading.html", icon: "B", label: "Global Pilgrim Trading" },
+1074:        { href: "mining.html", icon: "C", label: "Global Pilgrim Mining" },
+1075:        { href: "wallet.html", icon: "D", label: "Global Pilgrim Wallet" },
+1076:        { href: "blockchain.html", icon: "E", label: "Pilgrim Blockchain" },
+1077:        { href: "network.html", icon: "F", label: "Global Pilgrim Network" },
+1078-        { sec: "Control" },
+1079:        { href: "admin.html", icon: "⚙", label: "Master Admin" },
+1080:        { href: "security.html", icon: "🛡", label: "Security Terminal" },
+1081:        { href: "media.html", icon: "▶", label: "Media & Calls" }
+1082-      ];
+1083-      let html = '<div class="brand"><div class="brand-mark sm">GP</div><div class="brand-txt"><strong>Global Pilgrim</strong><span>Mother Bank Plc</span></div></div>';
+1084-      nav.forEach(function (n) {
+=== customers ===
+  GP.customer = function (id) {
+    return (GP.state.customers || []).find(function (c) { return c.id === id || c.gpNo === id || c.email === id; }) || null;
+  };
+  GP.account = function (no) {
+    return (GP.state.accounts || []).find(function (a) { return a.no === String(no); }) || null;
+  };
+  GP.accountsOf = function (customerId) {
+    return (GP.state.accounts || []).filter(function (a) { return a.customerId === customerId; });
+  };
+  GP.txOf = function (accountNo) {
+    return (GP.state.transactions || []).filter(function (t) { return t.from === accountNo || t.to === accountNo; });
+  };
+
+  /* Owner identity resolution — entering any owner credential returns the owner name */
+  GP.identity = {
+    ownerKeys: function () {
+      return [
+        String(GP.OWNER.bvn), String(GP.OWNER.nin),
+        String(GP.OWNER.phone), String(GP.OWNER.phoneLocal),
+        String(GP.OWNER.gpNo), String(GP.OWNER.serial),
+        "1000000001", "1000000002", "1000000003"
+      ].map(function (x) { return x.replace(/\s|\+|-/g, ""); });
+    },
+    resolve: function (input) {
+      const raw = String(input || "").trim();
+      const norm = raw.replace(/\s|\+|-/g, "").toLowerCase();
+      if (!norm) return null;
+      const keys = GP.identity.ownerKeys();
+      const emailHit = GP.OWNER.emails.some(function (e) { return e.toLowerCase() === norm; });
+      const acctHit = (GP.state.accounts || []).some(function (a) {
+        return a.no === norm && a.customerId === "CUS-0001";
+      });
+      if (keys.indexOf(norm) !== -1 || emailHit || acctHit) {
+        return {

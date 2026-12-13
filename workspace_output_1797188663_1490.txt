@@ -1,0 +1,21 @@
+OK
+  [28] button "Receipt"
+  [29] button "Receipt"
+  [30] button "Receipt"
+  [31] button "Receipt"
+
+Accessibility tree:
+Page text: GP Global Pilgrim MOTHER BANK PLC GLOBAL PILGRIM ◈ Section Hub 👤 Customer Portal SECTIONS A Global Pilgrim Bank B Global Pilgrim Trading C Global Pilgrim Mining D Global Pilgrim Wallet E Pilgrim Blockchain F Global Pilgrim Network CONTROL ⚙ Master Admin 🛡 Security Terminal ▶ Media & Calls Olawale Abdul-ganiyu Adeshina MASTER Sign out Section A · Core Banking Global Pilgrim Bank LIVE OA Olawale Abdul-ganiyu Adeshina Master Administrator Overview Transfer Customers Accounts Approvals 0 Ledger AVAILABLE BALANCE · OLAWALE ABDUL-GANIYU ADESHINA ₦125,000,000.00 Account 1000000001 · TIER 3 · ACTIVE ACTIVE GP00000001 USD $480,000.00 WALLET ID GPW-0001-NGN RECEIVE ADDRESS 1000000001 Send money Deposit Statement Addresses ACCOUNTS 7 multi-currency TOTAL INFLOW ₦5,008,300.00 8 transactions TOTAL OUTFLOW ₦296,150.00 all channels PENDING APPROVALS 0 awaiting your decision Recent transactions Export CSV DATE REFERENCE TYPE NARRATION AMOUNT STATUS 11 Dec 2026, 11:01 GP2026100000 TRANSFER Payment to Amina Yusuf Bello −₦250,000.00 SUCCESS Receipt 11 Dec 2026, 18:01 GP2026100001 DEPOSIT Inward NIP settlement +₦5,000,000.00 SUCCESS Receipt 12 Dec 2026, 01:01 GP2026100002 TRANSFER SWIFT outward — Chinedu Okeke −$1,500.00 SUCCESS Receipt 12 Dec 2026, 08:01 GP2026100003 TRADE_PROFIT Human-sense robot profit sweep +$8,200.00 SUCCESS Receipt 12 Dec 2026, 15:01 GP2026100004 MINING_CREDIT Wallet generation credit (1 wallet) +$100.00 SUCCESS Receipt 12 Dec 2026, 22:01 GP2026100005 TRANSFER Payment to Fatima Sani −₦42,000.00 SUCCESS Receipt 13 Dec 2026, 05:01 GP2026100006 WITHDRAWAL Outward Faster Payments −£2,500.00 PENDING Receipt 13 Dec 2026, 12:01 GP2026100007 FEE Transfer commission −₦150.00 SUCCESS Receipt My accounts WALLET-LINKED NG NGN CURRENT 1000000001 · NIBSS NIP ₦125,000,000.00 ACTIVE US USD CURRENT 1000000002 · SWIFT/SEPA $480,000.00 ACTIVE GB GBP CURRENT 1000000003 · Faster Payments £95,000.00 ACTIVE EU EUR CURRENT 1000000004 · SEPA €62,000.00 ACTIVE US USDT CRYPTO 1000000005 · 
+
+Errors: Console Errors (4):
+   • Failed to load resource: the server responded with a status of 404 (File not found) (http://127.0.0.1:8090/manifest.json:0)
+   • Manifest fetch from http://127.0.0.1:8090/manifest.json failed, code 404 (http://127.0.0.1:8090/bank.html:0)
+   • Failed to load resource: the server responded with a status of 404 (File not found) (http://127.0.0.1:8090/manifest.json:0)
+   • Manifest fetch from http://127.0.0.1:8090/manifest.json failed, code 404 (http://127.0.0.1:8090/bank.html:0)
+Network Errors (2):
+   • GET http://127.0.0.1:8090/manifest.json → 404 File not found
+   • GET http://127.0.0.1:8090/manifest.json → 404 File not found
+
+Screenshot: /workspace/.screenshots/step_005.png
+Use see-image to view: /workspace/.screenshots/step_005.png
+=== END ===

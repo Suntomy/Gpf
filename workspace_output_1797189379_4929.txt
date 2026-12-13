@@ -1,0 +1,2 @@
+JS result: 2 wallets | 1000001007
+JS result: 2 from | Recipient account number

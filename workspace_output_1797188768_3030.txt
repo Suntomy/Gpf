@@ -1,0 +1,7 @@
+Result: ERROR: select_option failed — TimeoutError: Page.select_option: Timeout 30000ms exceeded.
+  [25] select "Human-sense (auto entry + auto exit)
+                Automat"
+  [26] input
+  [27] input
+  [28] input
+  [29] input

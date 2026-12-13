@@ -1,0 +1,12 @@
+global-pilgrim:
+assets
+css
+js
+
+global-pilgrim/assets:
+owner-banner.png
+owner-id.png
+
+global-pilgrim/css:
+
+global-pilgrim/js:

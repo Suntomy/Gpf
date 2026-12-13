@@ -1,0 +1,20 @@
+601:        type: t[1], from: t[2], to: t[3], amount: t[4], currency: t[5], narration: t[6],
+815:      amount: amount,
+1063:  GP.shell = {
+1108:    mount: function (active, title, crumb) {
+1111:      if (side) side.innerHTML = GP.shell.side(active);
+1112:      if (main) main.insertAdjacentHTML("afterbegin", GP.shell.topbar(title, crumb));
+1219:    if (opts.active) GP.shell.mount(opts.guard === "master" ? opts.active : opts.active, opts.title || "", opts.crumb || "Global Pilgrim");
+---
+365:  GP.state = null;
+415:    GP.state = p.state;
+484:      wallets: [],
+485:      folders: [],
+486:      mining: { wallets: [], sessions: [], totalCredited: 0, robot: { enabled: false, mode: "AUTO", startedAt: null, hashes: 0 } },
+619:    s.folders.push({ id: "FLD-0001", name: "Owner Master Wallets", ownerId: "CUS-0001", createdAt: U.now(), count: 0 });
+630:    GP.state = GP.load();
+632:      GP.state = await GP.seed();
+646:    s.wallets = s.wallets || [];
+647:    s.folders = s.folders || [];
+654:    s.mining = s.mining || { wallets: [], sessions: [], totalCredited: 0, robot: {} };
+968:        GP.state = rows[0].data;

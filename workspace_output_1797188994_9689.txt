@@ -1,0 +1,6 @@
+href="css/gp.css?v=3"
+src="js/gp-auth.js?v=3"
+src="js/gp-bank.js?v=3"
+src="js/gp-core.js?v=3"
+src="js/gp-mining.js?v=3"
+src="js/gp-trading.js?v=3"

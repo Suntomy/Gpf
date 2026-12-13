@@ -1,0 +1,15 @@
+total 2972
+drwxr-xr-x  7 user user    4096 Dec 13 18:58 .
+drwxr-xr-x 20 root root    4096 Nov 20 19:51 ..
+drwxr-xr-x  4 user user    4096 Nov 20 03:29 .agent_hooks
+drwxr-xr-x 10 root root    4096 Dec 13 18:57 .browser_data
+drwxr-xr-x  3 root root    4096 Nov 20 19:49 .psiphon_data
+-rw-r--r--  1 root root 2495419 Dec 13 18:57 Global_Pilgrim_Owner_ID.jpg
+drwxr-xr-x  2 root root    4096 Dec 13 18:58 outputs
+-rw-r--r--  1 root root  514724 Dec 13 18:57 owner-banner.png
+drwxr-xr-x  2 root root    4096 Dec 13 18:58 summarized_conversations
+---
+/workspace/Global_Pilgrim_Owner_ID.jpg: PNG image data, 1536 x 1024, 8-bit/color RGBA, non-interlaced
+/workspace/owner-banner.png:            PNG image data, 720 x 410, 8-bit/color RGB, non-interlaced
+---
+Sun Dec 13 18:58:08 UTC 2026

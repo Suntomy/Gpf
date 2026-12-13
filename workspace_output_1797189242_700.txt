@@ -1,0 +1,65 @@
+19:  A.loadGoogle = function () {
+31:      s.onload = function () { A.googleReady = true; resolve(true); };
+32:      s.onerror = function () { resolve(false); };
+37:  A.decodeJwt = function (jwt) {
+83:  A.totpUri = function () {
+93:  A.secondsLeft = function () {
+203:  A.validateRegistration = function (d) {
+327:  A.approveKyc = function (customerId) {
+339:  A.freeze = function (customerId, reason) {
+365:  A.securityGateOpen = function () {
+=== core exports ===
+15:  GP.VERSION = "1.0.0";
+16:  GP.BUILD = "2026.12.13";
+24:  GP.OWNER = {
+48:  GP.CUR = {
+65:  GP.BANKS = [
+117:  GP.COA = [
+134:  const U = (GP.util = {});
+247:  const C = (GP.crypto = {});
+357:  GP.on = function (evt, fn) { (listeners[evt] = listeners[evt] || []).push(fn); };
+358:  GP.emit = function (evt, data) {
+366:  GP.state = null;
+369:  GP.save = function (immediate) {
+385:  GP.load = function () {
+395:  GP.reset = function () {
+401:  GP.exportBackup = function () {
+413:  GP.importBackup = function (jsonText) {
+416:    GP.state = p.state;
+445:  GP.deriveAddresses = function (accountNo, currency) {
+477:  GP.seed = async function () {
+630:  GP.init = async function () {
+631:    GP.state = GP.load();
+633:      GP.state = await GP.seed();
+641:  GP.migrate = function () {
+668:  GP.customer = function (id) {
+671:  GP.account = function (no) {
+674:  GP.accountsOf = function (customerId) {
+677:  GP.txOf = function (accountNo) {
+682:  GP.identity = {
+737:  GP.bankName = function (code) {
+745:  GP.ledger = {
+788:  GP.transfer = function (opts) {
+839:  GP.approval = {
+876:  GP.audit = function (action, detail, actor) {
+887:  GP.notify = function (customerId, title, body, kind) {
+899:  GP.device = {
+937:  GP.remote = {
+969:        GP.state = rows[0].data;
+980:  GP.prices = {
+1014:  GP.session = null;
+1016:  GP.setSession = function (s) {
+1017:    GP.session = s;
+1022:  GP.getSession = function () {
+1033:      GP.session = s;
+1038:  GP.logout = function () {
+1040:    GP.session = null;
+1046:  GP.guard = function (level) {
+1064:  GP.shell = {
+1117:  GP.toggleMenu = function () {
+1132:  GP.tabs = function (rootSel) {
+1149:  GP.modal = {
+1169:  GP.receiptHTML = function (tx, extra) {
+1192:  GP.printNode = function (html) {
+1206:  GP.parseAmount = function (v) {
+1212:  GP.boot = async function (opts) {

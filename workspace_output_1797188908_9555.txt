@@ -1,0 +1,107 @@
+  const U = (GP.util = {});
+
+  U.esc = function (s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  };
+
+  U.uid = function (prefix) {
+    const t = Date.now().toString(36).toUpperCase();
+    const r = Math.random().toString(36).slice(2, 7).toUpperCase();
+    return (prefix ? prefix + "-" : "") + t + r;
+  };
+
+  U.ref = function () {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return "GP" + y + m + day + String(Math.floor(Math.random() * 900000) + 100000);
+  };
+
+  U.now = function () { return new Date().toISOString(); };
+
+  U.fmtDate = function (iso, withTime) {
+    if (!iso) return "—";
+    const d = new Date(iso);
+    if (isNaN(d)) return String(iso);
+    const opts = { year: "numeric", month: "short", day: "2-digit" };
+    if (withTime !== false) { opts.hour = "2-digit"; opts.minute = "2-digit"; }
+    return d.toLocaleString("en-GB", opts);
+  };
+
+  U.money = function (n, cur) {
+    const c = GP.CUR[cur] || { sym: "", dec: 2 };
+    const v = Number(n || 0);
+    return c.sym + v.toLocaleString("en-US", { minimumFractionDigits: c.dec, maximumFractionDigits: c.dec });
+  };
+
+  U.num = function (n, dec) {
+    return Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: dec || 2, maximumFractionDigits: dec || 2 });
+  };
+
+  U.pct = function (n) { return (Number(n || 0)).toFixed(2) + "%"; };
+
+  U.round = function (n, d) { const p = Math.pow(10, d || 2); return Math.round((Number(n) + Number.EPSILON) * p) / p; };
+
+  U.mask = function (s, keep) {
+    s = String(s || "");
+    const k = keep || 4;
+    if (s.length <= k) return s;
+    return "•".repeat(Math.max(0, s.length - k)) + s.slice(-k);
+  };
+
+  U.download = function (filename, content, mime) {
+    const blob = new Blob([content], { type: mime || "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+  };
+
+  U.copy = function (text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { U.toast("Copied to clipboard", "ok"); });
+    }
+    const ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); U.toast("Copied to clipboard", "ok"); } catch (e) { U.toast("Copy failed", "err"); }
+    ta.remove();
+  };
+
+  U.toast = function (msg, kind, ms) {
+    let host = document.getElementById("toasts");
+    if (!host) {
+      host = document.createElement("div");
+      host.id = "toasts";
+      document.body.appendChild(host);
+    }
+    const el = document.createElement("div");
+    el.className = "toast " + (kind || "");
+    const icon = kind === "ok" ? "✓" : kind === "err" ? "✕" : kind === "warn" ? "!" : "i";
+    el.innerHTML = '<b style="opacity:.8">' + icon + "</b><div>" + U.esc(msg) + "</div>";
+    host.appendChild(el);
+    setTimeout(function () {
+      el.style.transition = "opacity .25s, transform .25s";
+      el.style.opacity = "0"; el.style.transform = "translateX(20px)";
+      setTimeout(function () { el.remove(); }, 260);
+    }, ms || 3800);
+  };
+
+  U.qs = function (k) { return new URLSearchParams(location.search).get(k); };
+
+  U.debounce = function (fn, ms) {
+    let t; return function () { const a = arguments, c = this; clearTimeout(t); t = setTimeout(function () { fn.apply(c, a); }, ms || 250); };
+  };
+
+  U.pad = function (n, w) { return String(n).padStart(w || 2, "0"); };
+
+  U.csv = function (rows) {
+    return rows.map(function (r) {
+      return r.map(function (c) {
+        const s = String(c == null ? "" : c);
+        return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+      }).join(",");
+    }).join("\n");

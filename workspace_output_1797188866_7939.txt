@@ -1,0 +1,59 @@
+667:  GP.customer = function (id) {
+670:  GP.account = function (no) {
+673:  GP.accountsOf = function (customerId) {
+744:  GP.ledger = {
+745:    post: function (memo, entries, meta) {
+787:  GP.transfer = function (opts) {
+838:  GP.approval = {
+839:    create: function (kind, payload, requestedBy) {
+856:    decide: function (id, decision, note) {
+875:  GP.audit = function (action, detail, actor) {
+886:  GP.notify = function (customerId, title, body, kind) {
+---
+  GP.transfer = function (opts) {
+    const o = opts || {};
+    const amount = U.round(Number(o.amount), 8);
+    if (!(amount > 0)) throw new Error("Amount must be greater than zero");
+    const fromAcct = GP.account(o.from);
+    const toAcct = GP.account(o.to);
+
+    if (fromAcct) {
+      if (fromAcct.status !== "ACTIVE") throw new Error("Source account is " + fromAcct.status);
+      const cust = GP.customer(fromAcct.customerId);
+      if (cust && cust.status === "FROZEN" && !o.force) throw new Error("Account holder is frozen");
+      if (Number(fromAcct.available) < amount) throw new Error("Insufficient available balance");
+      fromAcct.available = U.round(Number(fromAcct.available) - amount, 8);
+      fromAcct.balance = U.round(Number(fromAcct.balance) - amount, 8);
+    }
+    if (toAcct) {
+      if (toAcct.status !== "ACTIVE" && !o.force) throw new Error("Destination account is " + toAcct.status);
+      toAcct.available = U.round(Number(toAcct.available) + amount, 8);
+      toAcct.balance = U.round(Number(toAcct.balance) + amount, 8);
+    }
+
+    const tx = {
+      id: U.uid("TX"),
+      ref: o.ref || U.ref(),
+      ts: U.now(),
+      type: o.type || "TRANSFER",
+      from: o.from || null,
+      to: o.to || null,
+      amount: amount,
+      currency: o.currency || (fromAcct ? fromAcct.currency : (toAcct ? toAcct.currency : "NGN")),
+      narration: o.narration || "",
+      status: o.status || "SUCCESS",
+      channel: o.channel || "INTERNAL",
+      actor: o.actor || "SYSTEM",
+      meta: o.meta || {}
+    };
+    GP.state.transactions.unshift(tx);
+
+    GP.ledger.post(o.narration || (tx.type + " " + tx.ref), [
+      { account: o.from || "2100", dr: amount, cr: 0 },
+      { account: o.to || "2100", dr: 0, cr: amount }
+    ], { txId: tx.id });
+
+    GP.save();
+    GP.emit("tx", tx);
+    return tx;
+  };

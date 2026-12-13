@@ -1,0 +1,32 @@
+258:.balance-hero{
+259-  position:relative;overflow:hidden;border-radius:20px;padding:1.6rem 1.7rem;
+260-  background:linear-gradient(125deg,#0f2a5c 0%,#0a1c3f 45%,#081430 100%);
+261-  border:1px solid rgba(212,175,55,.3);box-shadow:var(--shadow);
+262-}
+263:.balance-hero::before{
+264-  content:"";position:absolute;right:-80px;top:-90px;width:340px;height:340px;border-radius:50%;
+265-  background:radial-gradient(circle,rgba(212,175,55,.28),transparent 66%);
+266-}
+267:.balance-hero::after{
+268-  content:"";position:absolute;left:-60px;bottom:-140px;width:300px;height:300px;border-radius:50%;
+269-  background:radial-gradient(circle,rgba(47,109,246,.3),transparent 66%);
+270-}
+271:.balance-hero>*{position:relative;z-index:2}
+272-.bal-label{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--txt-dim);font-weight:700}
+273-.bal-amt{font-size:clamp(1.9rem,4vw,2.9rem);font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:.2rem 0 .1rem}
+274-.bal-sub{font-size:.8rem;color:var(--txt-dim)}
+275-.bal-actions{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:1.1rem}
+276-
+277-/* ---------- stat ---------- */
+278-.stat{padding:1rem 1.1rem;border-radius:14px;background:var(--card-2);border:1px solid var(--line)}
+279-.stat .k{font-size:.68rem;text-transform:uppercase;letter-spacing:.11em;color:var(--txt-mute);font-weight:700}
+--
+398:  .card,.balance-hero{box-shadow:none;border:1px solid #ccc;background:#fff;color:#000}
+399-  .receipt{box-shadow:none}
+400-}
+401-
+402-/* ---------- responsive ---------- */
+403-@media(max-width:1100px){
+404-  .split{grid-template-columns:1fr}
+--- .pn ---
+194:  background:url("../assets/owner-banner.png") center/cover no-repeat;

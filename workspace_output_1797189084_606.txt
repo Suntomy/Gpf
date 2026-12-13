@@ -1,0 +1,16 @@
+OK
+731:        if (c) return { ok: true, name: c.name, accountNo: accountNo, bank: GP.bankName(bankCode), bankCode: bankCode };
+737:  GP.bankName = function (code) {
+723:    nameEnquiry: function (accountNo, bankCode) {
+724-      const acct = GP.account(accountNo);
+725-      if (acct) {
+726-        const c = GP.customer(acct.customerId);
+727-        return { ok: true, name: c ? c.name : "UNKNOWN", accountNo: accountNo, bank: "Global Pilgrim Bank", bankCode: "999" };
+728-      }
+729-      if (/^\d{10}$/.test(accountNo)) {
+730-        const c = (GP.state.customers || []).find(function (x) { return x.phone && x.phone.slice(-10) === accountNo.slice(-10); });
+731-        if (c) return { ok: true, name: c.name, accountNo: accountNo, bank: GP.bankName(bankCode), bankCode: bankCode };
+732-      }
+733-      return { ok: false, name: null, message: "Account not found in directory" };
+734-    }
+735-  };

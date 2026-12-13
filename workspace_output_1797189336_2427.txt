@@ -1,0 +1,4 @@
+157:        <div class="grid g4 mb2" id="pStats"></div>
+81:.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+405:  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+419:  .g4{grid-template-columns:1fr}

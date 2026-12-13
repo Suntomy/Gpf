@@ -1,0 +1,12 @@
+    body.innerHTML = list.map(function (w) {
+      return "<tr>" +
+        '<td class="tiny">' + U.fmtDate(w.createdAt) + "</td>" +
+        '<td class="mono tiny">' + U.esc(w.block) + "</td>" +
+        '<td class="mono tiny">' + U.esc(w.id) + "</td>" +
+        '<td><span class="badge gold">' + U.esc(w.chain) + "</span></td>" +
+        '<td class="mono">' + U.money(w.credited || REWARD, "USD") + "</td>" +
+        '<td><span class="badge ok">CREDITED</span></td></tr>";
+    }).join("");
+  }
+
+  function renderRobot() {

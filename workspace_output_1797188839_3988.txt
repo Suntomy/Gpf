@@ -1,0 +1,26 @@
+# GLOBAL PILGRIM — Static Web Platform Build
+
+## 0. Foundation
+- [x] Inspect uploaded owner assets (banner + ID card) and extract branding
+- [x] Create project scaffold `global-pilgrim/` (pure HTML/CSS/JS, no Node runtime)
+- [x] Write design system `css/gp.css` (navy/gold Global Pilgrim identity)
+- [x] Write `js/gp-core.js` — state store, ledger, utils, owner identity resolution, integrations config
+
+## 1. Access Layer
+- [x] `index.html` master cover page: owner branding, anti-hacking warning, Google Sign-In + TOTP 2FA
+- [x] `js/gp-auth.js` — real RFC 6238 TOTP, SHA-256 password hashing, session guards
+- [x] `hub.html` multi-choice cover (Sections A–G)
+
+## 2. Section A — Global Pilgrim Bank
+- [x] `bank.html` + `js/gp-bank.js` — admin dashboard, customer creation, customer dashboard, transfers, double-entry ledger, statements
+
+## 3. Section B — Global Pilgrim Trading
+- [x] `trading.html` + `js/gp-trading.js` — manual/auto/human-sense robot, 6-second up/down logic, profit balance, MT4/MT5 terminal containers
+
+## 4. Section C — Global Pilgrim Mining
+- [ ] `mining.html` + `js/gp-mining.js` — manual/auto/robot mining, wallet generation, folders, $100 admin credit, 24/7 loop
+
+## 5. Section D — Global Pilgrim Wallet
+- [ ] `wallet.html` + `js/gp-wallet.js` — multi-chain addresses, send/receive, crypto↔bank, exchange links, owner-controlled double dashboard
+
+## 6. Section E — Pilgrim En

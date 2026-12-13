@@ -1,0 +1,65 @@
+158:  U.fmtDate = function (iso, withTime) {
+167:  U.money = function (n, cur) {
+182:  U.mask = function (s, keep) {
+189:  U.download = function (filename, content, mime) {
+193:    a.href = url; a.download = filename;
+235:  U.csv = function (rows) {
+  GP.CUR = {
+    NGN: { sym: "₦", name: "Nigerian Naira", dec: 2 },
+    USD: { sym: "$", name: "US Dollar", dec: 2 },
+    GBP: { sym: "£", name: "Pound Sterling", dec: 2 },
+    EUR: { sym: "€", name: "Euro", dec: 2 },
+    CNY: { sym: "¥", name: "Chinese Yuan", dec: 2 },
+    USDT: { sym: "₮", name: "Tether USD", dec: 2 },
+    USDC: { sym: "$", name: "USD Coin", dec: 2 },
+    BTC: { sym: "₿", name: "Bitcoin", dec: 8 },
+    ETH: { sym: "Ξ", name: "Ether", dec: 6 },
+    TRX: { sym: "TRX", name: "Tron", dec: 2 },
+    CELO: { sym: "CELO", name: "Celo", dec: 4 },
+    PGC: { sym: "PGC", name: "Pilgrim Coin", dec: 8 }
+  };
+
+  /* Nigerian banks — CBN 3-digit code + NIBSS NIP code.
+     Fidelity Bank intentionally excluded per owner instruction. */
+  const U = (GP.util = {});
+
+  U.esc = function (s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  };
+
+  U.uid = function (prefix) {
+    const t = Date.now().toString(36).toUpperCase();
+    const r = Math.random().toString(36).slice(2, 7).toUpperCase();
+    return (prefix ? prefix + "-" : "") + t + r;
+  };
+
+  U.ref = function () {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return "GP" + y + m + day + String(Math.floor(Math.random() * 900000) + 100000);
+  };
+
+  U.now = function () { return new Date().toISOString(); };
+
+  U.fmtDate = function (iso, withTime) {
+    if (!iso) return "—";
+    const d = new Date(iso);
+    if (isNaN(d)) return String(iso);
+    const opts = { year: "numeric", month: "short", day: "2-digit" };
+    if (withTime !== false) { opts.hour = "2-digit"; opts.minute = "2-digit"; }
+    return d.toLocaleString("en-GB", opts);
+  };
+
+  U.money = function (n, cur) {
+    const c = GP.CUR[cur] || { sym: "", dec: 2 };
+    const v = Number(n || 0);
+    return c.sym + v.toLocaleString("en-US", { minimumFractionDigits: c.dec, maximumFractionDigits: c.dec });
+  };
+
+  U.num = function (n, dec) {
+    const d = dec === undefined || dec === null ? 2 : Number(dec);
+    return Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });

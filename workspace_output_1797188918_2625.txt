@@ -1,0 +1,16 @@
+=== tabs ===
+  GP.tabs = function (rootSel) {
+    const root = document.querySelector(rootSel);
+    if (!root) return;
+    root.querySelectorAll(".tab").forEach(function (t) {
+      t.addEventListener("click", function () {
+        root.querySelectorAll(".tab").forEach(function (x) { x.classList.remove("active"); });
+        t.classList.add("active");
+        const id = t.getAttribute("data-tab");
+        document.querySelectorAll(".panel").forEach(function (p) { p.classList.remove("active"); });
+        const p = document.getElementById(id);
+        if (p) p.classList.add("active");
+        GP.emit("tab", id);
+      });
+    });
+  };

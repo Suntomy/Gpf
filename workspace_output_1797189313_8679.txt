@@ -1,0 +1,32 @@
+200
+=== BROWSER STATE ===
+URL: http://127.0.0.1:8090/customer.html
+Title: Global Pilgrim — Customer Portal
+Result: Navigated to http://127.0.0.1:8090/customer.html (title: Global Pilgrim — Customer Portal, status: 200)
+
+Interactive elements (9):
+  [25] button "Sign out"
+  [26] button "Overview"
+  [27] button "Transfer"
+  [28] button "Wallets"
+  [29] button "History"
+  [30] button "KYC & Profile"
+  [31] button "Support"
+  [32] button "Transfer"
+  [33] button "Wallets"
+
+Accessibility tree:
+Page text: GP Global Pilgrim CUSTOMER PORTAL API LINKED OA Olawale Abdul-ganiyu Adeshina 1000000001 · GP No. 00000001 Sign out Overview Transfer Wallets History KYC & Profile Support AVAILABLE BALANCE ₦126,520,129.37 Total across 7 accounts · ₦2,529,688,270.91 Transfer Wallets ACCOUNT 1000000001 WALLET ID GPW-0001-NGN KYC TIER 3 ✓ STATUS ACTIVE ACCOUNTS HELD 7 NGN · USD · GBP · EUR · USDT · BTC · PGC MONEY IN ₦19,936,843.08 Across all currencies MONEY OUT ₦9,032,270.00 Across all currencies PENDING 1 Awaiting payment desk RECENT TRANSACTIONS DATE REFERENCE TYPE AMOUNT STATUS 13 Dec 2026, 19:11 GP20261213115965 WALLET SEND −₦5,000.00 SUCCESS 13 Dec 2026, 19:11 GP20261213580772 CONVERT +₮1,000.00 SUCCESS 13 Dec 2026, 19:10 GP20261213356932 MINING REWARD +$100.00 SUCCESS 13 Dec 2026, 19:10 GP20261213580005 MINING REWARD +$100.00 SUCCESS 13 Dec 2026, 19:10 GP20261213769260 MINING REWARD +$100.00 SUCCESS 13 Dec 2026, 19:09 GP20261213636362 MINING REWARD +$100.00 SUCCESS 13 Dec 2026, 19:09 GP20261213968056 TRADE PROFIT +$3.45 SUCCESS 13 Dec 2026, 19:08 GP20261213441976 TRADE PROFIT +$1.55 SUCCESS
+
+Errors: Console Errors (4):
+   • Failed to load resource: the server responded with a status of 404 (File not found) (http://127.0.0.1:8090/manifest.json:0)
+   • Manifest fetch from http://127.0.0.1:8090/manifest.json failed, code 404 (http://127.0.0.1:8090/customer.html:0)
+   • Failed to load resource: the server responded with a status of 404 (File not found) (http://127.0.0.1:8090/manifest.json:0)
+   • Manifest fetch from http://127.0.0.1:8090/manifest.json failed, code 404 (http://127.0.0.1:8090/customer.html:0)
+Network Errors (2):
+   • GET http://127.0.0.1:8090/manifest.json → 404 File not found
+   • GET http://127.0.0.1:8090/manifest.json → 404 File not found
+
+Screenshot: /workspace/.screenshots/step_061.png
+Use see-image to view: /workspace/.screenshots/step_061.png
+=== END ===

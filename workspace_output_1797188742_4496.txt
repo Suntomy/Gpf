@@ -1,0 +1,25 @@
+  [17] button "MT4 / MT5 / Max"
+  [18] select "BTC/USD
+                ETH/USD
+                XAU/USD (Gol"
+  [19] button "Buy / Long"
+  [20] button "Sell / Short"
+  [21] input
+  [22] input
+  [23] button "Withdraw profit to bank"
+
+Accessibility tree:
+Page text: GP Global Pilgrim MOTHER BANK PLC GLOBAL PILGRIM ◈ Section Hub 👤 Customer Portal SECTIONS A Global Pilgrim Bank B Global Pilgrim Trading C Global Pilgrim Mining D Global Pilgrim Wallet E Pilgrim Blockchain F Global Pilgrim Network CONTROL ⚙ Master Admin 🛡 Security Terminal ▶ Media & Calls Olawale Abdul-ganiyu Adeshina MASTER Sign out Section B · Markets Global Pilgrim Trading LIVE OA Olawale Abdul-ganiyu Adeshina Master Administrator Terminal Human-Sense Robot Positions Capital MT4 / MT5 / Max CAPITAL $50,000.00 buying power PROFIT BALANCE $0.00 withdrawable OPEN EXPOSURE $0.00 0 positions UNREALISED P&L +$0.00 live mark-to-market MARKET BTC/USD BTC/USD ETH/USD XAU/USD (Gold) EUR/USD GBP/USD USDT/USD PGC/USD FEED Live CoinGecko anchor · tick simulation · 1s 0 ticks Buy / Long Sell / Short Lot size (USD notional) Auto-close after (seconds) Open positions 0 No open positions PROFIT BALANCE $0.00 Withdraw profit to bank Profit sweeps automatically when the robot closes a winning cycle.
+
+Errors: Console Errors (4):
+   • Failed to load resource: the server responded with a status of 404 (File not found) (http://127.0.0.1:8090/manifest.json:0)
+   • Manifest fetch from http://127.0.0.1:8090/manifest.json failed, code 404 (http://127.0.0.1:8090/trading.html:0)
+   • Failed to load resource: the server responded with a status of 404 (File not found) (http://127.0.0.1:8090/manifest.json:0)
+   • Manifest fetch from http://127.0.0.1:8090/manifest.json failed, code 404 (http://127.0.0.1:8090/trading.html:0)
+Network Errors (2):
+   • GET http://127.0.0.1:8090/manifest.json → 404 File not found
+   • GET http://127.0.0.1:8090/manifest.json → 404 File not found
+
+Screenshot: /workspace/.screenshots/step_009.png
+Use see-image to view: /workspace/.screenshots/step_009.png
+=== END ===

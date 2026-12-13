@@ -1,0 +1,45 @@
+  GP.prices = {
+    cache: null,
+    at: 0,
+    fallback: { BTC: 96420, ETH: 3280.5, USDT: 1, USDC: 1, CELO: 0.62, TRX: 0.21, PGC: 0.045, NGN: 0.00065, GBP: 1.27, EUR: 1.09 },
+    get: async function () {
+      if (GP.prices.cache && Date.now() - GP.prices.at < 60000) return GP.prices.cache;
+      try {
+        const r = await fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,tether,usd-coin,celo,tron&vs_currencies=usd", { cache: "no-store" });
+        if (!r.ok) throw new Error("price feed " + r.status);
+        const d = await r.json();
+        const p = Object.assign({}, GP.prices.fallback);
+        if (d.bitcoin) p.BTC = d.bitcoin.usd;
+        if (d.ethereum) p.ETH = d.ethereum.usd;
+        if (d.tether) p.USDT = d.tether.usd;
+        if (d["usd-coin"]) p.USDC = d["usd-coin"].usd;
+        if (d.celo) p.CELO = d.celo.usd;
+        if (d.tron) p.TRX = d.tron.usd;
+        GP.prices.cache = p; GP.prices.at = Date.now();
+        return p;
+      } catch (e) {
+        GP.prices.cache = GP.prices.fallback;
+        GP.prices.at = Date.now();
+        return GP.prices.fallback;
+      }
+    },
+    usd: async function (currency) {
+      const p = await GP.prices.get();
+      return p[currency] || 1;
+    }
+  };
+=== CUR ===
+  GP.CUR = {
+    NGN: { sym: "₦", name: "Nigerian Naira", dec: 2 },
+    USD: { sym: "$", name: "US Dollar", dec: 2 },
+    GBP: { sym: "£", name: "Pound Sterling", dec: 2 },
+    EUR: { sym: "€", name: "Euro", dec: 2 },
+    CNY: { sym: "¥", name: "Chinese Yuan", dec: 2 },
+    USDT: { sym: "₮", name: "Tether USD", dec: 2 },
+    USDC: { sym: "$", name: "USD Coin", dec: 2 },
+    BTC: { sym: "₿", name: "Bitcoin", dec: 8 },
+    ETH: { sym: "Ξ", name: "Ether", dec: 6 },
+    TRX: { sym: "TRX", name: "Tron", dec: 2 },
+    CELO: { sym: "CELO", name: "Celo", dec: 4 },
+    PGC: { sym: "PGC", name: "Pilgrim Coin", dec: 8 }
+  };
