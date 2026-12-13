@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pilgrim Engine Blockchain — PGC</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/owner-banner.png">
+<link rel="stylesheet" href="css/gp.css?v=3">
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="side" id="gp-side"></aside>
+  <main class="main" id="gp-main">
+
+    <div class="tabs" id="chainTabs">
+      <button class="tab active" data-tab="c-explorer">Explorer</button>
+      <button class="tab" data-tab="c-blocks">Blocks</button>
+      <button class="tab" data-tab="c-nodes">Validators</button>
+      <button class="tab" data-tab="c-supply">Supply &amp; Economics</button>
+    </div>
+
+    <section class="panel active" id="c-explorer">
+      <div class="balance-hero">
+        <div class="bh-l">
+          <div class="bh-lbl">PILGRIM ENGINE · PGC CHAIN</div>
+          <div class="bh-val" id="chainHeight">#0</div>
+          <div class="bh-sub">Block height · <span id="chainStatus">SYNCED</span></div>
+          <div class="row mt1" style="gap:.5rem">
+            <button class="btn btn-sm btn-gold" id="btnProduce">Produce block</button>
+            <button class="btn btn-sm btn-ghost" id="btnAutoBlock">Auto-produce</button>
+          </div>
+        </div>
+        <div class="bh-r">
+          <div class="bh-chip"><span>Chain ID</span><b>PGC-MAINNET-01</b></div>
+          <div class="bh-chip"><span>Consensus</span><b>Proof of Work + Validators</b></div>
+          <div class="bh-chip"><span>Block time</span><b>12s</b></div>
+          <div class="bh-chip"><span>Supply</span><b id="chainSupply">0 PGC</b></div>
+        </div>
+      </div>
+
+      <div class="grid g4 mb2" id="chainStats"></div>
+
+      <div class="card mb2">
+        <div class="card-h"><div class="card-t">Search the chain</div></div>
+        <div class="row" style="gap:.5rem">
+          <input id="chainSearch" placeholder="Block height, transaction reference, wallet address or PGC address…" style="flex:1">
+          <button class="btn btn-primary" id="btnSearch">Search</button>
+        </div>
+        <div id="searchResult" class="mt1"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><div class="card-t">Latest blocks</div><span class="badge ok"><span class="dot live"></span> Live</span></div>
+        <div class="table-wrap">
+          <table><thead><tr><th>Height</th><th>Hash</th><th>Age</th><th>Txns</th><th>Validator</th><th>Reward</th></tr></thead><tbody id="latestBlocks"></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="c-blocks">
+      <div class="card">
+        <div class="card-h">
+          <div><div class="card-t">Block ledger</div><h3 style="margin:.1rem 0 0">Every block, hash-linked</h3></div>
+          <button class="btn btn-sm btn-ghost" id="btnExportChain">Export chain</button>
+        </div>
+        <div class="table-wrap">
+          <table><thead><tr><th>Height</th><th>Hash</th><th>Previous hash</th><th>Timestamp</th><th>Txns</th><th>Validator</th><th>Reward</th></tr></thead><tbody id="blockBody"></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="c-nodes">
+      <div class="card mb2">
+        <div class="card-h"><div class="card-t">Validator nodes</div><span class="badge mute" id="nodeCount">0</span></div>
+        <div class="table-wrap">
+          <table><thead><tr><th>Node</th><th>Region</th><th>Role</th><th>Height</th><th>Latency</th><th>Status</th></tr></thead><tbody id="nodeBody"></tbody></table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-h"><div class="card-t">Network topology</div></div>
+        <div id="topology" class="topo"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="c-supply">
+      <div class="grid g2">
+        <div class="card">
+          <div class="card-h"><div class="card-t">Token economics</div></div>
+          <div class="kv"><span>Token</span><b>Pilgrim Coin (PGC)</b></div>
+          <div class="kv"><span>Max supply</span><b>21,000,000 PGC</b></div>
+          <div class="kv"><span>Circulating</span><b id="econCirc">0 PGC</b></div>
+          <div class="kv"><span>Block reward</span><b>50 PGC</b></div>
+          <div class="kv"><span>Halving</span><b>every 210,000 blocks</b></div>
+          <div class="kv"><span>Reference price</span><b id="econPrice">$0.045</b></div>
+          <div class="kv"><span>Market cap</span><b id="econCap">$0.00</b></div>
+          <div class="progress mt1"><i id="supplyBar" style="width:0%"></i></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><div class="card-t">Mining &amp; issuance</div></div>
+          <p class="muted">PGC is issued only through the Pilgrim Engine proof-of-work loop in Section C. Each solved block mints a wallet address and recognises $100 of mining income in the double-entry ledger.</p>
+          <div class="kv"><span>Blocks mined here</span><b id="econBlocks">0</b></div>
+          <div class="kv"><span>Wallets minted</span><b id="econWallets">0</b></div>
+          <div class="kv"><span>Income recognised</span><b id="econIncome">$0.00</b></div>
+          <div class="alert info mt1">PGC is a Global Pilgrim internal chain asset. It is not listed on any external exchange and no public market price is claimed.</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+<div id="toasts"></div>
+<script src="js/gp-core.js?v=4"></script>
+<script src="js/gp-auth.js?v=3"></script>
+<script src="js/gp-chain.js?v=3"></script>
+</body>
+</html>

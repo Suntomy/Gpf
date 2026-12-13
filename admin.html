@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Master Admin — Global Pilgrim Control Centre</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/owner-banner.png">
+<link rel="stylesheet" href="css/gp.css?v=4">
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="side" id="gp-side"></aside>
+  <main class="main" id="gp-main">
+
+    <div class="warn-banner mb1">
+      <span class="ico">⚠</span>
+      <div><strong>Master control — Global Pilgrim Market server head.</strong>
+        Every credit, debit, freeze and approval here posts to the double-entry ledger and is written to the
+        immutable audit trail. Any unauthorised edit to this project damages the entire Pilgrim project.</div>
+    </div>
+
+    <div class="tabs" id="admTabs">
+      <button class="tab active" data-tab="a-overview">Command centre</button>
+      <button class="tab" data-tab="a-approvals">Approvals <span class="badge warn" id="aprCount" style="margin-left:.3rem">0</span></button>
+      <button class="tab" data-tab="a-customers">Customers</button>
+      <button class="tab" data-tab="a-accounts">Accounts &amp; wallets</button>
+      <button class="tab" data-tab="a-messages">Messages <span class="badge info" id="msgCount" style="margin-left:.3rem">0</span></button>
+      <button class="tab" data-tab="a-rails">Rails &amp; cards</button>
+      <button class="tab" data-tab="a-integrations">Integrations</button>
+      <button class="tab" data-tab="a-audit">Audit trail</button>
+      <button class="tab" data-tab="a-certificates">Certificates</button>
+    </div>
+
+    <!-- OVERVIEW -->
+    <section class="panel active" id="a-overview">
+      <div id="masterHero"></div>
+      <div class="grid g4 mt3" id="kpiGrid"></div>
+
+      <div class="split mt3">
+        <div class="card">
+          <div class="card-h"><h3>Live server — who is on the network</h3><span class="badge ok"><span class="dot live"></span> Live</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>User</th><th>Role</th><th>Device</th><th>Network</th><th>Location</th><th>Last seen</th></tr></thead>
+              <tbody id="presenceBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Section health</h3><span class="badge gold">A–G</span></div>
+          <div class="list" id="sectionHealth"></div>
+        </div>
+      </div>
+
+      <div class="split mt3">
+        <div class="card">
+          <div class="card-h"><h3>Engine payouts awaiting your approval</h3><a class="btn btn-sm btn-ghost" href="#" onclick="GPAdmin.go('a-approvals');return false">Open queue</a></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>When</th><th>Kind</th><th>Party</th><th class="num">Amount</th><th>Status</th></tr></thead>
+              <tbody id="pendBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Trial balance</h3><span class="badge" id="tbState">—</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Code</th><th>Account</th><th class="num">Debit</th><th class="num">Credit</th></tr></thead>
+              <tbody id="tbBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPROVALS -->
+    <section class="panel" id="a-approvals">
+      <div class="card">
+        <div class="card-h">
+          <h3>Maker / checker queue</h3>
+          <div class="row" style="gap:.5rem">
+            <select class="mini-select" id="aprFilter">
+              <option value="PENDING">Pending only</option>
+              <option value="APPROVED">Approved</option>
+              <option value="REJECTED">Rejected</option>
+              <option value="ALL">All</option>
+            </select>
+            <button class="btn btn-sm btn-ghost" onclick="GPAdmin.renderApprovals()">Refresh</button>
+          </div>
+        </div>
+        <p class="muted tiny" style="padding:0 1.1rem .6rem">
+          Every payment — whatever the rail or API — lands here first. Funds are held in
+          <span class="mono">2100 Pending Transfers</span> until you approve. Approval posts to
+          <span class="mono">5100 Payouts</span>; rejection reverses the hold.
+        </p>
+        <div class="grid g2" id="aprList" style="padding:0 1.1rem 1.1rem"></div>
+      </div>
+    </section>
+
+    <!-- CUSTOMERS -->
+    <section class="panel" id="a-customers">
+      <div class="card">
+        <div class="card-h">
+          <h3>Customer register</h3>
+          <div class="row" style="gap:.5rem">
+            <input class="mini-input" id="custSearch" placeholder="Search name, email, phone, GP number…">
+            <button class="btn btn-sm btn-gold" onclick="GPAdmin.createCustomer()">+ Create customer</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>GP No</th><th>Name</th><th>Contact</th><th>KYC</th><th class="num">NGN balance</th><th class="num">USD balance</th><th>State</th><th>Actions</th></tr></thead>
+            <tbody id="custBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACCOUNTS -->
+    <section class="panel" id="a-accounts">
+      <div class="card">
+        <div class="card-h"><h3>Every account, every wallet address</h3><span class="badge gold" id="acctCount">0</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Account number</th><th>Owner</th><th>Currency</th><th class="num">Balance</th><th>Send address</th><th>Receive address</th><th>Wallet ID</th></tr></thead>
+            <tbody id="acctBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card mt3">
+        <div class="card-h"><h3>Admin-only deposit</h3><span class="badge info">Limit 50,000,000 USD</span></div>
+        <div class="grid g3" style="padding:0 1.1rem 1.1rem">
+          <div class="field"><label>Customer</label><select id="depCust"></select></div>
+          <div class="field"><label>Destination</label>
+            <select id="depDest">
+              <option value="MONEY">Money account (bank)</option>
+              <option value="TRADING">Trading capital</option>
+              <option value="MINING">Mining balance</option>
+            </select>
+          </div>
+          <div class="field"><label>Amount (USD)</label><input id="depAmt" inputmode="decimal" placeholder="0.00"></div>
+        </div>
+        <div style="padding:0 1.1rem 1.1rem"><button class="btn btn-gold" onclick="GPAdmin.adminDeposit()">Post deposit</button></div>
+      </div>
+    </section>
+
+    <!-- MESSAGES -->
+    <section class="panel" id="a-messages">
+      <div class="split">
+        <div class="card">
+          <div class="card-h"><h3>Inbox</h3><span class="badge info" id="inboxCount">0</span></div>
+          <div class="msg-list" id="inboxList" style="padding:0 1.1rem 1.1rem"></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Broadcast to all customers</h3><span class="badge warn">Secure channel</span></div>
+          <div style="padding:0 1.1rem 1.1rem">
+            <div class="field"><label>Subject</label><input id="bcSubject" placeholder="Service notice"></div>
+            <div class="field"><label>Message</label><textarea id="bcBody" rows="5" placeholder="Type the message every customer will see in their portal…"></textarea></div>
+            <div class="row" style="gap:.5rem">
+              <button class="btn btn-gold" onclick="GPAdmin.broadcast()">Send to all</button>
+              <button class="btn btn-ghost" onclick="GPAdmin.notifyTest()">Test SMS + email</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RAILS -->
+    <section class="panel" id="a-rails">
+      <div class="grid g2">
+        <div class="card">
+          <div class="card-h"><h3>Card rails</h3><span class="badge gold">Visa · Mastercard · Verve</span></div>
+          <div style="padding:0 1.1rem 1.1rem">
+            <div class="field"><label>Card number</label><input id="crdNo" inputmode="numeric" placeholder="5078 8600 0000 0747 6" maxlength="23"></div>
+            <div class="field-row">
+              <div class="field"><label>Name on card</label><input id="crdName" placeholder="Olawale Adeshina"></div>
+              <div class="field"><label>Expiry</label><input id="crdExp" placeholder="MM/YY" maxlength="5"></div>
+              <div class="field"><label>CVV</label><input id="crdCvv" inputmode="numeric" placeholder="229" maxlength="4"></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label>Amount</label><input id="crdAmt" inputmode="decimal" placeholder="0.00"></div>
+              <div class="field"><label>Currency</label>
+                <select id="crdCur"><option>NGN</option><option>USD</option><option>EUR</option><option>GBP</option></select>
+              </div>
+            </div>
+            <div class="field"><label>Direction</label>
+              <select id="crdDir">
+                <option value="IN">Card deposit → admin approves → customer credited</option>
+                <option value="OUT">Card payout → customer debited → admin approves</option>
+              </select>
+            </div>
+            <button class="btn btn-gold" onclick="GPAdmin.cardSubmit()">Submit card instruction</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h3>Remittance &amp; wallets</h3><span class="badge info">Western Union · PayPal</span></div>
+          <div style="padding:0 1.1rem 1.1rem">
+            <div class="field"><label>Provider</label>
+              <select id="remProvider">
+                <option>Western Union</option><option>PayPal</option><option>MoneyGram</option><option>Wise</option>
+              </select>
+            </div>
+            <div class="field"><label>Reference / MTCN</label><input id="remRef" placeholder="MTCN or PayPal transaction ID"></div>
+            <div class="field-row">
+              <div class="field"><label>Customer</label><select id="remCust"></select></div>
+              <div class="field"><label>Amount (USD)</label><input id="remAmt" inputmode="decimal" placeholder="0.00"></div>
+            </div>
+            <button class="btn btn-gold" onclick="GPAdmin.remittance()">Record remittance</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h3>Airtime · Data · Electricity · TV</h3><span class="badge info">VTpass</span></div>
+          <div style="padding:0 1.1rem 1.1rem">
+            <div class="field"><label>Bill type</label>
+              <select id="billType">
+                <option value="AIRTIME">Airtime</option><option value="DATA">Data bundle</option>
+                <option value="ELECTRICITY">Electricity token</option><option value="TV">Cable TV</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <div class="field"><label>Provider</label>
+                <select id="billProvider">
+                  <option>MTN</option><option>Airtel</option><option>Glo</option><option>9mobile</option>
+                  <option>Ikeja Electric</option><option>Eko Electric</option><option>Abuja Electric</option>
+                  <option>DStv</option><option>GOtv</option><option>Startimes</option>
+                </select>
+              </div>
+              <div class="field"><label>Customer / meter / smartcard</label><input id="billTarget" placeholder="0803… or meter number"></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label>Amount (NGN)</label><input id="billAmt" inputmode="decimal" placeholder="0.00"></div>
+              <div class="field"><label>Debit account</label><select id="billAcct"></select></div>
+            </div>
+            <button class="btn btn-gold" onclick="GPAdmin.payBill()">Pay bill</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h3>Card &amp; rail history</h3><span class="badge" id="railCount">0</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>When</th><th>Rail</th><th>Party</th><th class="num">Amount</th><th>Status</th></tr></thead>
+              <tbody id="railBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTEGRATIONS -->
+    <section class="panel" id="a-integrations">
+      <div class="card">
+        <div class="card-h"><h3>Global Pilgrim Engine — primary public gateway</h3><span class="badge ok">#1 rail</span></div>
+        <div class="grid g3" style="padding:0 1.1rem 1.1rem">
+          <div class="field"><label>Base URL</label><input id="ig-pilgrimEngine-baseUrl" placeholder="https://globalpilgrimengine.com"></div>
+          <div class="field"><label>Public API key</label><input id="ig-pilgrimEngine-publicKey" placeholder="pk_live_…"></div>
+          <div class="field"><label>Status</label>
+            <select id="ig-pilgrimEngine-enabled"><option value="true">Primary / enabled</option><option value="false">Disabled</option></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt3">
+        <div class="card-h"><h3>Fallback crypto processors</h3><span class="badge warn">Only used if the Engine is down</span></div>
+        <div class="grid g3" style="padding:0 1.1rem 1.1rem">
+          <div class="field"><label>NOWPayments API key</label><input id="ig-nowpayments-apiKey" placeholder="…"></div>
+          <div class="field"><label>BTCPay server URL</label><input id="ig-btcpay-url" placeholder="https://btcpay.example.com"></div>
+          <div class="field"><label>BTCPay store ID</label><input id="ig-btcpay-storeId" placeholder="…"></div>
+          <div class="field"><label>Cryptomus merchant ID</label><input id="ig-cryptomus-merchantId" placeholder="…"></div>
+          <div class="field"><label>Binance Pay cert serial</label><input id="ig-binancePay-certSn" placeholder="…"></div>
+          <div class="field"><label>Binance Pay secret</label><input id="ig-binancePay-secret" type="password" placeholder="…"></div>
+        </div>
+      </div>
+
+      <div class="card mt3">
+        <div class="card-h"><h3>Identity, data &amp; messaging</h3><span class="badge info">Google · Supabase · Termii · EmailJS</span></div>
+        <div class="grid g3" style="padding:0 1.1rem 1.1rem">
+          <div class="field"><label>Google OAuth Client ID</label><input id="ig-google-clientId" placeholder="…apps.googleusercontent.com"></div>
+          <div class="field"><label>Supabase URL</label><input id="ig-supabase-url" placeholder="https://xyz.supabase.co"></div>
+          <div class="field"><label>Supabase anon key</label><input id="ig-supabase-anonKey" type="password" placeholder="eyJ…"></div>
+          <div class="field"><label>Firebase project ID</label><input id="ig-firebase-projectId" placeholder="…"></div>
+          <div class="field"><label>Firebase API key</label><input id="ig-firebase-apiKey" placeholder="…"></div>
+          <div class="field"><label>Termii API key (SMS)</label><input id="ig-termii-apiKey" type="password" placeholder="…"></div>
+          <div class="field"><label>SMS sender ID</label><input id="ig-termii-sender" placeholder="GlobalPilgm"></div>
+          <div class="field"><label>EmailJS service ID</label><input id="ig-emailjs-serviceId" placeholder="service_…"></div>
+          <div class="field"><label>EmailJS template ID</label><input id="ig-emailjs-templateId" placeholder="template_…"></div>
+          <div class="field"><label>EmailJS public key</label><input id="ig-emailjs-publicKey" placeholder="…"></div>
+          <div class="field"><label>MetaApi token (MT4/MT5)</label><input id="ig-metaapi-token" type="password" placeholder="…"></div>
+          <div class="field"><label>VTpass API key</label><input id="ig-vtpass-apiKey" type="password" placeholder="…"></div>
+          <div class="field"><label>TMDB API key</label><input id="ig-tmdb-apiKey" placeholder="…"></div>
+          <div class="field"><label>Google CSE key</label><input id="ig-googleCse-key" placeholder="…"></div>
+          <div class="field"><label>Google CSE CX</label><input id="ig-googleCse-cx" placeholder="…"></div>
+          <div class="field"><label>Agora App ID (calls)</label><input id="ig-agorA-appId" placeholder="…"></div>
+        </div>
+        <div class="row" style="padding:0 1.1rem 1.1rem;gap:.5rem">
+          <button class="btn btn-gold" onclick="GPAdmin.saveIntegrations()">Save configuration</button>
+          <button class="btn btn-ghost" onclick="GPAdmin.renderIntegrations()">Reload</button>
+          <span class="muted tiny">Keys are stored in this browser only and never transmitted by the platform itself.</span>
+        </div>
+      </div>
+
+      <div class="card mt3">
+        <div class="card-h"><h3>Network endpoints &amp; IP allow-list</h3><span class="badge gold">Unlimited IPs / APIs</span></div>
+        <div style="padding:0 1.1rem 1.1rem">
+          <div class="field"><label>Allowed IPs / CIDR (one per line)</label><textarea id="ipList" rows="4" placeholder="102.89.0.0/16&#10;197.210.0.0/16"></textarea></div>
+          <div class="field"><label>Extra API endpoints (one per line)</label><textarea id="apiList" rows="4" placeholder="https://api.globalpilgrimengine.com/v1&#10;https://api2.globalpilgrimengine.com/v1"></textarea></div>
+          <div class="field-row">
+            <div class="field"><label>Proxy</label><input id="netProxy" placeholder="http://proxy:8080"></div>
+            <div class="field"><label>Protocol</label><select id="netProto"><option>HTTPS</option><option>HTTP</option><option>WSS</option><option>TCP</option></select></div>
+            <div class="field"><label>User ID</label><input id="netUser" placeholder="GP-ENGINE-USER"></div>
+            <div class="field"><label>Password</label><input id="netPass" type="password" placeholder="••••••"></div>
+          </div>
+          <button class="btn btn-gold" onclick="GPAdmin.saveNetwork()">Save network</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- AUDIT -->
+    <section class="panel" id="a-audit">
+      <div class="card">
+        <div class="card-h"><h3>Immutable audit trail</h3><span class="badge" id="auditCount">0</span></div>
+        <div class="feed" id="auditFeed" style="padding:0 1.1rem 1.1rem"></div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATES -->
+    <section class="panel" id="a-certificates">
+      <div class="card">
+        <div class="card-h"><h3>Certificates, ownership &amp; legal records</h3><button class="btn btn-sm btn-gold" onclick="GPAdmin.addCertificate()">+ Register document</button></div>
+        <div class="warn-banner" style="margin:0 1.1rem 1rem">
+          <span class="ico">⚠</span>
+          <div><strong>Never fabricate a licence.</strong> This register only holds documents you actually upload or
+            reference. Nothing here generates a certificate of incorporation, banking licence or regulatory approval.</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Type</th><th>Title</th><th>Issuer</th><th>Reference</th><th>Issued</th><th>File</th><th></th></tr></thead>
+            <tbody id="certBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="js/gp-core.js?v=4"></script>
+<script src="js/gp-auth.js?v=4"></script>
+<script src="js/gp-admin.js?v=1"></script>
+</body>
+</html>

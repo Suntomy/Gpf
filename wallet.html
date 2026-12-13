@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Global Pilgrim Wallet — Multi-Chain Custody</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/owner-banner.png">
+<link rel="stylesheet" href="css/gp.css?v=3">
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="side" id="gp-side"></aside>
+  <main class="main" id="gp-main">
+
+    <div class="tabs" id="walTabs">
+      <button class="tab active" data-tab="w-home">Overview</button>
+      <button class="tab" data-tab="w-send">Send</button>
+      <button class="tab" data-tab="w-receive">Receive</button>
+      <button class="tab" data-tab="w-convert">Convert</button>
+      <button class="tab" data-tab="w-links">Linked Exchanges</button>
+      <button class="tab" data-tab="w-owner" id="tabOwner">Owner Control</button>
+    </div>
+
+    <!-- OVERVIEW -->
+    <section class="panel active" id="w-home">
+      <div class="balance-hero">
+        <div class="bh-l">
+          <div class="bh-lbl">TOTAL PORTFOLIO VALUE</div>
+          <div class="bh-val" id="portUSD">$0.00</div>
+          <div class="bh-sub" id="portNGN">₦0.00 · <span id="walCount">0 wallets</span></div>
+          <div class="row mt1" style="gap:.5rem">
+            <button class="btn btn-sm btn-gold" onclick="GPWallet.go('w-send')">Send</button>
+            <button class="btn btn-sm btn-ghost" onclick="GPWallet.go('w-receive')">Receive</button>
+            <button class="btn btn-sm btn-ghost" onclick="GPWallet.go('w-convert')">Convert</button>
+          </div>
+        </div>
+        <div class="bh-r">
+          <div class="bh-chip"><span>Wallet ID</span><b id="walId">—</b></div>
+          <div class="bh-chip"><span>Custody</span><b>Hybrid · Owner-controlled</b></div>
+          <div class="bh-chip"><span>Network</span><b>Global Pilgrim Engine</b></div>
+          <div class="bh-chip"><span>Status</span><b class="gold" id="walStatus">ACTIVE</b></div>
+        </div>
+      </div>
+
+      <div class="grid g4 mb2" id="walStats"></div>
+
+      <div class="card">
+        <div class="card-h"><div class="card-t">Wallets</div><span class="badge mute" id="walletsBadge">0</span></div>
+        <div class="wal-grid" id="walGrid"></div>
+      </div>
+
+      <div class="card mt2">
+        <div class="card-h"><div class="card-t">Recent wallet activity</div></div>
+        <div class="table-wrap">
+          <table><thead><tr><th>Time</th><th>Reference</th><th>Type</th><th>From</th><th>To</th><th>Amount</th><th>Status</th></tr></thead><tbody id="walTxBody"></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEND -->
+    <section class="panel" id="w-send">
+      <div class="split">
+        <div class="card">
+          <div class="card-h"><div class="card-t">Send crypto or cash</div></div>
+          <label class="field"><span>From wallet</span><select id="sFrom"></select></label>
+          <label class="field"><span>Destination</span>
+            <select id="sDest">
+              <option value="INTERNAL">Global Pilgrim user (instant, free)</option>
+              <option value="EXTERNAL">External wallet address / other chain</option>
+              <option value="BANK">Bank account (NIP / SWIFT)</option>
+            </select>
+          </label>
+          <div id="sFields"></div>
+          <label class="field"><span>Amount</span><input id="sAmount" type="number" step="0.00000001" placeholder="0.00"></label>
+          <label class="field"><span>Narration</span><input id="sMemo" placeholder="What is this for?"></label>
+          <div class="kv"><span>Network fee</span><b id="sFee">—</b></div>
+          <div class="kv"><span>Total debit</span><b id="sTotal">—</b></div>
+          <button class="btn btn-gold block mt1" id="btnSend">Seal &amp; send</button>
+          <p class="hint mt1">Every transfer is signed by the Global Pilgrim engine. External transfers are held for maker/checker approval before funds leave custody.</p>
+        </div>
+        <div class="card">
+          <div class="card-h"><div class="card-t">Routing preview</div></div>
+          <div id="routePreview" class="empty">Choose a destination to preview the route.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECEIVE -->
+    <section class="panel" id="w-receive">
+      <div class="split">
+        <div class="card">
+          <div class="card-h"><div class="card-t">Receive funds</div></div>
+          <label class="field"><span>Into wallet</span><select id="rWallet"></select></label>
+          <div class="recv-box">
+            <div class="recv-qr"><img id="rQr" alt="QR code" width="170" height="170"></div>
+            <div class="recv-info">
+              <div class="tiny muted">RECEIVE ADDRESS</div>
+              <div class="mono recv-addr" id="rAddr">—</div>
+              <div class="row mt1" style="gap:.4rem">
+                <button class="btn btn-sm btn-primary" id="btnCopyAddr">Copy address</button>
+                <button class="btn btn-sm btn-ghost" id="btnCopySend">Copy send address</button>
+              </div>
+              <div class="kv mt1"><span>Network</span><b id="rNet">—</b></div>
+              <div class="kv"><span>Send address</span><b class="mono tiny" id="rSend">—</b></div>
+              <div class="kv"><span>Status</span><b id="rStatus">—</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><div class="card-t">Address book</div></div>
+          <div id="addrBook" class="folder-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONVERT -->
+    <section class="panel" id="w-convert">
+      <div class="split">
+        <div class="card">
+          <div class="card-h"><div class="card-t">Convert crypto ⇄ cash</div></div>
+          <label class="field"><span>From</span><select id="cFrom"></select></label>
+          <label class="field"><span>To</span><select id="cTo"></select></label>
+          <label class="field"><span>Amount</span><input id="cAmount" type="number" step="0.00000001" placeholder="0.00"></label>
+          <div class="kv"><span>Rate</span><b id="cRate">—</b></div>
+          <div class="kv"><span>Fee (0.5%)</span><b id="cFee">—</b></div>
+          <div class="kv"><span>You receive</span><b id="cOut" class="gold">—</b></div>
+          <button class="btn btn-gold block mt1" id="btnConvert">Convert now</button>
+        </div>
+        <div class="card">
+          <div class="card-h"><div class="card-t">Live rates</div></div>
+          <div id="rateBoard" class="rate-board"></div>
+          <div class="alert info mt1">Crypto prices are pulled from CoinGecko where available and fall back to the Pilgrim reference book. Cash conversions settle instantly into your bank wallet.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LINKED EXCHANGES -->
+    <section class="panel" id="w-links">
+      <div class="card mb2">
+        <div class="card-h">
+          <div><div class="card-t">Linked custody &amp; exchanges</div><h3 style="margin:.1rem 0 0">Double dashboard</h3></div>
+          <span class="badge gold">OWNER LINKED</span>
+        </div>
+        <p class="muted">Any wallet registered from the owner's account links straight to the owner's master account. The owner sees and controls every linked dashboard — edit, transfer, credit, debit and exchange — and can send funds that appear to originate from the linked venue.</p>
+        <div class="link-grid" id="linkGrid"></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><div class="card-t">Linked accounts</div><span class="badge mute" id="linkCount">0</span></div>
+        <div class="table-wrap">
+          <table><thead><tr><th>Provider</th><th>Account holder</th><th>Label</th><th>Balance</th><th>Status</th><th>Actions</th></tr></thead><tbody id="linkBody"></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- OWNER CONTROL -->
+    <section class="panel" id="w-owner">
+      <div class="card mb2">
+        <div class="card-h"><div class="card-t">Master wallet control</div><span class="badge bad">MASTER ONLY</span></div>
+        <div class="grid g4" id="ownerStats"></div>
+      </div>
+      <div class="card">
+        <div class="card-h">
+          <div><div class="card-t">All customer wallets</div></div>
+          <input id="owSearch" placeholder="Search customer, account or address…" style="width:260px">
+        </div>
+        <div class="table-wrap">
+          <table><thead><tr><th>Customer</th><th>Wallet / Account</th><th>Currency</th><th>Balance</th><th>Receive address</th><th>Actions</th></tr></thead><tbody id="ownerBody"></tbody></table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+<div id="toasts"></div>
+<script src="js/gp-core.js?v=4"></script>
+<script src="js/gp-auth.js?v=3"></script>
+<script src="js/gp-wallet.js?v=3"></script>
+</body>
+</html>

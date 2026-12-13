@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Global Pilgrim Mining — Manual, Automatic &amp; Robot</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/owner-banner.png">
+<link rel="stylesheet" href="css/gp.css?v=3">
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="side" id="gp-side"></aside>
+  <main class="main" id="gp-main">
+
+    <div class="tabs" id="mineTabs">
+      <button class="tab active" data-tab="m-floor">Mining Floor</button>
+      <button class="tab" data-tab="m-wallets">Wallet Vault</button>
+      <button class="tab" data-tab="m-folders">Folders</button>
+      <button class="tab" data-tab="m-robot">Robot &amp; Modes</button>
+      <button class="tab" data-tab="m-ledger">Reward Ledger</button>
+    </div>
+
+    <!-- MINING FLOOR -->
+    <section class="panel active" id="m-floor">
+      <div class="grid g4 mb2" id="mineStats"></div>
+
+      <div class="split">
+        <div class="card">
+          <div class="card-h">
+            <div>
+              <div class="card-t">Pilgrim Engine · Proof of Work</div>
+              <h3 style="margin:.1rem 0 0">Mining floor</h3>
+            </div>
+            <span class="badge ok"><span class="dot live"></span> 24/7</span>
+          </div>
+
+          <div class="mine-stage">
+            <div class="mine-ring" id="mineRing">
+              <div class="mine-core">
+                <div class="mine-hash" id="hashCount">0</div>
+                <div class="tiny muted">HASHES</div>
+              </div>
+            </div>
+            <div class="mine-meta">
+              <div class="kv"><span>Mode</span><b id="modeLabel">MANUAL</b></div>
+              <div class="kv"><span>Hash rate</span><b id="hashRate">0 H/s</b></div>
+              <div class="kv"><span>Difficulty</span><b id="difficulty">PGC-24</b></div>
+              <div class="kv"><span>Uptime</span><b id="uptime">—</b></div>
+              <div class="kv"><span>Last block</span><b id="lastBlock" class="mono tiny">—</b></div>
+            </div>
+          </div>
+
+          <div class="row" style="gap:.5rem;flex-wrap:wrap;margin-top:1rem">
+            <button class="btn btn-gold" id="btnManual">⛏ Mine one block (manual)</button>
+            <button class="btn btn-primary" id="btnAuto">▶ Start automatic</button>
+            <button class="btn btn-ghost" id="btnRobotStart">🤖 Start robot miner</button>
+            <button class="btn btn-danger" id="btnStop">■ Stop</button>
+          </div>
+          <p class="hint mt1">Each solved block mints a fresh Pilgrim wallet address, files it into a folder, and credits the master administrator <b>$100.00</b> of mining profit. Mining keeps running while this floor is open and resumes automatically when you return.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><div class="card-t">Live reward feed</div><span class="badge mute" id="feedCount">0</span></div>
+          <div id="mineFeed" class="feed"><div class="empty">No blocks solved yet. Start mining to mint your first wallet.</div></div>
+        </div>
+      </div>
+
+      <div class="card mt2">
+        <div class="card-h"><div class="card-t">Pilgrim wallet address generator</div></div>
+        <div class="grid g2">
+          <div>
+            <label class="field"><span>Folder to file the new address into</span>
+              <select id="genFolder"></select>
+            </label>
+            <label class="field"><span>Address network</span>
+              <select id="genChain">
+                <option value="PGC">PGC · Pilgrim Engine (native)</option>
+                <option value="USDT">USDT · BEP20 / TRC20 / CELO</option>
+                <option value="BTC">BTC · Bitcoin</option>
+                <option value="ETH">ETH · Ethereum</option>
+                <option value="TRX">TRX · Tron</option>
+                <option value="CELO">CELO · Celo</option>
+              </select>
+            </label>
+            <button class="btn btn-primary block" id="btnGen">Generate wallet address → credit $100</button>
+          </div>
+          <div>
+            <div class="kv"><span>Owner wallet ID</span><b class="mono" id="genWalletId">—</b></div>
+            <div class="kv"><span>Receive address</span><b class="mono tiny" id="genRecv">—</b></div>
+            <div class="kv"><span>Send address</span><b class="mono tiny" id="genSend">—</b></div>
+            <div class="kv"><span>Status</span><b id="genStatus">—</b></div>
+            <div class="alert info mt1">Every account number in Global Pilgrim owns a wallet address, and every balance owns a sending and a receiving address. Generated addresses are marked <b>DERIVED</b> until on-chain keys are provisioned.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WALLET VAULT -->
+    <section class="panel" id="m-wallets">
+      <div class="card">
+        <div class="card-h">
+          <div><div class="card-t">Wallet vault</div><h3 style="margin:.1rem 0 0">Generated Pilgrim addresses</h3></div>
+          <div class="row" style="gap:.4rem">
+            <input id="wSearch" placeholder="Search address or folder…" style="width:220px">
+            <button class="btn btn-sm btn-ghost" id="btnExportWallets">Export CSV</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Wallet ID</th><th>Address</th><th>Chain</th><th>Folder</th><th>Created</th><th>Credited</th><th></th></tr></thead>
+            <tbody id="walletBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOLDERS -->
+    <section class="panel" id="m-folders">
+      <div class="split">
+        <div class="card">
+          <div class="card-h"><div class="card-t">Create a folder</div></div>
+          <label class="field"><span>Folder name</span><input id="folderName" placeholder="e.g. Owner Master Wallets"></label>
+          <label class="field"><span>Owner</span><select id="folderOwner"></select></label>
+          <button class="btn btn-gold block" id="btnFolder">Create folder</button>
+          <p class="hint mt1">Folders group generated wallet addresses so each customer, project or baby central keeps its own vault.</p>
+        </div>
+        <div class="card">
+          <div class="card-h"><div class="card-t">Folders</div><span class="badge mute" id="folderCount">0</span></div>
+          <div id="folderList" class="folder-list"></div>
+        </div>
+      </div>
+      <div class="card mt2" id="folderViewCard" style="display:none">
+        <div class="card-h"><div class="card-t" id="folderViewTitle">Folder</div><button class="btn btn-xs btn-ghost" onclick="GPMine.closeFolder()">Close</button></div>
+        <div class="table-wrap">
+          <table><thead><tr><th>Wallet ID</th><th>Address</th><th>Chain</th><th>Created</th><th>Credited</th></tr></thead><tbody id="folderViewBody"></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROBOT -->
+    <section class="panel" id="m-robot">
+      <div class="split">
+        <div class="card">
+          <div class="card-h"><div class="card-t">Robot miner</div><span class="badge" id="robotBadge">IDLE</span></div>
+          <p class="muted">The robot miner runs the Pilgrim Engine continuously: it hashes, solves blocks, mints wallet addresses into the selected folder and credits the administrator $100 per wallet — day and night, 24/7.</p>
+          <div class="grid g2">
+            <label class="field"><span>Mode</span>
+              <select id="robotMode">
+                <option value="MANUAL">Manual — you press mine</option>
+                <option value="AUTOMATIC" selected>Automatic — timed blocks</option>
+                <option value="ROBOT">Robot — continuous human-sense</option>
+              </select>
+            </label>
+            <label class="field"><span>Block interval (seconds)</span><input id="robotInterval" type="number" min="2" value="8"></label>
+            <label class="field"><span>Hashes per tick</span><input id="robotHashes" type="number" min="1" value="120"></label>
+            <label class="field"><span>Auto-file folder</span><select id="robotFolder"></select></label>
+          </div>
+          <div class="row" style="gap:.5rem">
+            <button class="btn btn-primary" id="btnRobotOn">Start robot</button>
+            <button class="btn btn-danger" id="btnRobotOff">Stop robot</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><div class="card-t">Robot telemetry</div></div>
+          <div class="kv"><span>Status</span><b id="rStatus">Idle</b></div>
+          <div class="kv"><span>Started</span><b id="rStarted">—</b></div>
+          <div class="kv"><span>Blocks solved</span><b id="rBlocks">0</b></div>
+          <div class="kv"><span>Wallets minted</span><b id="rWallets">0</b></div>
+          <div class="kv"><span>Profit credited</span><b id="rProfit">$0.00</b></div>
+          <div class="progress mt1"><i id="rBar" style="width:0%"></i></div>
+          <div class="alert warn mt1">Mining rewards are booked to the double-entry ledger: <b>DR 1010 Custody Crypto</b> / <b>CR 4200 Mining Income</b>, then settled to the owner's USD account.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEDGER -->
+    <section class="panel" id="m-ledger">
+      <div class="card">
+        <div class="card-h">
+          <div><div class="card-t">Mining reward ledger</div><h3 style="margin:.1rem 0 0">Every $100 credit, double-entry</h3></div>
+          <button class="btn btn-sm btn-ghost" id="btnExportRewards">Export CSV</button>
+        </div>
+        <div class="table-wrap">
+          <table><thead><tr><th>Time</th><th>Reference</th><th>Wallet</th><th>Chain</th><th>Amount</th><th>Status</th></tr></thead><tbody id="rewardBody"></tbody></table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+<div id="toasts"></div>
+<script src="js/gp-core.js?v=4"></script>
+<script src="js/gp-auth.js?v=3"></script>
+<script src="js/gp-mining.js?v=3"></script>
+</body>
+</html>

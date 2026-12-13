@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Global Pilgrim — Customer Portal</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/owner-banner.png">
+<link rel="stylesheet" href="css/gp.css?v=3">
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body class="portal-body">
+
+<!-- ================= AUTH VIEW ================= -->
+<div id="authView" class="portal-auth">
+  <div class="pa-art">
+    <div class="brand">
+      <div class="brand-mark">GP</div>
+      <div class="brand-txt"><strong>Global Pilgrim</strong><span>Mother Bank Plc</span></div>
+    </div>
+    <h1>Banking that lifts you up.</h1>
+    <p class="muted">Open a Global Pilgrim account, hold naira and dollars, link a wallet and move money anywhere in the world. This portal is separate from the administrative dashboard — it connects only through the Global Pilgrim API and your network address.</p>
+    <div class="pa-chips">
+      <span class="chip">Instant NGN &amp; USD accounts</span>
+      <span class="chip">Every account has a wallet address</span>
+      <span class="chip">Crypto ⇄ cash</span>
+      <span class="chip">NIP · SWIFT · SEPA</span>
+    </div>
+    <div class="warn-banner mt2">
+      <span class="ico">⚠</span><div><strong>Security notice.</strong> This portal never exposes administrative functions. If anyone alters or clones this project, the entire Pilgrim ledger — including every baby central — is damaged and the intrusion is traced by the security terminal.
+    </div></div>
+    <a class="btn btn-sm btn-ghost mt2" href="index.html">← Staff / owner sign in</a>
+  </div>
+
+  <div class="pa-form">
+    <div class="tabs" id="authTabs">
+      <button class="tab active" data-tab="p-login">Sign in</button>
+      <button class="tab" data-tab="p-register">Open an account</button>
+    </div>
+
+    <!-- LOGIN -->
+    <section class="panel active" id="p-login">
+      <h2 style="margin:.2rem 0 .2rem">Welcome back</h2>
+      <p class="muted mb2">Use your account number, phone, email or Global Pilgrim number.</p>
+      <label class="field"><span>Identifier</span><input id="lgId" placeholder="Account number, phone, email or GP No."></label>
+      <label class="field"><span>Password</span><input id="lgPass" type="password" placeholder="Your password"></label>
+      <button class="btn btn-gold block" id="btnLogin">Sign in</button>
+      <div class="hint mt1">No account yet? Choose <b>Open an account</b> above.</div>
+    </section>
+
+    <!-- REGISTER -->
+    <section class="panel" id="p-register">
+      <h2 style="margin:.2rem 0 .2rem">Open your account</h2>
+      <p class="muted mb2">All fields marked * are required. Identity documents are stored in your encrypted browser vault.</p>
+
+      <div class="grid g2">
+        <label class="field"><span>Full name *</span><input id="rgName" placeholder="As it appears on your ID"></label>
+        <label class="field"><span>Email *</span><input id="rgEmail" type="email" placeholder="you@example.com"></label>
+        <label class="field"><span>Phone *</span><input id="rgPhone" placeholder="+234…"></label>
+        <label class="field"><span>Date of birth *</span><input id="rgDob" type="date"></label>
+        <label class="field"><span>Nationality *</span><input id="rgNat" value="Nigerian"></label>
+        <label class="field"><span>State / City *</span><input id="rgCity" placeholder="Lagos"></label>
+        <label class="field"><span>BVN *</span><input id="rgBvn" placeholder="11 digits" maxlength="11"></label>
+        <label class="field"><span>NIN *</span><input id="rgNin" placeholder="11 digits" maxlength="11"></label>
+      </div>
+      <label class="field"><span>Residential address *</span><input id="rgAddr" placeholder="Street, house number, city"></label>
+
+      <div class="grid g2">
+        <label class="field"><span>Password *</span><input id="rgPass" type="password" placeholder="Minimum 8 characters"></label>
+        <label class="field"><span>Confirm password *</span><input id="rgPass2" type="password"></label>
+      </div>
+
+      <div class="alert info" id="ownerHint" style="display:none">
+        <b>Owner credentials detected.</b> This account will be registered under <b>Olawale Abdul-ganiyu Adeshina</b> and linked to the master account.
+      </div>
+
+      <h3 class="mt2" style="font-size:1rem">Identity documents</h3>
+      <div class="grid g3">
+        <label class="upload-box" id="upPassport">
+          <input type="file" accept="image/*" data-doc="passport" hidden>
+          <span class="ub-ico">🪪</span><span class="ub-t">Passport photograph</span>
+          <span class="ub-s">JPG or PNG · max 5 MB</span>
+          <img class="ub-prev" alt="">
+        </label>
+        <label class="upload-box" id="upId">
+          <input type="file" accept="image/*" data-doc="id" hidden>
+          <span class="ub-ico">📄</span><span class="ub-t">Government ID</span>
+          <span class="ub-s">NIN slip, driver's licence or passport</span>
+          <img class="ub-prev" alt="">
+        </label>
+        <label class="upload-box" id="upSelfie">
+          <input type="file" accept="image/*" data-doc="selfie" hidden>
+          <span class="ub-ico">🤳</span><span class="ub-t">Live selfie</span>
+          <span class="ub-s">Hold your ID next to your face</span>
+          <img class="ub-prev" alt="">
+        </label>
+      </div>
+
+      <h3 class="mt2" style="font-size:1rem">Wallet linking</h3>
+      <div class="grid g2">
+        <label class="field"><span>Crypto wallet address (optional)</span><input id="rgWallet" placeholder="0x… / bc1… / T…"></label>
+        <label class="field"><span>Network</span><select id="rgNet"><option>BEP20</option><option>TRC20</option><option>ERC20</option><option>Bitcoin</option><option>Pilgrim Engine</option></select></label>
+      </div>
+
+      <label class="check mt1"><input type="checkbox" id="rgConsent"><span>I consent to Global Pilgrim processing my identity data for KYC and to the double-entry ledger recording every transaction.</span></label>
+      <label class="check"><input type="checkbox" id="rgTerms"><span>I accept the account terms, anti-money-laundering policy and privacy notice.</span></label>
+
+      <button class="btn btn-gold block mt1" id="btnRegister">Create my account</button>
+      <div id="regOut" class="mt1"></div>
+    </section>
+  </div>
+</div>
+
+<!-- ================= DASHBOARD VIEW ================= -->
+<div id="dashView" style="display:none">
+  <header class="portal-top">
+    <div class="brand">
+      <div class="brand-mark sm">GP</div>
+      <div class="brand-txt"><strong>Global Pilgrim</strong><span>Customer Portal</span></div>
+    </div>
+    <div class="row" style="gap:.6rem">
+      <span class="badge ok"><span class="dot live"></span> API linked</span>
+      <div class="who"><div class="avatar" id="pAvatar">GP</div><div><b id="pName">—</b><span id="pNo">—</span></div></div>
+      <button class="btn btn-sm btn-ghost" id="btnLogout">Sign out</button>
+    </div>
+  </header>
+
+  <div class="portal-wrap">
+    <nav class="portal-nav" id="pNav">
+      <button class="pn active" data-tab="p-home">Overview</button>
+      <button class="pn" data-tab="p-transfer">Transfer</button>
+      <button class="pn" data-tab="p-wallets">Wallets</button>
+      <button class="pn" data-tab="p-history">History</button>
+      <button class="pn" data-tab="p-kyc">KYC &amp; Profile</button>
+      <button class="pn" data-tab="p-support">Support</button>
+    </nav>
+
+    <main class="portal-main">
+      <section class="panel active" id="p-home">
+        <div class="balance-hero">
+          <div class="bh-l">
+            <div class="bh-lbl">AVAILABLE BALANCE</div>
+            <div class="bh-val" id="pBalance">₦0.00</div>
+            <div class="bh-sub" id="pSub">—</div>
+            <div class="row mt1" style="gap:.5rem">
+              <button class="btn btn-sm btn-gold" onclick="GPPortal.go('p-transfer')">Transfer</button>
+              <button class="btn btn-sm btn-ghost" onclick="GPPortal.go('p-wallets')">Wallets</button>
+            </div>
+          </div>
+          <div class="bh-r">
+            <div class="bh-chip"><span>Account</span><b id="pAcct">—</b></div>
+            <div class="bh-chip"><span>Wallet ID</span><b id="pWalletId">—</b></div>
+            <div class="bh-chip"><span>KYC</span><b id="pKyc">—</b></div>
+            <div class="bh-chip"><span>Status</span><b id="pStatus">—</b></div>
+          </div>
+        </div>
+        <div class="grid g4 mb2" id="pStats"></div>
+        <div class="card">
+          <div class="card-h"><div class="card-t">Recent transactions</div></div>
+          <div class="table-wrap"><table><thead><tr><th>Date</th><th>Reference</th><th>Type</th><th>Amount</th><th>Status</th></tr></thead><tbody id="pTxBody"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="panel" id="p-transfer">
+        <div class="split">
+          <div class="card">
+            <div class="card-h"><div class="card-t">Send money</div></div>
+            <label class="field"><span>From</span><select id="tFrom"></select></label>
+            <label class="field"><span>To</span><select id="tKind">
+              <option value="INTERNAL">Global Pilgrim user (instant)</option>
+              <option value="BANK">Bank account (NIP)</option>
+            </select></label>
+            <div id="tFields"></div>
+            <label class="field"><span>Amount</span><input id="tAmount" type="number" step="0.01" placeholder="0.00"></label>
+            <label class="field"><span>Narration</span><input id="tMemo" placeholder="What is this for?"></label>
+            <button class="btn btn-gold block mt1" id="btnTransfer">Send</button>
+          </div>
+          <div class="card">
+            <div class="card-h"><div class="card-t">Limits &amp; fees</div></div>
+            <div class="kv"><span>Internal transfer</span><b>Free · instant</b></div>
+            <div class="kv"><span>NIP transfer</span><b>₦50 flat</b></div>
+            <div class="kv"><span>Daily limit</span><b>₦5,000,000</b></div>
+            <div class="kv"><span>International</span><b>Via SWIFT · approval required</b></div>
+            <div class="alert info mt1">External bank payments are reviewed by the Global Pilgrim payment desk before funds leave. You will be notified on approval.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="p-wallets">
+        <div class="card">
+          <div class="card-h"><div class="card-t">My wallets</div></div>
+          <div class="wal-grid" id="pWalGrid"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="p-history">
+        <div class="card">
+          <div class="card-h"><div class="card-t">Full statement</div><button class="btn btn-sm btn-ghost" id="btnExportStmt">Export CSV</button></div>
+          <div class="table-wrap"><table><thead><tr><th>Date</th><th>Reference</th><th>Type</th><th>From</th><th>To</th><th>Amount</th><th>Status</th></tr></thead><tbody id="pHistBody"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="panel" id="p-kyc">
+        <div class="split">
+          <div class="card">
+            <div class="card-h"><div class="card-t">Profile</div></div>
+            <div id="pProfile"></div>
+          </div>
+          <div class="card">
+            <div class="card-h"><div class="card-t">KYC documents</div><span class="badge" id="kycBadge">—</span></div>
+            <div id="pDocs" class="doc-grid"></div>
+            <div class="alert info mt1">Documents are held in this browser vault. Uploading again replaces the previous copy.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="p-support">
+        <div class="split">
+          <div class="card">
+            <div class="card-h"><div class="card-t">Message the administrator</div></div>
+            <label class="field"><span>Subject</span><input id="msgSubject" placeholder="What do you need help with?"></label>
+            <label class="field"><span>Message</span><textarea id="msgBody" rows="5" placeholder="Type your message…"></textarea></label>
+            <button class="btn btn-gold block" id="btnMsg">Send message</button>
+          </div>
+          <div class="card">
+            <div class="card-h"><div class="card-t">Conversation</div></div>
+            <div id="msgList" class="msg-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div id="toasts"></div>
+<script src="js/gp-core.js?v=4"></script>
+<script src="js/gp-auth.js?v=4"></script>
+<script src="js/gp-portal.js?v=3"></script>
+</body>
+</html>

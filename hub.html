@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Global Pilgrim — Section Hub</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/owner-banner.png">
+<link rel="stylesheet" href="css/gp.css?v=3">
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+
+<div class="shell">
+  <aside class="side" id="gp-side"></aside>
+  <main class="main" id="gp-main">
+
+    <!-- hero -->
+    <section class="balance-hero mb3">
+      <div class="row-between" style="align-items:flex-start">
+        <div>
+          <div class="bal-label">Master console · Global Pilgrim Market server</div>
+          <h1 style="margin:.35rem 0 .2rem;font-size:clamp(1.5rem,3vw,2.1rem)">Welcome back, Owner</h1>
+          <div class="bal-sub" id="ownerLine">Olawale Abdul-ganiyu Adeshina · GP00000001</div>
+          <div class="row mt2" style="gap:.45rem">
+            <span class="badge ok"><span class="dot live"></span> Central alliance online</span>
+            <span class="badge gold">Head office</span>
+            <span class="badge info" id="deviceBadge">—</span>
+          </div>
+        </div>
+        <div class="tr">
+          <div class="bal-label">Total consolidated balance</div>
+          <div class="bal-amt" id="totalBal">₦0.00</div>
+          <div class="bal-sub" id="totalSub">across all customer accounts</div>
+        </div>
+      </div>
+      <div class="bal-actions">
+        <a class="btn btn-gold btn-sm" href="admin.html">Open master admin</a>
+        <a class="btn btn-sm" href="bank.html">Bank operations</a>
+        <a class="btn btn-sm" href="security.html">Security terminal</a>
+        <button class="btn btn-sm btn-ghost" onclick="document.getElementById('idDialog').showModal()">Owner ID card</button>
+      </div>
+    </section>
+
+    <!-- live strip -->
+    <div class="grid g4 mb3" id="statStrip"></div>
+
+    <!-- warning -->
+    <div class="warn-banner mb3">
+      <span class="ico">⚠</span>
+      <div>
+        <strong>Do not hack or edit this project.</strong>
+        Every section below is wired to the same ledger and the same satellite network.
+        Altering, injecting into or cloning this codebase damages the entire Pilgrim project,
+        corrupts the double-entry ledger of every baby central, and will be traced through the
+        security terminal (device serial, IP, geolocation and camera).
+      </div>
+    </div>
+
+    <!-- section tiles -->
+    <div class="row-between mb2">
+      <div>
+        <div class="card-t">Choose a section</div>
+        <h2 style="margin:.2rem 0 0">Seven doors, one engine</h2>
+      </div>
+      <span class="badge mute">A – G</span>
+    </div>
+
+    <div class="tiles mb3" id="tiles"></div>
+
+    <!-- activity -->
+    <div class="split">
+      <div class="card">
+        <div class="card-h"><h3>Live transaction feed</h3><span class="badge ok"><span class="dot live"></span> streaming</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Reference</th><th>Type</th><th>Narration</th><th class="num">Amount</th><th>Status</th></tr></thead>
+            <tbody id="feed"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>Central alliance</h3><span class="badge gold">F</span></div>
+        <div class="list" id="centrals"></div>
+      </div>
+    </div>
+
+    <div class="tiny mute2 mt3 tc">
+      Global Pilgrim Mother Bank Plc · Together for a Greater World · v<span id="ver"></span>
+    </div>
+  </main>
+</div>
+
+<dialog id="idDialog" style="border:0;background:transparent;padding:0;max-width:min(760px,94vw)">
+  <img src="assets/owner-id.png" alt="Owner identification card" style="border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.7)">
+  <div class="tc mt2"><button class="btn btn-sm" onclick="document.getElementById('idDialog').close()">Close</button></div>
+</dialog>
+
+<div id="toasts"></div>
+<script src="js/gp-core.js?v=4"></script>
+<script src="js/gp-auth.js?v=3"></script>
+<script>
+(function () {
+  const U = GP.util;
+  const SECTIONS = [
+    { letter:"A", title:"Global Pilgrim Bank", desc:"Core banking: admin dashboard, customer accounts, NIP/SWIFT transfers and a live double-entry ledger.", href:"bank.html" },
+    { letter:"B", title:"Global Pilgrim Trading", desc:"Forex, MT4/MT5 terminals and the human-sense robot that reads six seconds of market motion.", href:"trading.html" },
+    { letter:"C", title:"Global Pilgrim Mining", desc:"Manual, automatic and robot mining. Generates wallet addresses into folders and credits the admin $100 per wallet.", href:"mining.html" },
+    { letter:"D", title:"Global Pilgrim Wallet", desc:"Multi-chain wallet. Send, receive, convert crypto to bank cash and back — linked straight to the owner account.", href:"wallet.html" },
+    { letter:"E", title:"Pilgrim Engine Blockchain", desc:"Pilgrim Coin (PGC) as its own chain: explorer, validator nodes and block production.", href:"blockchain.html" },
+    { letter:"F", title:"Global Pilgrim Network", desc:"The vacuum satellite network carrying every function. Baby centrals report and synchronise here.", href:"network.html" },
+    { letter:"G", title:"Customer Portal", desc:"Detachable customer section. Registers, logs in and transacts over the network — never reaches the admin dashboard.", href:"customer.html" },
+    { letter:"⚙", title:"Master Admin", desc:"Approve every payment, freeze or credit any account, configure integrations and read the audit trail.", href:"admin.html" },
+    { letter:"▶", title:"Media & Calls", desc:"Television, DStv, radio, Movie Box, phone calls and Google search in floating windows.", href:"media.html" }
+  ];
+
+  async function boot() {
+    await GP.init();
+    const s = GP.getSession();
+    if (!s) { location.replace("index.html"); return; }
+    if (s.role === "customer") { location.replace("customer.html"); return; }
+
+    GP.shell.mount("hub.html", "Section Hub", "Global Pilgrim · Head Office");
+    document.getElementById("ver").textContent = GP.VERSION;
+    document.getElementById("ownerLine").textContent =
+      GP.OWNER.name + " · GP" + GP.OWNER.gpNo + " · " + GP.OWNER.email;
+    document.getElementById("deviceBadge").textContent = GP.device.summary();
+
+    renderStats();
+    renderTiles();
+    renderFeed();
+    renderCentrals();
+
+    GP.on("tx", function () { renderStats(); renderFeed(); });
+  }
+
+  function renderStats() {
+    const st = GP.state;
+    const total = st.accounts.reduce(function (a, x) {
+      const rate = { NGN:1, USD:1550, GBP:1960, EUR:1690, USDT:1550, USDC:1550, BTC:96420*1550, ETH:3280*1550, PGC:70 }[x.currency] || 1;
+      return a + Number(x.balance || 0) * rate;
+    }, 0);
+    document.getElementById("totalBal").textContent = U.money(total, "NGN");
+    document.getElementById("totalSub").textContent = st.accounts.length + " accounts · " + st.customers.length + " customers";
+
+    const pending = GP.approval.pending().length;
+    const vol = st.transactions.filter(function (t) { return t.currency === "NGN"; })
+      .reduce(function (a, t) { return a + Number(t.amount || 0); }, 0);
+
+    document.getElementById("statStrip").innerHTML = [
+      ["Customers", st.customers.length, st.customers.filter(function(c){return c.status==="ACTIVE";}).length + " active"],
+      ["Accounts", st.accounts.length, "every account has a wallet"],
+      ["Pending approvals", pending, pending ? "awaiting your decision" : "queue clear"],
+      ["NGN volume", U.money(vol, "NGN"), st.transactions.length + " transactions"]
+    ].map(function (x) {
+      return '<div class="stat"><div class="k">' + x[0] + '</div><div class="v">' + x[1] + '</div><div class="d">' + x[2] + "</div></div>";
+    }).join("");
+  }
+
+  function renderTiles() {
+    document.getElementById("tiles").innerHTML = SECTIONS.map(function (s) {
+      return '<a class="tile" href="' + s.href + '">' +
+        '<div class="letter">' + s.letter + "</div>" +
+        "<h3>" + s.title + "</h3><p>" + s.desc + "</p>" +
+        '<span class="go">Enter section →</span></a>';
+    }).join("");
+  }
+
+  function renderFeed() {
+    const rows = GP.state.transactions.slice(0, 9);
+    document.getElementById("feed").innerHTML = rows.map(function (t) {
+      const cls = t.status === "SUCCESS" ? "ok" : t.status === "PENDING" ? "warn" : "bad";
+      return "<tr><td class='mono tiny'>" + U.esc(t.ref) + "</td><td>" + U.esc(t.type) + "</td>" +
+        "<td class='muted'>" + U.esc(t.narration || "—") + "</td>" +
+        "<td class='num'>" + U.money(t.amount, t.currency) + "</td>" +
+        "<td><span class='badge " + cls + "'>" + t.status + "</span></td></tr>";
+    }).join("") || "<tr><td colspan='5' class='empty'>No transactions yet</td></tr>";
+  }
+
+  function renderCentrals() {
+    const centrals = [
+      ["Lagos Central", "NG", "ONLINE", 98],
+      ["Abuja Central", "NG", "ONLINE", 94],
+      ["London Central", "GB", "ONLINE", 91],
+      ["Dubai Central", "AE", "SYNC", 86],
+      ["Singapore Central", "SG", "ONLINE", 89],
+      ["New York Central", "US", "SYNC", 83]
+    ];
+    document.getElementById("centrals").innerHTML = centrals.map(function (c) {
+      const cls = c[2] === "ONLINE" ? "ok" : "warn";
+      return '<div class="list-item"><div class="avatar" style="width:30px;height:30px;font-size:.68rem">' + c[1] + "</div>" +
+        '<div class="t"><b>' + c[0] + "</b><span>satellite uplink · " + c[3] + "%</span></div>" +
+        '<span class="badge ' + cls + '"><span class="dot live"></span>' + c[2] + "</span></div>";
+    }).join("");
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>

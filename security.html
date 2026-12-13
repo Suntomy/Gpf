@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Global Pilgrim — Security Terminal</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/owner-banner.png">
+<link rel="stylesheet" href="css/gp.css?v=4">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body class="term-body">
+
+<!-- ============================ GATE ============================ -->
+<div id="gateView" class="gate">
+  <div class="gate-box">
+    <div class="brand">
+      <div class="brand-mark">GP</div>
+      <div class="brand-txt"><strong>Global Pilgrim</strong><span>Security Terminal</span></div>
+    </div>
+
+    <h1>Restricted command centre</h1>
+    <p class="muted">Live camera, satellite locating, device forensics and threat intelligence for every Global Pilgrim site, baby central and user. Google verification and the authenticator code are both required.</p>
+
+    <!-- live search BEFORE login -->
+    <div class="gate-search">
+      <label class="field"><span>Live search — works before login</span>
+        <input id="gateSearch" placeholder="Account number, name, phone, GP number, reference, IP or serial…" autocomplete="off">
+      </label>
+      <div id="gateResults" class="gate-results"></div>
+    </div>
+
+    <div class="gate-verify">
+      <div id="googleBtn" class="gbtn-slot"></div>
+      <div class="or"><span>or continue with the authenticator</span></div>
+      <label class="field"><span>Authenticator code (6 digits)</span>
+        <input id="gateTotp" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code">
+      </label>
+      <button class="btn btn-gold block" id="btnTotp">Unlock terminal</button>
+      <div id="gateMsg" class="hint mt1"></div>
+    </div>
+
+    <div class="warn-banner mt2">
+      <span class="ico">⚠</span><div><strong>Unauthorised access is an offence.</strong> Every attempt — successful or not — is stamped with your device serial, IP address and network path. A failed check-in raises an alarm on the owner's terminal and is written to the immutable audit chain. Do not attempt to edit, clone or tamper with this project: doing so damages the entire Pilgrim ledger and every baby central attached to it.
+    </div></div>
+    <a class="btn btn-sm btn-ghost mt1" href="index.html">← Back to master cover</a>
+  </div>
+</div>
+
+<!-- ============================ TERMINAL ============================ -->
+<div id="termView" style="display:none">
+
+  <header class="term-top">
+    <div class="brand">
+      <div class="brand-mark sm">GP</div>
+      <div class="brand-txt"><strong>Security Terminal</strong><span>Global Pilgrim command centre</span></div>
+    </div>
+    <div class="row" style="gap:.6rem;flex-wrap:wrap">
+      <span class="badge ok"><span class="dot live"></span> LIVE</span>
+      <span class="badge" id="threatBadge">THREAT LEVEL: LOW</span>
+      <span class="badge mono" id="clock">--:--:--</span>
+      <span class="badge mono" id="ipBadge">IP …</span>
+      <button class="btn btn-sm btn-ghost" id="btnLock">Lock</button>
+      <a class="btn btn-sm btn-ghost" href="hub.html">Hub</a>
+    </div>
+  </header>
+
+  <div class="term-wrap">
+
+    <!-- ---------- camera ---------- -->
+    <section class="card cam-card">
+      <div class="card-h">
+        <div class="card-t">HD live camera</div>
+        <div class="row" style="gap:.35rem">
+          <select id="camDevice" class="mini-select"></select>
+          <button class="btn btn-xs btn-ghost" id="btnCam">Start</button>
+        </div>
+      </div>
+      <div class="cam-wrap">
+        <video id="cam" autoplay playsinline muted></video>
+        <canvas id="camOverlay" class="cam-overlay"></canvas>
+        <div class="cam-hud">
+          <span class="rec-dot" id="recDot"></span>
+          <span id="camStamp">—</span>
+          <span id="camRes" class="mono">—</span>
+        </div>
+        <div class="cam-nosig" id="camNoSig">Camera idle · press Start</div>
+      </div>
+
+      <div class="cam-controls">
+        <label class="zoom"><span>Zoom</span><input type="range" id="zoom" min="1" max="5" step="0.1" value="1"><b id="zoomVal">1.0×</b></label>
+        <div class="row" style="gap:.4rem;flex-wrap:wrap">
+          <button class="btn btn-xs btn-ghost" id="btnSnap">📸 Snapshot</button>
+          <button class="btn btn-xs btn-ghost" id="btnRec">⏺ Record</button>
+          <button class="btn btn-xs btn-ghost" id="btnVoice">🎙 Read voice</button>
+          <button class="btn btn-xs btn-ghost" id="btnNearby">📡 Nearby camera</button>
+        </div>
+        <div class="mic-meter"><i id="micBar"></i></div>
+        <div class="hint" id="voiceOut">Voice recognition idle.</div>
+      </div>
+
+      <div class="cam-gallery" id="camGallery"></div>
+    </section>
+
+    <!-- ---------- map ---------- -->
+    <section class="card map-card">
+      <div class="card-h">
+        <div class="card-t">Satellite locator</div>
+        <div class="row" style="gap:.35rem">
+          <button class="btn btn-xs btn-ghost" id="btnSat">Satellite</button>
+          <button class="btn btn-xs btn-ghost" id="btnStreet">Street</button>
+          <button class="btn btn-xs btn-ghost" id="btnLocate">Locate me</button>
+        </div>
+      </div>
+      <div id="map" class="map-frame"></div>
+      <div class="map-meta" id="mapMeta">
+        <div class="kv"><span>Coordinates</span><b id="mCoords">—</b></div>
+        <div class="kv"><span>Street / house</span><b id="mStreet">—</b></div>
+        <div class="kv"><span>City / state</span><b id="mCity">—</b></div>
+        <div class="kv"><span>Country</span><b id="mCountry">—</b></div>
+        <div class="kv"><span>Accuracy</span><b id="mAcc">—</b></div>
+        <div class="kv"><span>Network path</span><b id="mNet">—</b></div>
+      </div>
+    </section>
+
+    <!-- ---------- device forensics ---------- -->
+    <section class="card">
+      <div class="card-h"><div class="card-t">This device · forensic fingerprint</div><span class="badge mono" id="devSerial">—</span></div>
+      <div id="devInfo" class="kv-list"></div>
+    </section>
+
+    <!-- ---------- network users ---------- -->
+    <section class="card span2">
+      <div class="card-h">
+        <div class="card-t">Network users · live locating</div>
+        <div class="row" style="gap:.35rem">
+          <input id="userFilter" class="mini-input" placeholder="Filter name, serial, IP…">
+          <button class="btn btn-xs btn-ghost" id="btnPingAll">Ping all</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>User</th><th>Role</th><th>Device</th><th>Serial</th><th>IP</th><th>Location</th><th>Network</th><th>Last seen</th><th></th></tr></thead>
+          <tbody id="usersBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ---------- alarms ---------- -->
+    <section class="card">
+      <div class="card-h"><div class="card-t">Threat alarms</div><span class="badge" id="alarmCount">0</span></div>
+      <div id="alarmList" class="alarm-list"></div>
+    </section>
+
+    <!-- ---------- activity ---------- -->
+    <section class="card">
+      <div class="card-h"><div class="card-t">Live activity · audit chain</div><span class="badge mono" id="auditCount">0</span></div>
+      <div id="auditList" class="feed"></div>
+    </section>
+
+  </div>
+</div>
+
+<div id="toasts"></div>
+<script src="js/gp-core.js?v=4"></script>
+<script src="js/gp-auth.js?v=4"></script>
+<script src="js/gp-security.js?v=1"></script>
+</body>
+</html>

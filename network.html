@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Global Pilgrim Network — Central Alliance</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/owner-banner.png">
+<link rel="stylesheet" href="css/gp.css?v=3">
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="side" id="gp-side"></aside>
+  <main class="main" id="gp-main">
+
+    <div class="tabs" id="netTabs">
+      <button class="tab active" data-tab="n-overview">Overview</button>
+      <button class="tab" data-tab="n-centrals">Baby Centrals</button>
+      <button class="tab" data-tab="n-api">API &amp; Signatures</button>
+      <button class="tab" data-tab="n-monitor">Connection Monitor</button>
+    </div>
+
+    <section class="panel active" id="n-overview">
+      <div class="balance-hero">
+        <div class="bh-l">
+          <div class="bh-lbl">CENTRAL ALLIANCE · GLOBAL PILGRIM MARKET SERVER</div>
+          <div class="bh-val" id="netNodes">0</div>
+          <div class="bh-sub">nodes reporting · <span id="netHealth">HEALTHY</span></div>
+          <div class="row mt1" style="gap:.5rem">
+            <button class="btn btn-sm btn-gold" id="btnSync">Synchronise all</button>
+            <button class="btn btn-sm btn-ghost" id="btnRegisterNode">Register node</button>
+          </div>
+        </div>
+        <div class="bh-r">
+          <div class="bh-chip"><span>This server</span><b>Head Office · Lagos</b></div>
+          <div class="bh-chip"><span>Protocol</span><b>GPSN / vacuum satellite</b></div>
+          <div class="bh-chip"><span>Transport</span><b id="netTransport">—</b></div>
+          <div class="bh-chip"><span>Public IP</span><b class="mono" id="netIP">—</b></div>
+        </div>
+      </div>
+
+      <div class="grid g4 mb2" id="netStats"></div>
+
+      <div class="card">
+        <div class="card-h"><div class="card-t">Network nodes</div><span class="badge ok"><span class="dot live"></span> Live</span></div>
+        <div class="table-wrap">
+          <table><thead><tr><th>Node</th><th>Role</th><th>Region</th><th>Endpoint</th><th>Latency</th><th>Last sync</th><th>Status</th></tr></thead><tbody id="nodeBody"></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="n-centrals">
+      <div class="split">
+        <div class="card">
+          <div class="card-h"><div class="card-t">Register a baby central</div></div>
+          <label class="field"><span>Central name</span><input id="bcName" placeholder="e.g. Pilgrim Central Kano"></label>
+          <label class="field"><span>Region</span><input id="bcRegion" placeholder="Nigeria · Kano"></label>
+          <label class="field"><span>Endpoint / IP</span><input id="bnIp" placeholder="https:// or IP address"></label>
+          <label class="field"><span>Protocol</span>
+            <select id="netProto">
+              <option>HTTPS / REST</option><option>WiFi</option><option>Ethernet</option>
+              <option>LAN wave</option><option>Vacuum satellite</option><option>Blu Infra WiFi</option>
+            </select>
+          </label>
+          <button class="btn btn-gold block" id="btnAddNode">Register node</button>
+        </div>
+        <div class="card">
+          <div class="card-h"><div class="card-t">Baby centrals</div><span class="badge mute" id="centralCount">0</span></div>
+          <div id="centralList" class="folder-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="n-api">
+      <div class="split">
+        <div class="card">
+          <div class="card-h"><div class="card-t">API credentials</div></div>
+          <p class="muted">The Global Pilgrim Engine API is the number-one public gateway. Every baby central authenticates with a key pair and signs each request with HMAC-SHA256.</p>
+          <label class="field"><span>Project / central</span><select id="apiNode"></select></label>
+          <button class="btn btn-primary block" id="btnGenKey">Generate API key pair</button>
+          <div id="keyOut" class="mt1"></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><div class="card-t">Sign a request</div></div>
+          <label class="field"><span>Method</span><select id="sigMethod"><option>GET</option><option>POST</option><option>PUT</option></select></label>
+          <label class="field"><span>Path</span><input id="sigPath" value="/api/gpb/transfers"></label>
+          <label class="field"><span>Body</span><textarea id="sigBody" rows="4">{"amount":1000,"currency":"NGN"}</textarea></label>
+          <button class="btn btn-primary block" id="btnSign">Sign request</button>
+        </div>
+      </div>
+      <div class="card mt2">
+        <div class="card-h"><div class="card-t">Public gateway endpoints</div></div>
+        <div class="table-wrap">
+          <table><thead><tr><th>Method</th><th>Endpoint</th><th>Purpose</th></tr></thead><tbody id="endpointBody"></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="n-monitor">
+      <div class="grid g2">
+        <div class="card">
+          <div class="card-h"><div class="card-t">This device</div></div>
+          <div id="deviceInfo"></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><div class="card-t">Live connection monitor</div><button class="btn btn-xs btn-ghost" id="btnPing">Ping all</button></div>
+          <div id="pingList" class="folder-list"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+<div id="toasts"></div>
+<script src="js/gp-core.js?v=4"></script>
+<script src="js/gp-auth.js?v=3"></script>
+<script src="js/gp-network.js?v=3"></script>
+</body>
+</html>

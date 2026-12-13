@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Global Pilgrim — Master Access</title>
+<meta name="description" content="Global Pilgrim Mother Bank Plc — unified banking, trading, mining, wallet and blockchain platform. Owner master access.">
+<meta name="theme-color" content="#050b1a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/owner-banner.png">
+<link rel="stylesheet" href="css/gp.css?v=3">
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+
+<main class="cover">
+
+  <!-- ============ LEFT: IDENTITY / BRAND ============ -->
+  <section class="cover-art">
+    <div class="brand">
+      <div class="brand-mark">GP</div>
+      <div class="brand-txt">
+        <strong>Global Pilgrim Market</strong>
+        <span>Mother Bank Plc · Est. 2026</span>
+      </div>
+    </div>
+
+    <div style="margin:auto 0">
+      <div class="eyebrow">One Platform · Seven Sections</div>
+      <h1 class="display">From every fall,<br><em>we lift you up.</em></h1>
+      <p class="lede">
+        The head office of the Global Pilgrim Market server. Banking, trading, mining,
+        multi-chain wallets, the Pilgrim Engine blockchain and the satellite network —
+        synchronised into one alliance, with every baby central reporting here.
+      </p>
+
+      <div class="row mt3" style="gap:.5rem">
+        <span class="chip"><b>A</b> Bank</span>
+        <span class="chip"><b>B</b> Trading</span>
+        <span class="chip"><b>C</b> Mining</span>
+        <span class="chip"><b>D</b> Wallet</span>
+        <span class="chip"><b>E</b> Blockchain</span>
+        <span class="chip"><b>F</b> Network</span>
+        <span class="chip"><b>G</b> Customer</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="warn-banner">
+        <span class="ico">⚠</span>
+        <div>
+          <strong>Protected system — do not tamper.</strong>
+          Anyone who hacks, edits, injects into or attempts to reverse-engineer this project
+          will damage the entire Pilgrim project and every baby central connected to it.
+          All access is logged with device serial, IP and location. Unauthorised access is
+          reported to the security terminal immediately.
+        </div>
+      </div>
+      <div class="tiny mute2 mt2">
+        Global Pilgrim No. 00000001 · Serial GP00000001 · Owner &amp; Founder: Olawale Abdul-ganiyu Adeshina
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RIGHT: MASTER LOGIN ============ -->
+  <section class="cover-form">
+    <div style="max-width:430px;width:100%;margin-inline:auto">
+
+      <div class="row-between mb2">
+        <div>
+          <div class="eyebrow" style="margin-bottom:.35rem">Master Access</div>
+          <h2 style="margin:0">Owner sign-in</h2>
+        </div>
+        <a class="btn btn-sm btn-ghost" href="customer.html">Customer portal →</a>
+      </div>
+
+      <div class="card gold-edge">
+
+        <!-- step rail -->
+        <div class="row" style="gap:.4rem;margin-bottom:1.1rem">
+          <span class="badge gold" id="step1badge">1 · Identity</span>
+          <span class="badge mute" id="step2badge">2 · Authenticator</span>
+        </div>
+
+        <!-- STEP 1 -->
+        <div id="step1">
+          <p class="muted tiny" style="margin-bottom:.9rem">
+            Master access is restricted to the registered owner Google account.
+            Any other Google account is rejected before a code is ever requested.
+          </p>
+
+          <div id="google-btn" class="mb2"></div>
+
+          <div class="row" style="gap:.5rem;margin:.9rem 0">
+            <hr style="flex:1;margin:0"><span class="tiny mute2">or owner password</span><hr style="flex:1;margin:0">
+          </div>
+
+          <div class="field">
+            <label for="ownerPw">Owner password</label>
+            <input type="password" id="ownerPw" placeholder="••••••••••••" autocomplete="current-password">
+            <div class="hint">Bound to CUS-0001 · Olawale Abdul-ganiyu Adeshina</div>
+          </div>
+
+          <button class="btn btn-gold btn-block btn-lg" id="btnIdentity">Continue to authenticator</button>
+          <div id="step1msg" class="err"></div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div id="step2" class="hide">
+          <div class="alert info tiny mb2" id="identityLine"></div>
+
+          <div class="field">
+            <label for="totp">Global Pilgrim authenticator code</label>
+            <input id="totp" inputmode="numeric" maxlength="6" placeholder="000000"
+                   style="font-family:var(--mono);font-size:1.5rem;letter-spacing:.5em;text-align:center;padding:.75rem">
+            <div class="hint">6-digit code from Google Authenticator / Authy · rotates every
+              <b id="secs">30</b>s</div>
+          </div>
+
+          <button class="btn btn-primary btn-block btn-lg" id="btnTotp">Unlock master console</button>
+          <button class="btn btn-ghost btn-block btn-sm mt1" id="btnBack">← Use a different identity</button>
+          <div id="step2msg" class="err"></div>
+        </div>
+
+        <hr>
+        <details>
+          <summary class="tiny muted" style="cursor:pointer">Authenticator setup key (owner only)</summary>
+          <div class="mt2">
+            <div class="code" id="totpSecret">—</div>
+            <div class="row mt1" style="gap:.4rem">
+              <button class="btn btn-xs" id="btnCopySecret">Copy secret</button>
+              <button class="btn btn-xs" id="btnShowCode">Show current code</button>
+            </div>
+            <div class="hint mt1">
+              Add this key to Google Authenticator manually (Time-based, 6 digits, 30 seconds).
+              The setup key is stored only in this browser's state file.
+            </div>
+            <div class="code mt1" id="otpUri" style="font-size:.68rem">—</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="row-between mt2 tiny mute2">
+        <span>© 2026 Global Pilgrim Mother Bank Plc</span>
+        <span class="mono" id="verLine">v1.0.0</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Owner ID card -->
+<dialog id="idDialog" style="border:0;background:transparent;padding:0;max-width:min(760px,94vw)">
+  <img src="assets/owner-id.png" alt="Global Pilgrim owner identification card" style="border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.7)">
+  <div class="tc mt2"><button class="btn btn-sm" onclick="document.getElementById('idDialog').close()">Close</button></div>
+</dialog>
+
+<div id="toasts"></div>
+
+<script src="js/gp-core.js?v=4"></script>
+<script src="js/gp-auth.js?v=4"></script>
+<script>
+(function () {
+  const U = GP.util;
+  let pendingIdentity = null;
+  let timer = null;
+
+  async function boot() {
+    await GP.init();
+    document.getElementById("verLine").textContent = "v" + GP.VERSION + " · " + GP.BUILD;
+
+    const sess = GP.getSession();
+    if (sess && sess.role === "master") { location.replace("hub.html"); return; }
+
+    document.getElementById("totpSecret").textContent = GP.state.settings.totpSecret;
+    document.getElementById("otpUri").textContent = GP.auth.totpUri();
+
+    /* Google button */
+    GP.auth.renderGoogleButton("google-btn", async function (payload) {
+      pendingIdentity = { google: payload };
+      document.getElementById("step1msg").textContent = "";
+      document.getElementById("identityLine").innerHTML =
+        '<b>' + U.esc(payload.name || "") + '</b> · ' + U.esc(payload.email) +
+        ' <span class="badge ok" style="margin-left:.4rem">Google verified</span>';
+      goStep2();
+    });
+
+    /* countdown */
+    timer = setInterval(function () {
+      const s = GP.auth.secondsLeft();
+      const el = document.getElementById("secs");
+      if (el) el.textContent = s;
+    }, 1000);
+  }
+
+  function goStep2() {
+    document.getElementById("step1").classList.add("hide");
+    document.getElementById("step2").classList.remove("hide");
+    document.getElementById("step1badge").className = "badge ok";
+    document.getElementById("step2badge").className = "badge gold";
+    document.getElementById("totp").focus();
+  }
+
+  function goStep1() {
+    pendingIdentity = null;
+    document.getElementById("step2").classList.add("hide");
+    document.getElementById("step1").classList.remove("hide");
+    document.getElementById("step1badge").className = "badge gold";
+    document.getElementById("step2badge").className = "badge mute";
+  }
+
+  document.getElementById("btnIdentity").addEventListener("click", async function () {
+    const pw = document.getElementById("ownerPw").value;
+    const msg = document.getElementById("step1msg");
+    if (!pw) { msg.textContent = "Enter the owner password, or use Google sign-in above."; return; }
+    this.disabled = true; this.innerHTML = '<span class="spinner"></span> Verifying…';
+    const res = await GP.auth.masterLogin({ ownerPassword: pw, totp: null, skipTotp: true });
+    this.disabled = false; this.textContent = "Continue to authenticator";
+    if (!res.ok && res.step === "identity") { msg.textContent = res.message; return; }
+    /* identity accepted — now require the code */
+    pendingIdentity = { ownerPassword: pw };
+    msg.textContent = "";
+    document.getElementById("identityLine").innerHTML =
+      '<b>' + U.esc(GP.OWNER.name) + '</b> · owner password verified <span class="badge ok" style="margin-left:.4rem">Step 1 passed</span>';
+    goStep2();
+  });
+
+  document.getElementById("btnTotp").addEventListener("click", async function () {
+    const code = document.getElementById("totp").value.trim();
+    const msg = document.getElementById("step2msg");
+    if (!/^\d{6}$/.test(code)) { msg.textContent = "Enter the 6-digit code."; return; }
+    if (!pendingIdentity) { msg.textContent = "Start again from step 1."; return; }
+    this.disabled = true; this.innerHTML = '<span class="spinner"></span> Checking code…';
+    const payload = Object.assign({}, pendingIdentity, { totp: code });
+    const res = await GP.auth.masterLogin(payload);
+    this.disabled = false; this.textContent = "Unlock master console";
+    if (!res.ok) { msg.textContent = res.message; document.getElementById("totp").select(); return; }
+    msg.textContent = "";
+    location.href = "hub.html";
+  });
+
+  document.getElementById("btnBack").addEventListener("click", goStep1);
+
+  document.getElementById("totp").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") document.getElementById("btnTotp").click();
+  });
+  document.getElementById("ownerPw").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") document.getElementById("btnIdentity").click();
+  });
+
+  document.getElementById("btnCopySecret").addEventListener("click", function () {
+    U.copy(GP.state.settings.totpSecret);
+  });
+  document.getElementById("btnShowCode").addEventListener("click", async function () {
+    const c = await GP.auth.currentCode();
+    U.toast("Current code: " + c + " (" + GP.auth.secondsLeft() + "s left)", "ok", 6000);
+    document.getElementById("totp").value = c;
+  });
+
+  boot();
+})();
+</script>
+</body>
+</html>

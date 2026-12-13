@@ -1,0 +1,25 @@
+# GLOBAL PILGRIM — robots.txt
+# Public cover, hub, media and customer registration may be indexed.
+# Private consoles (admin, bank, trading, mining, wallet, security, network)
+# must never be indexed.
+
+User-agent: *
+Allow: /$
+Allow: /index.html
+Allow: /hub.html
+Allow: /customer.html
+Allow: /media.html
+Allow: /css/
+Allow: /assets/
+
+Disallow: /admin.html
+Disallow: /bank.html
+Disallow: /trading.html
+Disallow: /mining.html
+Disallow: /wallet.html
+Disallow: /blockchain.html
+Disallow: /network.html
+Disallow: /security.html
+Disallow: /js/
+
+Sitemap: sitemap.xml

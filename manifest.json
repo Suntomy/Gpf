@@ -1,0 +1,45 @@
+{
+  "name": "Global Pilgrim — Market Server",
+  "short_name": "Global Pilgrim",
+  "description": "Global Pilgrim Bank, Trading, Mining, Wallet, Pilgrim Engine Blockchain, Network, Customer Portal, Security Terminal and Media hub — one static platform.",
+  "id": "/",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#050b18",
+  "theme_color": "#0a1730",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["finance", "business", "productivity"],
+  "icons": [
+    {
+      "src": "assets/owner-banner.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/owner-banner.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/owner-banner.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    { "name": "Master login", "url": "./index.html" },
+    { "name": "Hub", "url": "./hub.html" },
+    { "name": "Bank", "url": "./bank.html" },
+    { "name": "Trading", "url": "./trading.html" },
+    { "name": "Mining", "url": "./mining.html" },
+    { "name": "Wallet", "url": "./wallet.html" },
+    { "name": "Security Terminal", "url": "./security.html" },
+    { "name": "Master Admin", "url": "./admin.html" }
+  ]
+}
