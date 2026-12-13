@@ -1,0 +1,57 @@
+
+  /* ---------------------------------------------------------
+     REGISTRATION
+     --------------------------------------------------------- */
+  A.validateRegistration = function (d) {
+    const errs = [];
+    if (!d.firstName || d.firstName.trim().length < 2) errs.push("First name is required");
+    if (!d.lastName || d.lastName.trim().length < 2) errs.push("Last name is required");
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email || "")) errs.push("Valid email is required");
+    if (!/^\+?[0-9]{10,15}$/.test(String(d.phone || "").replace(/[\s-]/g, ""))) errs.push("Valid phone number is required");
+    if (!d.dob) errs.push("Date of birth is required");
+    if (!d.address || d.address.trim().length < 6) errs.push("Residential address is required");
+    if (!d.password || d.password.length < 8) errs.push("Password must be at least 8 characters");
+    if (d.password !== d.confirm) errs.push("Passwords do not match");
+    if (!d.bvn && !d.nin) errs.push("BVN or NIN is required for identity verification");
+    if (d.bvn && !/^\d{11}$/.test(d.bvn)) errs.push("BVN must be 11 digits");
+    if (d.nin && !/^\d{11}$/.test(d.nin)) errs.push("NIN must be 11 digits");
+    if (!d.consent) errs.push("You must accept the terms and data-processing consent");
+    if ((GP.state.customers || []).some(function (c) { return c.email.toLowerCase() === String(d.email).toLowerCase(); }))
+      errs.push("An account with this email already exists");
+    if (d.bvn && (GP.state.customers || []).some(function (c) { return c.bvn === d.bvn; }))
+      errs.push("This BVN is already linked to an account");
+    return errs;
+  };
+
+  A.register = async function (d) {
+    const errs = A.validateRegistration(d);
+    if (errs.length) return { ok: false, errors: errs };
+
+    const seq = (GP.state.customers || []).filter(function (c) { return c.role !== "owner"; }).length + 1001;
+    const id = "CUS-" + seq;
+    const pw = await GP.crypto.hashPassword(d.password);
+    const fullName = (d.firstName + " " + (d.middleName ? d.middleName + " " : "") + d.lastName).replace(/\s+/g, " ").trim();
+
+    /* Owner identity rule: if the entered credentials belong to the owner,
+       the registered name is forced to the owner's legal name. */
+    const idRes = GP.identity.resolve(d.bvn || d.nin || d.phone);
+    const finalName = idRes && idRes.owner ? GP.OWNER.name : fullName;
+
+    const cust = {
+      id: id,
+      name: finalName,
+      alias: d.alias || "",
+      role: "customer",
+      email: d.email.trim(),
+      emails: [d.email.trim()],
+      phone: d.phone.replace(/[\s-]/g, ""),
+      bvn: d.bvn || "",
+      nin: d.nin || "",
+      dob: d.dob,
+      gender: d.gender || "",
+      state: d.state || "",
+      city: d.city || "",
+      nationality: d.nationality || "Nigeria",
+      address: d.address,
+      gpNo: String(seq),
+      serial: "GP" + String(seq),

@@ -1,0 +1,60 @@
+   • Failed to load resource: the server responded with a status of 403 () (https://i.imgur.com/6RT3yao.png:0)
+   • Failed to load resource: the server responded with a status of 403 () (https://i.imgur.com/HoO9Urd.jpg:0)
+   • Failed to load resource: the server responded with a status of 403 () (https://i.imgur.com/ORKcnzr.png:0)
+   • Failed to load resource: the server responded with a status of 403 () (https://i.imgur.com/pXKQE0G.png:0)
+   • Failed to load resource: the server responded with a status of 403 () (https://i.imgur.com/thGAXeM.png:0)
+   • Failed to load resource: the server responded with a status of 403 () (https://i.imgur.com/JHbhLuK.jpg:0)
+   • Failed to load resource: the server responded with a status of 403 () (https://i.imgur.com/ww5zNmY.png:0)
+   • Failed to load resource: the server responded with a status of 403 () (https://i.imgur.com/ORer9ag.png:0)
+   • Failed to load resource: the server responded with a status of 403 () (https://i.imgur.com/QVBdpuF.png:0)
+Network Errors (46):
+   • GET http://127.0.0.1:8090/manifest.json → 404 File not found
+   • GET http://127.0.0.1:8090/manifest.json → 404 File not found
+   • GET https://i.imgur.com/91JLpxr.png → 403 
+   • GET https://i.imgur.com/ZkBEAp7.png → 403 
+   • GET https://i.imgur.com/06zuf64.png → 403 
+   • GET https://i.imgur.com/VKv1Y6p.png → 403 
+   • GET https://i.imgur.com/snZMucg.png → 403 
+   • GET https://i.imgur.com/iibE9WL.png → 403 
+   • GET https://watchhmtv.com/hmtv_logo.svg → FAILED: net::ERR_BLOCKED_BY_ORB
+   • GET https://i.imgur.com/py1XOXX.png → 403 
+   • GET https://i.imgur.com/s6PUehQ.jpg → 403 
+   • GET https://i.imgur.com/KYMjRjK.png → 403 
+   • GET https://i.imgur.com/JgHbDmF.png → 403 
+   • GET https://i.imgur.com/mN8j8CR.png → 403 
+   • GET https://i.imgur.com/4ATTIQi.png → 403 
+   • GET https://i.imgur.com/FkMNcj1.jpeg → 403 
+   • GET https://i.imgur.com/Nb08dfK.png → 403 
+   • GET https://i.imgur.com/9jcV9oG.png → 403 
+   • GET https://i.imgur.com/MOaBr9M.png → 403 
+   • GET https://i.imgur.com/ReV8R5S.png → 403 
+   • GET https://i.imgur.com/3uEuzVH.jpeg → 403 
+   • GET https://i.imgur.com/Djng8pI.png → 403 
+   • GET https://i.imgur.com/IeioxBp.png → 403 
+   • GET https://i.imgur.com/71MRtuK.png → 403 
+   • GET https://i.imgur.com/Fg65XCS.png → 403 
+   • GET https://i.imgur.com/BV0JuyX.png → 403 
+   • GET https://i.imgur.com/fKtPcT4.png → 403 
+   • GET https://i.imgur.com/MKKap2F.png → 403 
+   • GET https://i.imgur.com/5Rmj1Pc.png → 403 
+   • GET https://i.imgur.com/DNTeCQt.png → 403 
+   • GET https://i.imgur.com/qvCgI8N.png → 403 
+   • GET https://i.imgur.com/K2Snk2T.png → 403 
+   • GET https://i.imgur.com/uTNmSWE.png → 403 
+   • GET https://i.imgur.com/7jeoulU.png → 403 
+   • GET https://i.imgur.com/lj9WEq8.png → 403 
+   • GET https://i.imgur.com/FP1aUPw.jpg → 403 
+   • GET https://i.imgur.com/Vd2xPxh.png → 403 
+   • GET https://i.imgur.com/6RT3yao.png → 403 
+   • GET https://i.imgur.com/HoO9Urd.jpg → 403 
+   • GET https://i.imgur.com/ORKcnzr.png → 403 
+   • GET https://i.imgur.com/pXKQE0G.png → 403 
+   • GET https://i.imgur.com/thGAXeM.png → 403 
+   • GET https://i.imgur.com/JHbhLuK.jpg → 403 
+   • GET https://i.imgur.com/ww5zNmY.png → 403 
+   • GET https://i.imgur.com/ORer9ag.png → 403 
+   • GET https://i.imgur.com/QVBdpuF.png → 403 
+
+Screenshot: /workspace/.screenshots/step_107.png
+Use see-image to view: /workspace/.screenshots/step_107.png
+=== END ===

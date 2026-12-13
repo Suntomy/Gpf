@@ -1,0 +1,133 @@
+  B.decide = function (id, decision) {
+    if (!isMaster) return;
+    const a = GP.state.approvals.find(function (x) { return x.id === id; });
+    if (!a) return;
+    const p = a.payload || {};
+    try {
+      if (decision === "APPROVED") {
+        /* release from pending liability to settlement */
+        GP.ledger.post("Approved payout " + a.id, [
+          { account: "2100", dr: p.amount, cr: 0 },
+          { account: "5100", dr: 0, cr: p.amount }
+        ], { approval: a.id });
+        const tx = GP.state.transactions.find(function (t) { return t.ref === p.ref; });
+        if (tx) { tx.status = "SUCCESS"; tx.approvedBy = GP.OWNER.name; }
+        GP.notify(p.customerId, "Payment approved", "Your " + (p.rail || "payment") + " of " + U.money(p.amount, p.currency) + " has been approved and released.", "ok");
+      } else {
+        /* reverse hold back to the customer */
+        const acct = GP.account(p.from);
+        if (acct) {
+          acct.balance = U.round(Number(acct.balance) + Number(p.amount), 8);
+          acct.available = U.round(Number(acct.available) + Number(p.amount), 8);
+        }
+        GP.ledger.post("Rejected payout reversal " + a.id, [
+          { account: "2100", dr: 0, cr: p.amount },
+          { account: p.from || "2000", dr: p.amount, cr: 0 }
+        ], { approval: a.id });
+        const tx = GP.state.transactions.find(function (t) { return t.ref === p.ref; });
+        if (tx) tx.status = "REJECTED";
+        GP.notify(p.customerId, "Payment rejected", "Your payment of " + U.money(p.amount, p.currency) + " was rejected and reversed.", "bad");
+      }
+      GP.approval.decide(id, decision, decision === "APPROVED" ? "Released by owner" : "Rejected by owner");
+      GP.audit("APPROVAL_" + decision, a.kind + " " + a.id + " — " + U.money(p.amount, p.currency), GP.OWNER.name);
+      U.toast("Payment " + decision.toLowerCase(), decision === "APPROVED" ? "ok" : "warn");
+      renderAll();
+    } catch (e) { U.toast(e.message, "err"); }
+  };
+
+  /* ---------------------------------------------------------
+     LEDGER VIEW
+     --------------------------------------------------------- */
+  function renderLedger() {
+===
+  B.credit = function (customerId) { adjust(customerId, "CREDIT"); };
+  B.debit = function (customerId) { adjust(customerId, "DEBIT"); };
+
+  function adjust(customerId, dir) {
+    if (!isMaster) return U.toast("Administrator only", "err");
+    const c = GP.customer(customerId);
+    const accts = GP.accountsOf(customerId);
+    const body =
+      '<div class="alert info tiny mb2">' + (dir === "CREDIT" ? "Credit" : "Debit") + " <b>" + U.esc(c.name) + "</b>. " +
+      (dir === "CREDIT" ? "Funds are posted against the settlement asset and credited to the customer." : "Funds are removed from the customer and posted to settlement.") + "</div>" +
+      '<div class="field"><label>Account</label><select id="adjAcct">' +
+      accts.map(function (a) { return '<option value="' + a.no + '">' + a.currency + " — " + a.no + " (" + U.money(a.balance, a.currency) + ")</option>"; }).join("") +
+      "</select></div>" +
+      '<div class="field"><label>Amount</label><input id="adjAmt" inputmode="decimal" placeholder="0.00"></div>' +
+      '<div class="field"><label>Reason / narration</label><input id="adjNote" placeholder="Administrative adjustment"></div>';
+    GP.modal.html((dir === "CREDIT" ? "Credit account" : "Debit account"), body,
+      '<button class="btn btn-ghost btn-sm" onclick="GP.modal.close(\'gp-dyn-modal\')">Cancel</button>' +
+      '<button class="btn ' + (dir === "CREDIT" ? "btn-ok" : "btn-danger") + ' btn-sm" onclick="GPBank.doAdjust(\'' + customerId + '\',\'' + dir + '\')">Post ' + dir.toLowerCase() + "</button>");
+  }
+
+  B.doAdjust = function (customerId, dir) {
+    const acct = GP.account(document.getElementById("adjAcct").value);
+    const amt = GP.parseAmount(document.getElementById("adjAmt").value);
+    const note = document.getElementById("adjNote").value.trim() || "Administrative adjustment";
+    if (!acct || !(amt > 0)) return U.toast("Enter a valid amount", "err");
+    try {
+      if (dir === "CREDIT") {
+        GP.transfer({ from: "1000", to: acct.no, amount: amt, currency: acct.currency, type: "CREDIT", channel: "ADMIN", narration: note, actor: GP.OWNER.name, force: true });
+        GP.notify(customerId, "Credit alert", U.money(amt, acct.currency) + " credited to " + acct.no + ". " + note, "ok");
+      } else {
+        GP.transfer({ from: acct.no, to: "1000", amount: amt, currency: acct.currency, type: "DEBIT", channel: "ADMIN", narration: note, actor: GP.OWNER.name, force: true });
+        GP.notify(customerId, "Debit alert", U.money(amt, acct.currency) + " debited from " + acct.no + ". " + note, "bad");
+      }
+      GP.audit("ADMIN_" + dir, U.money(amt, acct.currency) + " on " + acct.no + " — " + note, GP.OWNER.name);
+      U.toast(dir + " posted", "ok");
+      GP.modal.close("gp-dyn-modal");
+      renderAll();
+    } catch (e) { U.toast(e.message, "err"); }
+  };
+
+  B.toggleFreeze = function (customerId) {
+    if (!isMaster) return;
+    const st = GP.auth.freeze(customerId, "Administrative control from bank console");
+    U.toast("Account " + st.toLowerCase(), st === "FROZEN" ? "warn" : "ok");
+    renderAll();
+  };
+
+  B.deposit = function () {
+    const accts = GP.accountsOf(me.id);
+    const body =
+      '<div class="alert info tiny mb2">Deposits are credited only after the administrator confirms receipt. ' +
+      "The Global Pilgrim Engine API is the primary gateway; NOWPayments, BTCPay, Cryptomus and Binance Pay are fallbacks.</div>" +
+      '<div class="field"><label>Destination account</label><select id="depAcct">' +
+      accts.map(function (a) { return '<option value="' + a.no + '">' + a.currency + " — " + a.no + "</option>"; }).join("") +
+      "</select></div>" +
+      '<div class="field"><label>Amount</label><input id="depAmt" inputmode="decimal" placeholder="0.00"></div>' +
+      '<div class="field"><label>Method</label><select id="depMethod">' +
+      ["Global Pilgrim Engine (primary)", "Bank transfer (NIP)", "Card", "USDT BEP20", "USDT TRC20", "Bitcoin", "Binance Pay", "Western Union", "PayPal"]
+        .map(function (m) { return "<option>" + m + "</option>"; }).join("") +
+      "</select></div>" +
+      '<div class="field"><label>Reference / hash (optional)</label><input id="depRef" class="mono" placeholder="Tx hash or teller reference"></div>';
+    GP.modal.html("Deposit request", body,
+      '<button class="btn btn-ghost btn-sm" onclick="GP.modal.close(\'gp-dyn-modal\')">Cancel</button>' +
+      '<button class="btn btn-gold btn-sm" onclick="GPBank.doDeposit()">Submit deposit</button>');
+  };
+
+  B.doDeposit = function () {
+    const acct = GP.account(document.getElementById("depAcct").value);
+    const amt = GP.parseAmount(document.getElementById("depAmt").value);
+    const method = document.getElementById("depMethod").value;
+    const ref = document.getElementById("depRef").value.trim();
+    if (!acct || !(amt > 0)) return U.toast("Enter a valid amount", "err");
+    GP.approval.create("DEPOSIT", {
+      to: acct.no, amount: amt, currency: acct.currency, rail: method,
+      destination: acct.no, receiverName: me.name, customerId: me.id,
+      narration: "Deposit via " + method + (ref ? " · " + ref : ""), ref: U.ref()
+    }, me.name);
+    GP.audit("DEPOSIT_REQUEST", U.money(amt, acct.currency) + " via " + method, me.name);
+    U.toast("Deposit submitted — credited after administrator confirmation", "warn", 5000);
+    GP.modal.close("gp-dyn-modal");
+    renderAll();
+  };
+
+  B.goTab = function (id) {
+    document.querySelectorAll(".tab").forEach(function (t) {
+      t.classList.toggle("active", t.getAttribute("data-tab") === id);
+    });
+    document.querySelectorAll(".panel").forEach(function (p) { p.classList.remove("active"); });
+    const p = document.getElementById(id);
+    if (p) p.classList.add("active");
+  };

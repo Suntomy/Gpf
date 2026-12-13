@@ -1,0 +1,3 @@
+OK
+JS result: unlocking
+JS result: {"city":"Santa Clara, California","country":"United States","coords":"37.39240, -121.96230","net":"IPv4 · 4g","ip":"IP 159.223.205.109"}

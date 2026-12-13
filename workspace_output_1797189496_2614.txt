@@ -1,0 +1,94 @@
+
+  /* ---------------------------------------------------------
+     MASTER LOGIN
+     --------------------------------------------------------- */
+  A.masterLogin = async function (opts) {
+    const o = opts || {};
+    const s = GP.state.settings;
+
+    /* Step 1 — identity */
+    let identity = null;
+    if (o.google) {
+      const emails = (GP.OWNER.emails || []).map(function (e) { return e.toLowerCase(); });
+      const email = String(o.google.email || "").toLowerCase();
+      if (emails.indexOf(email) === -1) {
+        return { ok: false, step: "identity", message: "This Google account (" + email + ") is not the registered owner account." };
+      }
+      if (o.google.email_verified === false) {
+        return { ok: false, step: "identity", message: "Google has not verified this email address." };
+      }
+      identity = { method: "google", email: email, sub: o.google.sub || null, name: o.google.name || GP.OWNER.name };
+    } else if (o.ownerPassword) {
+      const ok = await GP.crypto.verifyPassword(o.ownerPassword, GP.customer("CUS-0001").password);
+      if (!ok) return { ok: false, step: "identity", message: "Owner password is incorrect." };
+      identity = { method: "password", email: GP.OWNER.email, sub: null, name: GP.OWNER.name };
+    } else {
+      return { ok: false, step: "identity", message: "Provide Google sign-in or the owner password." };
+    }
+
+    /* Identity-only pass (used by the two-step cover form) */
+    if (o.skipTotp) return { ok: true, step: "identity", identity: identity };
+
+    /* Step 2 — authenticator code */
+    if (s.totpEnabled) {
+      const valid = await A.verifyTotp(o.totp);
+      if (!valid) {
+        GP.audit("MASTER_LOGIN_FAILED", "Invalid authenticator code from " + identity.email, identity.email);
+        return { ok: false, step: "totp", message: "Authenticator code is invalid or expired. Codes rotate every 30 seconds." };
+      }
+    }
+
+    const sess = {
+      role: "master",
+      name: GP.OWNER.name,
+      email: identity.email,
+      customerId: "CUS-0001",
+      google: identity,
+      totp: !!s.totpEnabled,
+      ts: U.now(),
+      device: GP.device.summary(),
+      serial: GP.device.serial()
+    };
+=== device ===
+  GP.device = {
+    info: function () {
+      const ua = navigator.userAgent;
+      const platform = navigator.platform || "unknown";
+      const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+      const browser = /Edg\//.test(ua) ? "Edge" : /OPR\//.test(ua) ? "Opera" : /Chrome\//.test(ua) ? "Chrome" : /Safari\//.test(ua) ? "Safari" : /Firefox\//.test(ua) ? "Firefox" : "Unknown";
+      const os = /Windows/.test(ua) ? "Windows" : /Mac OS X/.test(ua) ? "macOS" : /Android/.test(ua) ? "Android" : /iPhone|iPad|iPod/.test(ua) ? "iOS" : /Linux/.test(ua) ? "Linux" : "Unknown";
+      return {
+        ua: ua, platform: platform, browser: browser, os: os,
+        deviceType: isMobile ? "Mobile" : "Desktop",
+        cores: navigator.hardwareConcurrency || "n/a",
+        memory: navigator.deviceMemory || "n/a",
+        lang: navigator.language,
+        tz: Intl.DateTimeFormat().resolvedOptions().timeZone,
+        screen: screen.width + "x" + screen.height,
+        dpr: window.devicePixelRatio,
+        online: navigator.onLine,
+        connection: (navigator.connection && (navigator.connection.effectiveType || navigator.connection.type)) || "unknown",
+        serial: GP.device.serial()
+      };
+    },
+    serial: function () {
+      let s = localStorage.getItem("gp_device_serial");
+      if (!s) {
+        s = "GPSN-" + C.randomHex(6).toUpperCase();
+        localStorage.setItem("gp_device_serial", s);
+      }
+      return s;
+    },
+    summary: function () {
+      const i = GP.device.info();
+      return i.os + " / " + i.browser + " / " + i.serial;
+    }
+  };
+
+  /* ---------------------------------------------------------
+     14. OPTIONAL REMOTE SYNC (Supabase REST — no SDK needed)
+     --------------------------------------------------------- */
+  GP.remote = {
+    cfg: function () { return (GP.state.integrations || {}).supabase || {}; },
+    enabled: function () { const c = GP.remote.cfg(); return !!(c.enabled && c.url && c.anonKey); },
+    headers: function () {

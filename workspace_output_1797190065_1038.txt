@@ -1,0 +1,20 @@
+  [79] select "Western UnionPayPalMoneyGramWise"
+  [80] input
+  [81] select "Olawale Abdul-ganiyu Adeshina · 00000001Amina Yusuf Bello ·"
+  [82] input
+  [83] button "Record remittance"
+  [84] select "AirtimeData bundle
+                Electricity tokenCable TV"
+  [85] select "MTNAirtelGlo9mobile
+                  Ikeja ElectricEko Elec"
+  [86] input
+  [87] input
+  [88] select "1000000001 · Olawale Abdul-ganiyu Adeshina (₦126,495,129.37)"
+  [89] button "Pay bill"
+
+Accessibility tree:
+Page text: GP Global Pilgrim MOTHER BANK PLC GLOBAL PILGRIM ◈ Section Hub 👤 Customer Portal SECTIONS A Global Pilgrim Bank B Global Pilgrim Trading C Global Pilgrim Mining D Global Pilgrim Wallet E Pilgrim Blockchain F Global Pilgrim Network CONTROL ⚙ Master Admin 🛡 Security Terminal ▶ Media & Calls Olawale Abdul-ganiyu Adeshina MASTER Sign out Global Pilgrim Market Server Master Control Centre LIVE OA Olawale Abdul-ganiyu Adeshina Master Administrator ⚠ Master control — Global Pilgrim Market server head. Every credit, debit, freeze and approval here posts to the double-entry ledger and is written to the immutable audit trail. Any unauthorised edit to this project damages the entire Pilgrim project. Command centre Approvals 0 Customers Accounts & wallets Messages 2 Rails & cards Integrations Audit trail Certificates Card rails VISA · MASTERCARD · VERVE Card number Name on card Expiry CVV Amount Currency NGN USD EUR GBP Direction Card deposit → admin approves → customer credited Card payout → customer debited → admin approves Submit card instruction Remittance & wallets WESTERN UNION · PAYPAL Provider Western Union PayPal MoneyGram Wise Reference / MTCN Customer Olawale Abdul-ganiyu Adeshina · 00000001 Amina Yusuf Bello · 1000 Chinedu Okeke · 1001 Fatima Sani · 1002 Tunde Adeyemi · 1003 Grace Nwosu · 1004 Ibrahim Musa · 1005 Chinwe Okonkwo · 1007 Amount (USD) Record remittance Airtime · Data · Electricity · TV VTPASS Bill type Airtime Data bundle Electricity token Cable TV Provider MTN Airtel Glo 9mobile Ikeja Electric Eko Electric Abuja Electric DStv GOtv Startimes Customer / meter / smartcard Amount (NGN) Debit account 1000000001 · Olawale Abdul-ganiyu Adeshina (₦126,495,129.37) 1000000002 · Olawale Abdul-ganiyu Adeshina ($480,409.37) 1000000003 · Olawale Abdul-ganiyu Adeshina (£95,000.00) 1000000004 · Olawale Abdul-ganiyu Adeshina (€62,000.00) 1000000005 · Olawale Abdul-ganiyu Adeshina (₮249,000.00) 1000000006 · Olawale Abdul-ganiyu Adeshina (₿12.50000000) 1000000007 · Olawa
+
+Screenshot: /workspace/.screenshots/step_124.png
+Use see-image to view: /workspace/.screenshots/step_124.png
+=== END ===

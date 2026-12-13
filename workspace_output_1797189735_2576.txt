@@ -1,0 +1,80 @@
+    const fromC = tx.from ? GP.customer((GP.account(tx.from) || {}).customerId) : null;
+    const toC = tx.to ? GP.customer((GP.account(tx.to) || {}).customerId) : null;
+    const e = extra || {};
+    return '<div class="receipt">' +
+      '<div class="r-head"><h4>GLOBAL PILGRIM</h4><div style="font-size:.7rem;letter-spacing:.14em">MOTHER BANK PLC</div>' +
+      '<div style="font-size:.66rem;margin-top:.35rem">Transaction Receipt</div></div>' +
+      '<div class="r-row"><span>Reference</span><b>' + U.esc(tx.ref) + "</b></div>" +
+      '<div class="r-row"><span>Date / Time</span><b>' + U.fmtDate(tx.ts) + "</b></div>" +
+      '<div class="r-row"><span>Type</span><b>' + U.esc(tx.type) + "</b></div>" +
+      '<div class="r-row"><span>Sender</span><b>' + U.esc(e.senderName || (fromC ? fromC.name : "GLOBAL PILGRIM")) + "</b></div>" +
+      '<div class="r-row"><span>Sender Account</span><b>' + U.esc(tx.from || "—") + "</b></div>" +
+      '<div class="r-row"><span>Receiver</span><b>' + U.esc(e.receiverName || (toC ? toC.name : "—")) + "</b></div>" +
+      '<div class="r-row"><span>Receiver Account</span><b>' + U.esc(tx.to || "—") + "</b></div>" +
+      '<div class="r-row"><span>Bank / Network</span><b>' + U.esc(e.bank || "Global Pilgrim Bank") + "</b></div>" +
+      '<div class="r-row"><span>Channel</span><b>' + U.esc(tx.channel) + "</b></div>" +
+      '<div class="r-row"><span>Narration</span><b>' + U.esc(tx.narration || "—") + "</b></div>" +
+      '<div class="r-total"><span>TOTAL</span><span>' + U.money(tx.amount, tx.currency) + "</span></div>" +
+      '<div class="r-seal">SEALED &amp; SIGNED BY GLOBAL PILGRIM ENGINE<br>STATUS: ' + U.esc(tx.status) + "</div>" +
+      "</div>";
+  };
+
+  /* Print helper */
+  GP.printNode = function (html) {
+    const w = window.open("", "_blank", "width=520,height=760");
+    if (!w) { U.toast("Allow pop-ups to print", "warn"); return; }
+    w.document.write('<!doctype html><html><head><title>Global Pilgrim Receipt</title>' +
+      '<style>body{font-family:system-ui;padding:16px;background:#fff}.receipt{background:#f7f5ef;color:#12161f;border-radius:14px;padding:18px;font-family:ui-monospace,monospace;font-size:13px;max-width:430px;margin:auto}' +
+      ".receipt h4{margin:0 0 2px;font-family:system-ui}.receipt .r-head{text-align:center;border-bottom:1px dashed #b9b3a4;padding-bottom:10px;margin-bottom:12px}" +
+      ".receipt .r-row{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border-bottom:1px dotted #d8d2c4}.receipt .r-row span:first-child{color:#5c6472}" +
+      ".receipt .r-total{display:flex;justify-content:space-between;font-weight:700;font-size:15px;margin-top:10px;padding-top:8px;border-top:2px solid #12161f}" +
+      ".receipt .r-seal{margin-top:10px;text-align:center;font-size:10px;color:#5c6472;letter-spacing:1px}</style></head><body>" + html + "</body></html>");
+    w.document.close();
+    setTimeout(function () { w.print(); }, 400);
+  };
+
+  /* Number/currency input helper */
+  GP.parseAmount = function (v) {
+    const n = Number(String(v || "").replace(/[^0-9.\-]/g, ""));
+    return isFinite(n) ? n : 0;
+  };
+
+  /* Boot convenience for pages */
+  GP.boot = async function (opts) {
+    const o = opts || {};
+    await GP.init();
+    const s = GP.getSession();
+    if (opts.guard) {
+      const g = GP.guard(opts.guard);
+      if (!g) return null;
+=== head of bank.js ===
+/* ============================================================
+   SECTION A — GLOBAL PILGRIM BANK  (gp-bank.js)
+   Core banking: overview, transfers, customers, accounts,
+   approvals, double-entry ledger, statements.
+   ============================================================ */
+(function (global) {
+  "use strict";
+  const GP = global.GP;
+  const U = GP.util;
+  const B = (global.GPBank = {});
+
+  let me = null;          /* viewing customer */
+  let isMaster = false;
+
+  B.boot = async function () {
+    await GP.init();
+    const s = GP.getSession();
+    if (!s) { location.replace("index.html?next=bank.html"); return; }
+
+    isMaster = s.role === "master";
+    me = isMaster ? GP.customer("CUS-0001") : GP.customer(s.customerId);
+    if (!me) { U.toast("Customer record missing", "err"); return; }
+
+    GP.shell.mount("bank.html", "Global Pilgrim Bank", "Section A · Core Banking");
+    GP.tabs("#bankTabs");
+
+    fillBankSelects();
+    bindTransfer();
+    renderAll();
+

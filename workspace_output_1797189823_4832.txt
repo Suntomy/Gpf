@@ -1,0 +1,6 @@
+27:    var left = Math.min(window.innerWidth - w - 20, 80 + (seq % 5) * 34);
+28:    var top = Math.min(window.innerHeight - h - 20, 90 + (seq % 5) * 28);
+33:    el.style.cssText = "width:" + w + "px;height:" + h + "px;left:" + Math.max(10, left) + "px;top:" + Math.max(10, top) + "px;z-index:" + (++zTop) + ";resize:both;overflow:hidden";
+88:      el.style.left = Math.max(0, ox + e.clientX - sx) + "px";
+89:      el.style.top = Math.max(0, oy + e.clientY - sy) + "px";
+139:    host.innerHTML = '<div class="fw-player"><video id="v-' + winId + '" controls autoplay playsinline></video></div>' +

@@ -1,0 +1,35 @@
+    });
+
+    GP.ledger.post("Account opening " + ngnNo, [
+      { account: "1000", dr: 0, cr: 0 }, { account: "2000", dr: 0, cr: 0 }
+    ], { note: "zero-value opening entry" });
+
+    GP.notify(id, "Welcome to Global Pilgrim", "Your account " + ngnNo + " is active. Complete KYC Tier 2 to unlock international transfers.", "ok");
+    GP.audit("CUSTOMER_REGISTERED", finalName + " (" + id + ") registered", finalName);
+    GP.save(true);
+
+    return { ok: true, customer: cust, account: ngnNo, ownerMatched: !!(idRes && idRes.owner) };
+  };
+
+  /* ---------------------------------------------------------
+     PASSWORD / PIN
+     --------------------------------------------------------- */
+  A.changePassword = async function (customerId, oldPw, newPw) {
+    const c = GP.customer(customerId);
+    if (!c) throw new Error("Customer not found");
+    const ok = await GP.crypto.verifyPassword(oldPw, c.password);
+    if (!ok) throw new Error("Current password is incorrect");
+    if (!newPw || newPw.length < 8) throw new Error("New password must be at least 8 characters");
+    c.password = await GP.crypto.hashPassword(newPw);
+    GP.audit("PASSWORD_CHANGED", "Password updated for " + c.name, c.name);
+    GP.save(true);
+    return true;
+  };
+
+  A.resetPassword = async function (identifier, newPw) {
+    const c = (GP.state.customers || []).find(function (x) {
+      return x.email.toLowerCase() === String(identifier).toLowerCase() || x.phone === identifier || x.gpNo === identifier;
+    });
+    if (!c) throw new Error("No account found");
+    c.password = await GP.crypto.hashPassword(newPw);
+    GP.audit("PASSWORD_RESET", "Password reset for " + c.name, c.name);

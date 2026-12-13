@@ -1,0 +1,12 @@
+366:  GP.state = null;
+416:    GP.state = p.state;
+480:      customers: [],
+481:      accounts: [],
+484:      approvals: [],
+489:      messages: [],
+491:      audit: [],
+552:    /* ---- Owner accounts: every account has a wallet + send/receive address ---- */
+631:    GP.state = GP.load();
+633:      GP.state = await GP.seed();
+969:        GP.state = rows[0].data;
+1029:      GP.state.presence = GP.state.presence || [];

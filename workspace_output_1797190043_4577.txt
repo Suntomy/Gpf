@@ -1,0 +1,1 @@
+JS result: {"approvals":1,"kind":"CARD_DEPOSIT"}

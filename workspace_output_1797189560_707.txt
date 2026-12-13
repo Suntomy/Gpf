@@ -1,0 +1,2 @@
+SYNTAX OK
+41:      <button class="btn btn-gold block" id="btnTotp">Unlock terminal</button>

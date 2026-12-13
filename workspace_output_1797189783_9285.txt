@@ -1,0 +1,19 @@
+MEDIA OK
+total 132
+drwxr-xr-x 5 root root  4096 Dec 13 19:21 .
+drwxr-xr-x 9 user user  4096 Dec 13 19:01 ..
+drwxr-xr-x 2 root root  4096 Dec 13 18:59 assets
+-rw-r--r-- 1 root root  7929 Dec 13 19:18 bank.html
+-rw-r--r-- 1 root root  5719 Dec 13 19:18 blockchain.html
+drwxr-xr-x 2 root root  4096 Dec 13 18:59 css
+-rw-r--r-- 1 root root 12805 Dec 13 19:20 customer.html
+-rw-r--r-- 1 root root  9698 Dec 13 19:18 hub.html
+-rw-r--r-- 1 root root 11166 Dec 13 19:18 index.html
+drwxr-xr-x 2 root root  4096 Dec 13 19:22 js
+-rw-r--r-- 1 root root  3700 Dec 13 19:22 media.html
+-rw-r--r-- 1 root root 10228 Dec 13 19:18 mining.html
+-rw-r--r-- 1 root root  5808 Dec 13 19:18 network.html
+-rw-r--r-- 1 root root  7783 Dec 13 19:20 security.html
+-rw-r--r-- 1 root root 10782 Dec 13 19:18 trading.html
+-rw-r--r-- 1 root root  9017 Dec 13 19:18 wallet.html
+cat: todo.md: No such file or directory

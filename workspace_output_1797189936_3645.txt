@@ -1,0 +1,92 @@
+134:  const U = (GP.util = {});
+
+  GP.INTL_BANKS = [
+    { name: "JPMorgan Chase", swift: "CHASUS33", country: "United States", currency: "USD" },
+    { name: "Bank of America", swift: "BOFAUS3N", country: "United States", currency: "USD" },
+    { name: "Citibank N.A.", swift: "CITIUS33", country: "United States", currency: "USD" },
+    { name: "Wells Fargo", swift: "WFBIUS6S", country: "United States", currency: "USD" },
+    { name: "Barclays Bank", swift: "BARCGB22", country: "United Kingdom", currency: "GBP" },
+    { name: "HSBC UK", swift: "HBUKGB4B", country: "United Kingdom", currency: "GBP" },
+    { name: "Deutsche Bank", swift: "DEUTDEFF", country: "Germany", currency: "EUR" },
+    { name: "BNP Paribas", swift: "BNPAFRPP", country: "France", currency: "EUR" },
+    { name: "Emirates NBD", swift: "EBILAEAD", country: "UAE", currency: "AED" },
+    { name: "Singapore Gulf Bank", swift: "SGBDBHB2", country: "Bahrain", currency: "USD" },
+    { name: "Standard Chartered HK", swift: "SCBLHKHH", country: "Hong Kong", currency: "HKD" },
+    { name: "DBS Bank", swift: "DBSSSGSG", country: "Singapore", currency: "SGD" }
+  ];
+
+  /* Double-entry chart of accounts (control accounts) */
+  GP.COA = [
+    { code: "1000", name: "Cash & Settlement Assets", type: "ASSET" },
+    { code: "1010", name: "Custody — Crypto Assets", type: "ASSET" },
+    { code: "1020", name: "Due from Correspondent Banks", type: "ASSET" },
+    { code: "2000", name: "Customer Deposits (Liability)", type: "LIABILITY" },
+    { code: "2100", name: "Pending Transfers", type: "LIABILITY" },
+    { code: "3000", name: "Share Capital", type: "EQUITY" },
+    { code: "4000", name: "Fee & Commission Income", type: "INCOME" },
+    { code: "4100", name: "Trading Income", type: "INCOME" },
+    { code: "4200", name: "Mining Income", type: "INCOME" },
+    { code: "5000", name: "Operating Expenses", type: "EXPENSE" },
+    { code: "5100", name: "Payouts & Settlement", type: "EXPENSE" }
+  ];
+
+  /* ---------------------------------------------------------
+     3. UTILITIES
+     --------------------------------------------------------- */
+  const U = (GP.util = {});
+
+  U.esc = function (s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  };
+
+  U.uid = function (prefix) {
+    const t = Date.now().toString(36).toUpperCase();
+    const r = Math.random().toString(36).slice(2, 7).toUpperCase();
+    return (prefix ? prefix + "-" : "") + t + r;
+  };
+
+  U.ref = function () {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return "GP" + y + m + day + String(Math.floor(Math.random() * 900000) + 100000);
+  };
+
+  U.now = function () { return new Date().toISOString(); };
+
+  U.fmtDate = function (iso, withTime) {
+    if (!iso) return "—";
+    const d = new Date(iso);
+    if (isNaN(d)) return String(iso);
+    const opts = { year: "numeric", month: "short", day: "2-digit" };
+    if (withTime !== false) { opts.hour = "2-digit"; opts.minute = "2-digit"; }
+    return d.toLocaleString("en-GB", opts);
+  };
+
+  U.money = function (n, cur) {
+    const c = GP.CUR[cur] || { sym: "", dec: 2 };
+    const v = Number(n || 0);
+    return c.sym + v.toLocaleString("en-US", { minimumFractionDigits: c.dec, maximumFractionDigits: c.dec });
+  };
+
+  U.num = function (n, dec) {
+    const d = dec === undefined || dec === null ? 2 : Number(dec);
+    return Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+  };
+
+  U.pct = function (n) { return (Number(n || 0)).toFixed(2) + "%"; };
+
+  U.round = function (n, d) { const p = Math.pow(10, d || 2); return Math.round((Number(n) + Number.EPSILON) * p) / p; };
+
+  U.mask = function (s, keep) {
+    s = String(s || "");
+    const k = keep || 4;
+    if (s.length <= k) return s;
+    return "•".repeat(Math.max(0, s.length - k)) + s.slice(-k);
+  };
+
+  U.download = function (filename, content, mime) {
+    const blob = new Blob([content], { type: mime || "text/plain;charset=utf-8" });

@@ -1,0 +1,2 @@
+JS result: go
+JS result: {"term":"","gate":"none","users":1,"dev":14,"map":false}

@@ -1,0 +1,15 @@
+    <div class="warn-banner mt2">
+      <b>⚠ Security notice.</b> This portal never exposes administrative functions. If anyone alters or clones this project, the entire Pilgrim ledger — including every baby central — is damaged and the intrusion is traced by the security terminal.
+    </div>
+--
+    <div class="warn-banner mb3">
+      <span class="ico">⚠</span>
+      <div>
+--
+      <div class="warn-banner">
+        <span class="ico">⚠</span>
+        <div>
+--
+    <div class="warn-banner mt2">
+      <b>⚠ Unauthorised access is an offence.</b> Every attempt — successful or not — is stamped with your device serial, IP address and network path. A failed check-in raises an alarm on the owner's terminal and is written to the immutable audit chain. Do not attempt to edit, clone or tamper with this project: doing so damages the entire Pilgrim ledger and every baby central attached to it.
+    </div>

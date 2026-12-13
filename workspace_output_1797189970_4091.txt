@@ -1,0 +1,14 @@
+278:.stat{padding:1rem 1.1rem;border-radius:14px;background:var(--card-2);border:1px solid var(--line)}
+279:.stat .k{font-size:.68rem;text-transform:uppercase;letter-spacing:.11em;color:var(--txt-mute);font-weight:700}
+280:.stat .v{font-size:1.32rem;font-weight:800;font-variant-numeric:tabular-nums;margin-top:.2rem;letter-spacing:-.02em}
+281:.stat .d{font-size:.72rem;color:var(--txt-dim);margin-top:.15rem}
+282-
+283-/* ---------- section tiles ---------- */
+284-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:1rem}
+285-.tile{
+286-  position:relative;overflow:hidden;border-radius:18px;padding:1.3rem 1.35rem 1.15rem;
+287-  background:linear-gradient(160deg,rgba(18,48,99,.75),rgba(8,20,48,.9));
+288-  border:1px solid var(--line);transition:.2s;display:flex;flex-direction:column;gap:.55rem;
+289-  text-decoration:none;color:inherit;min-height:210px;
+181:.badge.bad{background:rgba(239,68,68,.14);color:#ffb0b0;border-color:rgba(239,68,68,.35)}
+352:.alert.bad{border-color:rgba(239,68,68,.4);background:rgba(239,68,68,.09);color:#ffbcbc}

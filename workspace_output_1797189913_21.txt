@@ -1,0 +1,114 @@
+  GP.transfer = function (opts) {
+    const o = opts || {};
+    const amount = U.round(Number(o.amount), 8);
+    if (!(amount > 0)) throw new Error("Amount must be greater than zero");
+    const fromAcct = GP.account(o.from);
+    const toAcct = GP.account(o.to);
+
+    if (fromAcct) {
+      if (fromAcct.status !== "ACTIVE") throw new Error("Source account is " + fromAcct.status);
+      const cust = GP.customer(fromAcct.customerId);
+      if (cust && cust.status === "FROZEN" && !o.force) throw new Error("Account holder is frozen");
+      if (Number(fromAcct.available) < amount) throw new Error("Insufficient available balance");
+      fromAcct.available = U.round(Number(fromAcct.available) - amount, 8);
+      fromAcct.balance = U.round(Number(fromAcct.balance) - amount, 8);
+    }
+    if (toAcct) {
+      if (toAcct.status !== "ACTIVE" && !o.force) throw new Error("Destination account is " + toAcct.status);
+      toAcct.available = U.round(Number(toAcct.available) + amount, 8);
+      toAcct.balance = U.round(Number(toAcct.balance) + amount, 8);
+    }
+
+    const tx = {
+      id: U.uid("TX"),
+      ref: o.ref || U.ref(),
+      ts: U.now(),
+      type: o.type || "TRANSFER",
+      from: o.from || null,
+      to: o.to || null,
+      amount: amount,
+      currency: o.currency || (fromAcct ? fromAcct.currency : (toAcct ? toAcct.currency : "NGN")),
+      narration: o.narration || "",
+      status: o.status || "SUCCESS",
+      channel: o.channel || "INTERNAL",
+      actor: o.actor || "SYSTEM",
+      meta: o.meta || {}
+    };
+    GP.state.transactions.unshift(tx);
+
+    GP.ledger.post(o.narration || (tx.type + " " + tx.ref), [
+      { account: o.from || "2100", dr: amount, cr: 0 },
+      { account: o.to || "2100", dr: 0, cr: amount }
+    ], { txId: tx.id });
+
+    GP.save();
+    GP.emit("tx", tx);
+    return tx;
+  };
+
+  /* ---------------------------------------------------------
+     11. APPROVALS
+     --------------------------------------------------------- */
+  GP.approval = {
+    create: function (kind, payload, requestedBy) {
+===
+  GP.ledger = {
+    post: function (memo, entries, meta) {
+      let dr = 0, cr = 0;
+      entries.forEach(function (e) { dr += Number(e.dr || 0); cr += Number(e.cr || 0); });
+      if (U.round(dr, 6) !== U.round(cr, 6)) {
+        throw new Error("Unbalanced journal: DR " + dr + " ≠ CR " + cr);
+      }
+      const j = {
+        id: U.uid("JRN"),
+        ts: U.now(),
+        memo: memo,
+        entries: entries,
+        meta: meta || {}
+      };
+      GP.state.journals.unshift(j);
+      return j;
+    },
+    balanceOf: function (accountNo) {
+      let net = 0;
+      (GP.state.journals || []).forEach(function (j) {
+        (j.entries || []).forEach(function (e) {
+          if (String(e.account) === String(accountNo)) net += Number(e.dr || 0) - Number(e.cr || 0);
+        });
+      });
+      return net;
+    },
+    trialBalance: function () {
+      const map = {};
+      (GP.state.journals || []).forEach(function (j) {
+        (j.entries || []).forEach(function (e) {
+          const k = String(e.account);
+          map[k] = map[k] || { account: k, dr: 0, cr: 0 };
+          map[k].dr += Number(e.dr || 0);
+          map[k].cr += Number(e.cr || 0);
+        });
+      });
+      return Object.keys(map).map(function (k) {
+        return { account: k, dr: U.round(map[k].dr, 2), cr: U.round(map[k].cr, 2), net: U.round(map[k].dr - map[k].cr, 2) };
+      }).sort(function (a, b) { return a.account.localeCompare(b.account); });
+    }
+  };
+
+  /* Core money movement. from/to may be account numbers or COA codes. */
+  GP.transfer = function (opts) {
+    const o = opts || {};
+    const amount = U.round(Number(o.amount), 8);
+===
+876:  GP.audit = function (action, detail, actor) {
+877-    if (!GP.state) return;
+878-    GP.state.audit.unshift({
+879-      id: U.uid("AUD"), ts: U.now(), action: action, detail: detail,
+880-      actor: actor || (GP.session && GP.session.name) || "SYSTEM",
+881-      device: GP.device ? GP.device.summary() : "unknown"
+882-    });
+883-    if (GP.state.audit.length > 800) GP.state.audit.length = 800;
+884-    GP.save();
+885-  };
+886-
+887-  GP.notify = function (customerId, title, body, kind) {
+888-    GP.state.notifications.unshift({

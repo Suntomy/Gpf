@@ -1,0 +1,43 @@
+256-      serial: "GP" + String(seq),
+257-      tier: d.bvn && d.nin ? 2 : 1,
+258-      status: "ACTIVE",
+259-      kyc: {
+260-        level: d.bvn && d.nin ? "TIER 2" : "TIER 1",
+261-        verified: false,
+262-        passport: d.docs && d.docs.passport ? d.docs.passport : null,
+263-        idDoc: d.docs && d.docs.idDoc ? d.docs.idDoc : null,
+264-        selfie: d.docs && d.docs.selfie ? d.docs.selfie : null,
+265-        submittedAt: U.now()
+266-      },
+267-      password: pw,
+268-      pin: String(d.pin || "").slice(0, 4) || "0000",
+269-      createdAt: U.now(),
+270-      linkedWallets: d.wallet ? [d.wallet] : [],
+271-      photo: null
+272-    };
+273-    GP.state.customers.push(cust);
+274-
+275-    const ngnNo = String(1000000000 + seq);
+276-    const usdNo = String(2000000000 + seq);
+277-    GP.state.accounts.push({
+278-      no: ngnNo, customerId: id, currency: "NGN", type: "CURRENT", label: "NGN Current",
+279-      balance: 0, available: 0, ledger: 0, status: "ACTIVE", openedAt: U.now(),
+280-      walletId: "GPW-" + ngnNo.slice(-4) + "-NGN", addresses: GP.deriveAddresses(ngnNo, "NGN")
+281-    });
+282-    GP.state.accounts.push({
+283-      no: usdNo, customerId: id, currency: "USD", type: "CURRENT", label: "USD Current",
+284-      balance: 0, available: 0, ledger: 0, status: "ACTIVE", openedAt: U.now(),
+285-      walletId: "GPW-" + usdNo.slice(-4) + "-USD", addresses: GP.deriveAddresses(usdNo, "USD")
+340:  A.freeze = function (customerId, reason) {
+341-    const c = GP.customer(customerId);
+342-    if (!c) throw new Error("Customer not found");
+343-    c.status = c.status === "FROZEN" ? "ACTIVE" : "FROZEN";
+344-    GP.notify(customerId, c.status === "FROZEN" ? "Account frozen" : "Account reactivated",
+345-      reason || (c.status === "FROZEN" ? "Your account has been frozen by the administrator." : "Your account has been reactivated."),
+346-      c.status === "FROZEN" ? "bad" : "ok");
+347-    GP.audit("ACCOUNT_" + c.status, c.name + " — " + (reason || "administrative action"), GP.OWNER.name);
+348-    GP.save(true);
+349-    return c.status;
+350-  };
+351-
+352-  /* ---------------------------------------------------------

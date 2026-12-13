@@ -1,0 +1,6 @@
+  color:var(--txt);font:inherit;font-size:1rem;cursor:pointer}
+.dial button:hover{background:rgba(212,175,55,.14);border-color:rgba(212,175,55,.4)}
+.dial-num{font-family:var(--mono);font-size:1.05rem;letter-spacing:.08em;padding:.5rem .7rem;border-radius:9px;
+  background:rgba(0,0,0,.3);border:1px solid var(--line);min-height:2.4rem;word-break:break-all}
+.dock button.active{background:linear-gradient(135deg,#1d3f7d,#142b57);color:#fff;border-color:var(--gold-dim)}
+697 css/gp.css

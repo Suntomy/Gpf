@@ -1,0 +1,4 @@
+45:    <div class="warn-banner mt2">
+46-      <span class="ico">⚠</span><div><strong>Unauthorised access is an offence.</strong> Every attempt — successful or not — is stamped with your device serial, IP address and network path. A failed check-in raises an alarm on the owner's terminal and is written to the immutable audit chain. Do not attempt to edit, clone or tamper with this project: doing so damages the entire Pilgrim ledger and every baby central attached to it.
+47-    </div></div>
+48-    <a class="btn btn-sm btn-ghost mt1" href="index.html">← Back to master cover</a>

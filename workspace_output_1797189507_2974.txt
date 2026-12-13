@@ -1,0 +1,10 @@
+OK
+1019:    try { GP.presence.touch(s); } catch (e) { }
+1026:  GP.presence = {
+1029:      GP.state.presence = GP.state.presence || [];
+1051:      const i = GP.state.presence.findIndex(function (p) { return p.customerId === s.customerId; });
+1053:        const keepId = GP.state.presence[i].id;
+1054:        GP.state.presence[i] = Object.assign({}, rec, { id: keepId, firstSeen: GP.state.presence[i].ts });
+1056:        GP.state.presence.unshift(rec);
+1058:      if (GP.state.presence.length > 200) GP.state.presence.length = 200;
+1061:    all: function () { return (GP.state && GP.state.presence) || []; }

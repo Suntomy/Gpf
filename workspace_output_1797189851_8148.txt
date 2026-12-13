@@ -1,0 +1,2 @@
+Result: Screenshot saved to /workspace/.screenshots/media_final.png
+Screenshot: /workspace/.screenshots/step_114.png

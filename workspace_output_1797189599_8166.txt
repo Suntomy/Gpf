@@ -1,0 +1,29 @@
+203:.brand{display:flex;align-items:center;gap:.85rem}
+204:.brand-mark{
+205-  width:52px;height:52px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto;
+206-  background:var(--grad-gold);color:#1a1200;font-weight:900;font-size:1.1rem;letter-spacing:-.04em;
+207-  box-shadow:0 8px 24px rgba(212,175,55,.3);
+208-}
+209-.brand-mark.sm{width:38px;height:38px;font-size:.85rem;border-radius:11px}
+210:.brand-txt strong{display:block;font-size:1.02rem;letter-spacing:.01em}
+211:.brand-txt span{display:block;font-size:.7rem;color:var(--txt-mute);letter-spacing:.16em;text-transform:uppercase}
+212-.eyebrow{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:.8rem}
+213-.display{font-size:clamp(2rem,4.4vw,3.3rem);line-height:1.06;letter-spacing:-.03em;margin:0 0 1rem}
+214-.display em{font-style:normal;background:var(--grad-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+215-.lede{color:var(--txt-dim);font-size:.98rem;max-width:46ch}
+216-
+217-/* ---------- warning banner ---------- */
+218:.warn-banner{
+219-  display:flex;gap:.75rem;align-items:flex-start;
+220-  background:linear-gradient(90deg,rgba(239,68,68,.16),rgba(239,68,68,.05));
+221-  border:1px solid rgba(239,68,68,.42);border-left:4px solid var(--red);
+222-  border-radius:12px;padding:.8rem .95rem;font-size:.8rem;color:#ffc9c9;
+223-}
+224:.warn-banner strong{color:#fff}
+225:.warn-banner .ico{font-size:1.05rem;line-height:1.2}
+226-
+227-/* ---------- app shell ---------- */
+228-.shell{display:grid;grid-template-columns:262px 1fr;min-height:100vh}
+229-.side{
+230-  background:linear-gradient(180deg,#081530,#050d20);
+231-  border-right:1px solid var(--line);padding:1.1rem .85rem;

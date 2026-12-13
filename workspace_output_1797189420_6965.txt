@@ -1,0 +1,2 @@
+customer.html:237:<script src="js/gp-auth.js?v=4"></script>
+index.html:160:<script src="js/gp-auth.js?v=4"></script>

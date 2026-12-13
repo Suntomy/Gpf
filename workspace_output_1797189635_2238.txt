@@ -1,0 +1,2 @@
+JS result: map-frame leaflet-container leaflet-touch leaflet-fade-anim leaflet-grab leaflet-touch-drag leaflet-touch-zoom
+step_095.png

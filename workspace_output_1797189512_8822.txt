@@ -1,0 +1,1 @@
+<script src="js/gp-core.js?v=4"></script>

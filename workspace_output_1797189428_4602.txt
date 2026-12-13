@@ -1,0 +1,3 @@
+Result: Navigated to http://127.0.0.1:8090/customer.html (title: Global Pilgrim — Customer Portal, status: 200)
+JS result: ok
+JS result: Olawale Abdul-ganiyu Adeshina | ₦126,520,129.37

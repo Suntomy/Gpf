@@ -1,0 +1,1 @@
+JS result: {"wins":6,"dock":12,"winCount":"6","winList":0}

@@ -1,0 +1,21 @@
+Result: JS result: object
+=== BROWSER STATE ===
+URL: http://127.0.0.1:8090/admin.html
+Title: Master Admin — Global Pilgrim Control Centre
+Warning: Overlay/modal detected - consider using dismiss_overlay
+
+Interactive elements (24):
+  [0] a "◈Section Hub" -> hub.html
+  [1] a "👤Customer Portal" -> customer.html
+  [2] a "AGlobal Pilgrim Bank" -> bank.html
+  [3] a "BGlobal Pilgrim Trading" -> trading.html
+  [4] a "CGlobal Pilgrim Mining" -> mining.html
+  [5] a "DGlobal Pilgrim Wallet" -> wallet.html
+  [6] a "EPilgrim Blockchain" -> blockchain.html
+  [7] a "FGlobal Pilgrim Network" -> network.html
+  [8] a "⚙Master Admin" -> admin.html
+  [9] a "🛡Security Terminal" -> security.html
+  [10] a "▶Media & Calls" -> media.html
+  [11] button "Sign out"
+  [13] button "Command centre"
+  [14] button "Approvals 0"

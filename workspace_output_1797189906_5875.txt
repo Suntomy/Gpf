@@ -1,0 +1,62 @@
+668:  GP.customer = function (id) {
+669-    return (GP.state.customers || []).find(function (c) { return c.id === id || c.gpNo === id || c.email === id; }) || null;
+670-  };
+671:  GP.account = function (no) {
+672-    return (GP.state.accounts || []).find(function (a) { return a.no === String(no); }) || null;
+673-  };
+674:  GP.accountsOf = function (customerId) {
+675-    return (GP.state.accounts || []).filter(function (a) { return a.customerId === customerId; });
+676-  };
+677-  GP.txOf = function (accountNo) {
+678-    return (GP.state.transactions || []).filter(function (t) { return t.from === accountNo || t.to === accountNo; });
+679-  };
+680-
+--
+682:  GP.identity = {
+683-    ownerKeys: function () {
+684-      return [
+685-        String(GP.OWNER.bvn), String(GP.OWNER.nin),
+686-        String(GP.OWNER.phone), String(GP.OWNER.phoneLocal),
+687-        String(GP.OWNER.gpNo), String(GP.OWNER.serial),
+688-        "1000000001", "1000000002", "1000000003"
+--
+745:  GP.ledger = {
+746:    post: function (memo, entries, meta) {
+747-      let dr = 0, cr = 0;
+748-      entries.forEach(function (e) { dr += Number(e.dr || 0); cr += Number(e.cr || 0); });
+749-      if (U.round(dr, 6) !== U.round(cr, 6)) {
+750-        throw new Error("Unbalanced journal: DR " + dr + " ≠ CR " + cr);
+751-      }
+752-      const j = {
+--
+788:  GP.transfer = function (opts) {
+789-    const o = opts || {};
+790-    const amount = U.round(Number(o.amount), 8);
+791-    if (!(amount > 0)) throw new Error("Amount must be greater than zero");
+792-    const fromAcct = GP.account(o.from);
+793-    const toAcct = GP.account(o.to);
+794-
+--
+887:  GP.notify = function (customerId, title, body, kind) {
+888-    GP.state.notifications.unshift({
+889-      id: U.uid("NTF"), ts: U.now(), customerId: customerId || "ALL",
+890-      title: title, body: body, kind: kind || "info", read: false
+891-    });
+892-    GP.save();
+893-    GP.emit("notify", { customerId: customerId, title: title });
+--
+1191:  GP.modal = {
+1192-    open: function (id) { const m = document.getElementById(id); if (m) m.classList.add("open"); },
+1193-    close: function (id) { const m = document.getElementById(id); if (m) m.classList.remove("open"); },
+1194-    html: function (title, bodyHtml, footerHtml, wide) {
+1195-      let host = document.getElementById("gp-modal-host");
+1196-      if (!host) {
+1197-        host = document.createElement("div");
+--
+1211:  GP.receiptHTML = function (tx, extra) {
+1212-    const fromC = tx.from ? GP.customer((GP.account(tx.from) || {}).customerId) : null;
+1213-    const toC = tx.to ? GP.customer((GP.account(tx.to) || {}).customerId) : null;
+1214-    const e = extra || {};
+1215-    return '<div class="receipt">' +
+1216-      '<div class="r-head"><h4>GLOBAL PILGRIM</h4><div style="font-size:.7rem;letter-spacing:.14em">MOTHER BANK PLC</div>' +
+1217-      '<div style="font-size:.66rem;margin-top:.35rem">Transaction Receipt</div></div>' +

@@ -1,0 +1,80 @@
+15:  B.boot = async function () {
+196:  B.decide = function (id, decision) {
+262:  B.exportJournal = function () {
+392:  B.submitTransfer = function () {
+440:          bank: rail === "NIP" ? GP.bankName((document.getElementById("nipBank") || {}).value) :
+467:  B.receipt = function (id) {
+472:  B.statement = function () {
+485:  B.exportStatement = function () {
+493:  B.showAddresses = function () {
+510:  B.credit = function (customerId) { adjust(customerId, "CREDIT"); };
+511:  B.debit = function (customerId) { adjust(customerId, "DEBIT"); };
+530:  B.doAdjust = function (customerId, dir) {
+550:  B.toggleFreeze = function (customerId) {
+557:  B.deposit = function () {
+576:  B.doDeposit = function () {
+593:  B.goTab = function (id) {
+===
+6:(function (global) {
+15:  B.boot = async function () {
+31:    GP.on("state:changed", function () { /* keep light */ });
+35:  function renderAll() {
+51:  function renderHero() {
+53:    const ngn = accts.find(function (a) { return a.currency === "NGN"; }) || { balance: 0, no: "—" };
+54:    const usd = accts.find(function (a) { return a.currency === "USD"; }) || { balance: 0 };
+82:  function renderStats() {
+84:    const txs = GP.state.transactions.filter(function (t) {
+85:      return accts.some(function (a) { return a.no === t.from || a.no === t.to; });
+87:    const inflow = txs.filter(function (t) { return accts.some(function (a) { return a.no === t.to; }); })
+88:      .reduce(function (s, t) { return s + Number(t.amount); }, 0);
+89:    const outflow = txs.filter(function (t) { return accts.some(function (a) { return a.no === t.from; }); })
+90:      .reduce(function (s, t) { return s + Number(t.amount); }, 0);
+97:    document.getElementById("bankStats").innerHTML = stats.map(function (x) {
+102:  function renderTx() {
+103:    const accts = GP.accountsOf(me.id).map(function (a) { return a.no; });
+104:    let rows = GP.state.transactions.filter(function (t) {
+110:    document.getElementById("txBody").innerHTML = rows.map(function (t, i) {
+123:  function renderAccounts() {
+125:    document.getElementById("acctList").innerHTML = accts.map(function (a) {
+136:  function renderCustomers() {
+138:    document.getElementById("custBody").innerHTML = GP.state.customers.map(function (c) {
+139:      const ngn = GP.accountsOf(c.id).find(function (a) { return a.currency === "NGN"; }) || { balance: 0 };
+155:  function renderAccountsTable() {
+157:    const html = list.map(function (a) {
+172:  function renderApprovals() {
+174:    document.getElementById("aprList").innerHTML = list.length ? '<div class="grid g2">' + list.map(function (a) {
+196:  B.decide = function (id, decision) {
+198:    const a = GP.state.approvals.find(function (x) { return x.id === id; });
+208:        const tx = GP.state.transactions.find(function (t) { return t.ref === p.ref; });
+222:        const tx = GP.state.transactions.find(function (t) { return t.ref === p.ref; });
+236:  function renderLedger() {
+239:    tb.forEach(function (r) { dr += r.dr; cr += r.cr; });
+242:    document.getElementById("tbBody").innerHTML = tb.map(function (r) {
+243:      const coa = GP.COA.find(function (c) { return c.code === r.account; });
+249:    document.getElementById("coaList").innerHTML = GP.COA.map(function (c) {
+256:    document.getElementById("jrnBody").innerHTML = jrn.map(function (j) {
+262:  B.exportJournal = function () {
+264:    GP.state.journals.forEach(function (j) {
+265:      j.entries.forEach(function (e) { rows.push([j.id, j.ts, j.memo, e.account, e.dr, e.cr]); });
+273:  function fillBankSelects() {
+274:    const opts = GP.BANKS.map(function (b) {
+281:  function fillFromAccounts() {
+286:    sel.innerHTML = accts.map(function (a) {
+289:    if (cur && accts.some(function (a) { return a.no === cur; })) sel.value = cur;
+292:  function railFields() {
+301:      document.getElementById("toAcct").addEventListener("input", U.debounce(function () {
+311:        GP.BANKS.map(function (b) { return '<option value="' + b.code + '">' + U.esc(b.name) + "</option>"; }).join("") +
+316:      document.getElementById("btnResolve").onclick = function () {
+===
+   372 js/gp-auth.js
+   603 js/gp-bank.js
+   294 js/gp-chain.js
+  1271 js/gp-core.js
+   501 js/gp-media.js
+   515 js/gp-mining.js
+   278 js/gp-network.js
+   732 js/gp-portal.js
+   644 js/gp-security.js
+   502 js/gp-trading.js
+   682 js/gp-wallet.js
+  6394 total

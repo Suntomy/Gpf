@@ -1,0 +1,6 @@
+29:    <div class="warn-banner mt2">
+30-      <span class="ico">⚠</span><div><strong>Security notice.</strong> This portal never exposes administrative functions. If anyone alters or clones this project, the entire Pilgrim ledger — including every baby central — is damaged and the intrusion is traced by the security terminal.
+31-    </div></div>
+32-    <a class="btn btn-sm btn-ghost mt2" href="index.html">← Staff / owner sign in</a>
+Result: Navigated to http://127.0.0.1:8090/security.html (title: Global Pilgrim — Security Terminal, status: 200)
+JS result: 106083

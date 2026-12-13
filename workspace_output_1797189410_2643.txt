@@ -1,0 +1,24 @@
+  GP.OWNER = {
+    name: "Olawale Abdul-ganiyu Adeshina",
+    alias: "Adegan95",
+    role: "Owner & Founder",
+    emails: ["adegan95@gmail.com", "adeganglobal@gmail.com", "pilgrimsares@gmail.com", "adegan95@yahoo.com"],
+    email: "adegan95@gmail.com",
+    phone: "+2349030277275",
+    phoneLocal: "09030277275",
+    bvn: "22203477535",
+    nin: "87142812384",
+    dob: "1985-12-13",
+    state: "Ogun State",
+    city: "Lagos",
+    nationality: "Federal Republic of Nigeria",
+    gpNo: "00000001",
+    serial: "GP00000001",
+    address: "Global Pilgrim House, Victoria Island, Lagos",
+    password: "Adegan95@2026",
+    signature: "Olawale A.-G. Adeshina"
+  };
+
+  /* ---------------------------------------------------------
+     2. CURRENCIES, BANKS, CHART OF ACCOUNTS
+     --------------------------------------------------------- */

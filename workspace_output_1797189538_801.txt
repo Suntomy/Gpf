@@ -1,0 +1,61 @@
+      const b = p.replace(/-/g, "+").replace(/_/g, "/");
+      const json = decodeURIComponent(atob(b).split("").map(function (c) {
+        return "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2);
+      }).join(""));
+      return JSON.parse(json);
+    } catch (e) { return null; }
+  };
+
+  A.renderGoogleButton = async function (elId, onCredential) {
+    const cfg = (GP.state.settings || {}).googleClientId;
+    const el = document.getElementById(elId);
+    if (!el) return false;
+    if (!cfg) {
+      el.innerHTML = '<div class="alert warn tiny">Google Client ID not configured. Add it in <b>Master Admin → Integrations</b>, or use the owner credential path below.</div>';
+      return false;
+    }
+    const ok = await A.loadGoogle();
+    if (!ok) {
+      el.innerHTML = '<div class="alert bad tiny">Could not reach Google Identity Services. Check your connection.</div>';
+      return false;
+    }
+    try {
+      google.accounts.id.initialize({
+        client_id: cfg,
+        callback: function (res) {
+          const p = A.decodeJwt(res.credential);
+          A.googlePayload = p;
+          if (onCredential) onCredential(p, res.credential);
+        },
+        auto_select: false,
+        cancel_on_tap_outside: true
+      });
+      google.accounts.id.renderButton(el, { theme: "filled_black", size: "large", width: 320, text: "signin_with", shape: "pill" });
+      return true;
+    } catch (e) {
+      el.innerHTML = '<div class="alert bad tiny">Google sign-in error: ' + U.esc(e.message) + "</div>";
+      return false;
+    }
+  };
+
+  /* ---------------------------------------------------------
+     TOTP setup / verification
+     --------------------------------------------------------- */
+  A.totpUri = function () {
+    const secret = GP.state.settings.totpSecret;
+    const label = encodeURIComponent("Global Pilgrim:" + GP.OWNER.email);
+    return "otpauth://totp/" + label + "?secret=" + secret + "&issuer=Global%20Pilgrim&algorithm=SHA1&digits=6&period=30";
+  };
+
+  A.currentCode = async function () {
+    return GP.crypto.totp(GP.state.settings.totpSecret);
+  };
+
+  A.secondsLeft = function () {
+    return 30 - (Math.floor(Date.now() / 1000) % 30);
+  };
+
+  A.verifyTotp = async function (code) {
+    return GP.crypto.verifyTotp(GP.state.settings.totpSecret, code);
+  };
+

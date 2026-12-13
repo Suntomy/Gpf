@@ -1,0 +1,9 @@
+OK
+Result: Navigated to http://127.0.0.1:8090/security.html (title: Global Pilgrim — Security Terminal, status: 200)
+Errors: Console Errors (4):
+• Failed to load resource: the server responded with a status of 404 (File not found) (http://127.0.0.1:8090/manifest.json:0)
+• Manifest fetch from http://127.0.0.1:8090/manifest.json failed, code 404 (http://127.0.0.1:8090/security.html:0)
+• Failed to load resource: the server responded with a status of 404 (File not found) (http://127.0.0.1:8090/manifest.json:0)
+• Manifest fetch from http://127.0.0.1:8090/manifest.json failed, code 404 (http://127.0.0.1:8090/security.html:0)
+• GET http://127.0.0.1:8090/manifest.json → 404 File not found
+• GET http://127.0.0.1:8090/manifest.json → 404 File not found

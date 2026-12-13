@@ -1,0 +1,37 @@
+  /* ------------------------------------------------------------------
+     WINDOW MANAGER
+     ------------------------------------------------------------------ */
+  function makeWindow(opts) {
+    var id = "fw-" + (++seq);
+    var w = opts.width || 520;
+    var h = opts.height || 400;
+    var left = Math.min(window.innerWidth - w - 20, 80 + (seq % 5) * 34);
+    var top = Math.min(window.innerHeight - h - 20, 90 + (seq % 5) * 28);
+
+    var el = document.createElement("div");
+    el.className = "fw";
+    el.id = id;
+    el.style.cssText = "width:" + w + "px;height:" + h + "px;left:" + Math.max(10, left) + "px;top:" + Math.max(10, top) + "px;z-index:" + (++zTop) + ";resize:both;overflow:hidden";
+    el.innerHTML =
+      '<div class="fw-h"><span>' + (opts.icon || "▣") + "</span><b>" + U.esc(opts.title) + "</b>" +
+      '<button data-a="min" title="Minimise">—</button>' +
+      '<button data-a="max" title="Maximise">▢</button>' +
+      '<button data-a="close" title="Close">✕</button></div>' +
+      '<div class="fw-b">' + (opts.body || "") + "</div>";
+    document.body.appendChild(el);
+---
+165:    { name: "Al Jazeera English", group: "News", url: "https://live-hls-web-aje.getaj.net/AJE/index.m3u8", logo: "" },
+166:    { name: "France 24 English", group: "News", url: "https://static.france24.com/live/F24_EN_LO_HLS/live_web.m3u8", logo: "" },
+167:    { name: "DW English", group: "News", url: "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8", logo: "" },
+168:    { name: "Bloomberg TV", group: "Business", url: "https://bloomberg-bloombergtv-1-us.plex.wurl.tv/playlist.m3u8", logo: "" },
+169:    { name: "NASA TV", group: "Science", url: "https://ntv1.akamaized.net/hls/live/2014075/NASA-NTV1-HLS/master.m3u8", logo: "" },
+170:    { name: "Red Bull TV", group: "Sport", url: "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8", logo: "" },
+171:    { name: "CGTN", group: "News", url: "https://livedoc.cgtn.com/500d/prog_index.m3u8", logo: "" }
+182:        var logoM = l.match(/tvg-logo="([^"]*)"/);
+184:        cur = { name: name, logo: logoM ? logoM[1] : "", group: grpM ? grpM[1] : "General" };
+220:        (c.logo ? '<img src="' + U.esc(c.logo) + '" alt="" onerror="this.style.display=\'none\'">' : '<img alt="">') +
+221:        '<div class="c-b"><div class="c-n">' + U.esc(c.name) + '</div><div class="c-s">' + U.esc(c.group || "General") + "</div></div>" +
+251:          '</div><div class="c-s">' + U.esc(c.group || "") + '</div></div><span class="c-play">▶</span></div>';
+294:            '</div><div class="c-s">' + U.esc(s.tags || s.state || "") + '</div></div><span class="c-play">▶</span></div>';
+336:            '</div><div class="c-s">' + U.esc(m.year || "—") + " · " + (m.downloads || 0).toLocaleString() + ' plays</div></div><span class="c-play">▶</span></div>';
+440:          '</div><div class="c-s">' + U.esc(p[1]) + '</div></div><span class="c-play">↗</span></div>';

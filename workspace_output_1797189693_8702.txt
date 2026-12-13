@@ -1,0 +1,2 @@
+JS result: Camera unavailable: Requested device not found
+JS result: 1 alarms | threat=THREAT LEVEL: HIGH
