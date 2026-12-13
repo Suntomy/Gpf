@@ -1,0 +1,39 @@
+total 180
+drwxr-xr-x 5 root root  4096 Dec 13 19:35 .
+drwxr-xr-x 9 user user  4096 Dec 13 19:31 ..
+-rw-r--r-- 1 root root 19941 Dec 13 19:25 admin.html
+drwxr-xr-x 2 root root  4096 Dec 13 18:59 assets
+-rw-r--r-- 1 root root 13005 Dec 13 19:33 bank.html
+-rw-r--r-- 1 root root  5719 Dec 13 19:18 blockchain.html
+drwxr-xr-x 2 root root  4096 Dec 13 18:59 css
+-rw-r--r-- 1 root root 12805 Dec 13 19:20 customer.html
+-rw-r--r-- 1 root root  9698 Dec 13 19:18 hub.html
+-rw-r--r-- 1 root root 11166 Dec 13 19:18 index.html
+drwxr-xr-x 2 root root  4096 Dec 13 19:26 js
+-rw-r--r-- 1 root root  1366 Dec 13 19:35 manifest.json
+-rw-r--r-- 1 root root  3700 Dec 13 19:22 media.html
+-rw-r--r-- 1 root root 10228 Dec 13 19:18 mining.html
+-rw-r--r-- 1 root root  5808 Dec 13 19:18 network.html
+-rw-r--r-- 1 root root   561 Dec 13 19:35 robots.txt
+-rw-r--r-- 1 root root  7783 Dec 13 19:20 security.html
+-rw-r--r-- 1 root root   471 Dec 13 19:35 sitemap.xml
+-rw-r--r-- 1 root root  2666 Dec 13 19:35 sw.js
+-rw-r--r-- 1 root root 13367 Dec 13 19:34 trading.html
+-rw-r--r-- 1 root root  9017 Dec 13 19:18 wallet.html
+---JS CHECK---
+OK  js/gp-admin.js
+OK  js/gp-auth.js
+OK  js/gp-bank.js
+OK  js/gp-chain.js
+OK  js/gp-core.js
+OK  js/gp-media.js
+OK  js/gp-mining.js
+OK  js/gp-network.js
+OK  js/gp-portal.js
+OK  js/gp-security.js
+OK  js/gp-trading.js
+OK  js/gp-wallet.js
+---SW CHECK---
+SW OK
+---JSON---
+MANIFEST OK

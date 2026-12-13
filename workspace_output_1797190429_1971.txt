@@ -1,0 +1,75 @@
+  };
+
+  /* Owner identity resolution — entering any owner credential returns the owner name */
+  GP.identity = {
+    ownerKeys: function () {
+      return [
+        String(GP.OWNER.bvn), String(GP.OWNER.nin),
+        String(GP.OWNER.phone), String(GP.OWNER.phoneLocal),
+        String(GP.OWNER.gpNo), String(GP.OWNER.serial),
+        String(GP.OWNER.cscs), String(GP.OWNER.chn),
+        "1000000001", "1000000002", "1000000003"
+      ].map(function (x) { return x.replace(/\s|\+|-/g, ""); });
+    },
+    resolve: function (input) {
+      const raw = String(input || "").trim();
+      const norm = raw.replace(/\s|\+|-/g, "").toLowerCase();
+      if (!norm) return null;
+      const keys = GP.identity.ownerKeys();
+      const emailHit = GP.OWNER.emails.some(function (e) { return e.toLowerCase() === norm; });
+      const acctHit = (GP.state.accounts || []).some(function (a) {
+        return a.no === norm && a.customerId === "CUS-0001";
+      });
+      if (keys.indexOf(norm) !== -1 || emailHit || acctHit) {
+        return {
+          match: true,
+          owner: true,
+          name: GP.OWNER.name,
+          alias: GP.OWNER.alias,
+          gpNo: GP.OWNER.gpNo,
+          serial: GP.OWNER.serial,
+          tier: 3,
+          message: "Verified Global Pilgrim owner identity"
+        };
+      }
+      /* registered non-owner lookup */
+      const cust = (GP.state.customers || []).find(function (c) {
+        return (c.bvn && c.bvn === norm) || (c.nin && c.nin === norm) ||
+          (c.phone && c.phone.replace(/\s|\+|-/g, "") === norm) ||
+          (c.email && c.email.toLowerCase() === norm) ||
+          (c.gpNo && c.gpNo === norm);
+      });
+      if (cust) return { match: true, owner: false, name: cust.name, gpNo: cust.gpNo, tier: cust.tier, customerId: cust.id, message: "Registered Global Pilgrim customer" };
+      return { match: false, name: null, message: "No identity record found" };
+    },
+    /* NUBAN name enquiry simulation over local directory */
+    nameEnquiry: function (accountNo, bankCode) {
+      const acct = GP.account(accountNo);
+      if (acct) {
+        const c = GP.customer(acct.customerId);
+        return { ok: true, name: c ? c.name : "UNKNOWN", accountNo: accountNo, bank: "Global Pilgrim Bank", bankCode: "999" };
+      }
+      if (/^\d{10}$/.test(accountNo)) {
+        const c = (GP.state.customers || []).find(function (x) { return x.phone && x.phone.slice(-10) === accountNo.slice(-10); });
+        if (c) return { ok: true, name: c.name, accountNo: accountNo, bank: GP.bankName(bankCode), bankCode: bankCode };
+      }
+      return { ok: false, name: null, message: "Account not found in directory" };
+    }
+  };
+
+  GP.bankName = function (code) {
+    const b = GP.BANKS.find(function (x) { return x.code === code || x.nip === code; });
+    return b ? b.name : "Unknown Bank (" + code + ")";
+  };
+
+  /* ---------------------------------------------------------
+     10. DOUBLE-ENTRY LEDGER
+     --------------------------------------------------------- */
+  GP.ledger = {
+    post: function (memo, entries, meta) {
+      let dr = 0, cr = 0;
+      entries.forEach(function (e) { dr += Number(e.dr || 0); cr += Number(e.cr || 0); });
+      if (U.round(dr, 6) !== U.round(cr, 6)) {
+        throw new Error("Unbalanced journal: DR " + dr + " ≠ CR " + cr);
+      }
+      const j = {

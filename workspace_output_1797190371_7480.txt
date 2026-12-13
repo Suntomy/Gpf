@@ -1,0 +1,21 @@
+      }
+      GP.audit("PORTAL_REGISTRATION", cust.name + " opened " + res.account + " from the customer portal", cust.name);
+      GP.save(true);
+
+      if (out) {
+        out.innerHTML =
+          '<div class="alert ok">' +
+          '<b>Account created successfully.</b>' +
+          '<div class="kv mt1"><span>Name</span><b>' + U.esc(cust.name) + '</b></div>' +
+          '<div class="kv"><span>NGN account number</span><b class="mono">' + U.esc(res.account) + '</b></div>' +
+          '<div class="kv"><span>USD account number</span><b class="mono">' + U.esc(String(2000000000 + Number(cust.gpNo))) + '</b></div>' +
+          '<div class="kv"><span>Wallet ID</span><b class="mono">' + U.esc(acct ? acct.walletId : "—") + '</b></div>' +
+          '<div class="kv"><span>Receive address</span><b class="mono" style="font-size:.7rem">' + U.esc(acct && acct.addresses ? acct.addresses.receive : "—") + '</b></div>' +
+          '<div class="kv"><span>KYC</span><b>' + U.esc(cust.kyc.level) + ' · pending review</b></div>' +
+          '</div>' +
+          '<button class="btn btn-gold block mt1" id="btnGoDash">Continue to my dashboard →</button>';
+        var go = $("btnGoDash");
+        if (go) go.addEventListener("click", async function () {
+          var lg = await A.customerLogin(d.email, d.password);
+          if (lg.ok) { ME = GP.customer(lg.session.customerId); openDashboard(); }
+          else U.toast(lg.message || "Sign in failed", "err");

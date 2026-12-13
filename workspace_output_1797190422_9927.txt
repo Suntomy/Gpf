@@ -1,0 +1,113 @@
+    </div>
+
+    <!-- OVERVIEW -->
+    <section class="panel active" id="p-overview">
+      <div id="custHero"></div>
+      <div class="grid g4 mt3" id="bankStats"></div>
+      <div class="split mt3">
+        <div class="card" id="txVaultCard">
+          <div class="card-h">
+            <h3>Transaction register <span class="badge gold">sealed</span></h3>
+            <div class="row" style="gap:.4rem">
+              <button class="btn btn-sm btn-ghost" id="btnVault" onclick="GPBank.toggleVault()">Unlock ledger</button>
+              <button class="btn btn-sm btn-ghost" onclick="GPBank.exportStatement()">Export CSV</button>
+            </div>
+          </div>
+          <div id="txVault">
+            <div class="vault-lock">
+              <div class="vl-ico">🔒</div>
+              <b>Transaction register is sealed</b>
+              <p class="tiny muted">The register is hash-chained and mirrored so it cannot be deleted or edited.
+                Unlock with your authenticator code (master) or account PIN (customer) to view entries.</p>
+              <button class="btn btn-sm btn-gold" onclick="GPBank.toggleVault()">Unlock register</button>
+            </div>
+          </div>
+          <div class="table-wrap hide" id="txVaultBody">
+            <table>
+              <thead><tr><th>Date</th><th>Reference</th><th>Type</th><th>Narration</th><th class="num">Amount</th><th>Status</th><th></th></tr></thead>
+              <tbody id="txBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>My accounts</h3><span class="badge gold">wallet-linked</span></div>
+          <div class="list" id="acctList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANSFER -->
+    <section class="panel" id="p-transfer">
+      <div class="split">
+        <div class="card">
+          <div class="card-h"><h3>Send money</h3><span class="badge info">Global Pilgrim Engine</span></div>
+
+          <div class="field">
+            <label>Transfer rail</label>
+=== CARD PANEL ===
+        <div class="card">
+          <div class="card-h"><h3>Card payment</h3><span class="badge gold">Visa · Mastercard · Verve</span></div>
+          <p class="tiny muted" style="padding:0 1.1rem .6rem">
+            Card payments must carry the cardholder name, card number, expiry date and CVV, and the payment itself
+            must carry the account number, bank name, account owner name and amount. If the account cannot be
+            verified automatically you may enter the beneficiary manually.
+          </p>
+
+          <div style="padding:0 1.1rem 1.1rem">
+            <div class="card-t mb1">Card details</div>
+            <div class="field"><label>Cardholder name</label><input id="cpCardName" placeholder="Olawale Adeshina" autocomplete="cc-name"></div>
+            <div class="field"><label>Card number</label><input id="cpCardNo" inputmode="numeric" maxlength="23" placeholder="5078 8600 0000 0747 6" autocomplete="cc-number"></div>
+            <div class="field-row">
+              <div class="field"><label>Expiry date</label><input id="cpCardExp" maxlength="5" placeholder="MM/YY" autocomplete="cc-exp"></div>
+              <div class="field"><label>CVV</label><input id="cpCardCvv" inputmode="numeric" maxlength="4" placeholder="229" autocomplete="cc-csc"></div>
+            </div>
+
+            <div class="card-t mb1 mt2">Payment details</div>
+            <div class="field"><label>Account number (10 digits)</label><input id="cpAcctNo" inputmode="numeric" maxlength="10" placeholder="0123456789"></div>
+            <div class="field-row">
+              <div class="field"><label>Bank name</label><select id="cpBank"></select></div>
+              <div class="field"><label>Account owner name</label><input id="cpOwner" placeholder="Beneficiary full name"></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label>Amount</label><input id="cpAmount" inputmode="decimal" placeholder="0.00"></div>
+              <div class="field"><label>Currency</label><select id="cpCur"><option>NGN</option><option>USD</option><option>EUR</option><option>GBP</option></select></div>
+            </div>
+            <div class="field"><label>Direction</label>
+              <select id="cpDir">
+                <option value="IN">Card deposit — credited after administrator approval</option>
+                <option value="OUT">Card payout — debited, released after approval</option>
+              </select>
+            </div>
+            <div class="field"><label>Narration</label><input id="cpNote" placeholder="What is this payment for?" maxlength="80"></div>
+
+            <div class="row" style="gap:.5rem;flex-wrap:wrap">
+              <button class="btn btn-ghost btn-sm" onclick="GPBank.cardVerify()">Verify account</button>
+              <button class="btn btn-gold btn-sm" onclick="GPBank.cardPay()">Submit card payment</button>
+            </div>
+            <div id="cpVerifyOut" class="mt1"></div>
+            <div class="hint mt1">Card data is never stored in full — only the last four digits are retained on the receipt.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h3>Verification result</h3><span class="badge" id="cpState">not verified</span></div>
+          <div class="kv-list" id="cpResult">
+            <div class="kv"><span>Account number</span><b>—</b></div>
+            <div class="kv"><span>Bank</span><b>—</b></div>
+            <div class="kv"><span>Account owner</span><b>—</b></div>
+            <div class="kv"><span>Amount</span><b>—</b></div>
+            <div class="kv"><span>Card</span><b>—</b></div>
+          </div>
+          <hr>
+          <div class="card-t mb1">Manual entry</div>
+          <p class="tiny muted">If the name enquiry returns nothing, type the beneficiary details yourself — they are
+            sealed into the payment record and shown on the receipt.</p>
+          <button class="btn btn-sm btn-block mt1" onclick="GPBank.cardManual()">Enter beneficiary manually</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEDGER -->
+    <section class="panel" id="p-ledger">
+      <div class="row-between mb2">
+        <div><div class="card-t">Double-entry</div><h2 style="margin:.2rem 0 0">Trial balance &amp; journal</h2></div>

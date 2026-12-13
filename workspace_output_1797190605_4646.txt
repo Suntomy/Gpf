@@ -1,0 +1,1 @@
+Result: JS result: {"cpCardName":"ok","cpCardNo":"ok","cpCardExp":"ok","cpCardCvv":"ok","cpAcctNo":"ok","cpBank":"ok","cpOwner":"ok","cpAmount":"ok","cpVerifyOut":"ok","cpState":"ok","cpResult":"ok","panel":true}

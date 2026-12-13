@@ -1,0 +1,2 @@
+Result: JS result: REMITTANCE PENDING
+Result: JS result: 1

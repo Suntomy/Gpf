@@ -1,0 +1,85 @@
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAPITAL -->
+    <section class="panel" id="t-capital">
+      <div class="split">
+        <div class="card">
+          <div class="card-h"><h3>Trading capital</h3><span class="badge gold">admin controlled</span></div>
+          <div class="kv mb2">
+            <dt>Capital</dt><dd id="capVal">$0.00</dd>
+            <dt>Profit balance</dt><dd id="profitVal">$0.00</dd>
+            <dt>Equity</dt><dd id="equityVal">$0.00</dd>
+            <dt>Open exposure</dt><dd id="exposureVal">$0.00</dd>
+          </div>
+          <div class="field"><label>Amount (USD)</label><input id="capAmt" inputmode="decimal" placeholder="0.00"></div>
+          <div class="row" style="gap:.4rem">
+            <button class="btn btn-ok btn-sm" id="btnCapCredit">Credit capital</button>
+            <button class="btn btn-danger btn-sm" id="btnCapDebit">Debit capital</button>
+          </div>
+          <div class="hint mt1">Only the master administrator can move trading capital. Limit per operation: 50,000,000 USD.</div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Performance</h3></div>
+          <div class="grid g2">
+            <div class="stat"><div class="k">Trades</div><div class="v" id="perfTrades">0</div></div>
+            <div class="stat"><div class="k">Win rate</div><div class="v" id="perfWin">0%</div></div>
+            <div class="stat"><div class="k">Total P&amp;L</div><div class="v" id="perfPnl">$0</div></div>
+            <div class="stat"><div class="k">Best trade</div><div class="v" id="perfBest">$0</div></div>
+          </div>
+          <hr>
+          <div class="card-t mb1">Safety mode</div>
+          <div class="alert warn tiny">
+            Safety mode is <b id="safeState">ON</b>. While on, orders are simulated in this ledger and
+            no live broker order is transmitted. Connect a broker adapter (MetaApi / broker WebTerminal)
+            in Master Admin → Integrations to route live.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TERMINALS -->
+    <section class="panel" id="t-terminals">
+      <div class="row-between mb2">
+        <div><div class="card-t">Real terminals</div><h2 style="margin:.2rem 0 0">MT4 · MT5 · Max</h2></div>
+        <span class="badge warn">broker URL required</span>
+      </div>
+      <div class="grid g3 mb2">
+        <div class="card"><div class="card-t">MetaTrader 4</div><h3>MT4 WebTerminal</h3><p class="tiny muted">Connect your broker's MT4 web terminal URL to embed the real order book.</p><button class="btn btn-sm btn-block" onclick="GPTrade.terminal('MT4')">Configure / open</button></div>
+        <div class="card"><div class="card-t">MetaTrader 5</div><h3>MT5 WebTerminal</h3><p class="tiny muted">Full MT5 web terminal with depth of market and hedging support.</p><button class="btn btn-sm btn-block" onclick="GPTrade.terminal('MT5')">Configure / open</button></div>
+        <div class="card"><div class="card-t">Max</div><h3>Max Terminal</h3><p class="tiny muted">Multi-asset terminal for forex, metals, indices and crypto CFDs.</p><button class="btn btn-sm btn-block" onclick="GPTrade.terminal('MAX')">Configure / open</button></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>Embedded terminal</h3><span class="badge mute" id="termLabel">none</span></div>
+        <div id="termHost"><div class="empty">Choose a terminal above to embed it here.</div></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+<div id="toasts"></div>
+<script src="js/gp-core.js?v=4"></script>
+<script src="js/gp-auth.js?v=3"></script>
+<script src="js/gp-trading.js?v=3"></script>
+</body>
+===
+33:    if (!S().capital && !S().profit) { S().capital = 50000; S().profit = 0; }
+165:  function openPosition(side, notional, by, autoCloseSec) {
+244:      size: Number(document.getElementById("robotSize").value) || 1000,
+261:        openPosition("LONG", cfg.size, "ROBOT", 0);
+264:        openPosition("SHORT", cfg.size, "ROBOT", 0);
+335:      ["Capital", U.money(S().capital, "USD"), "buying power"],
+389:    document.getElementById("capVal").textContent = U.money(S().capital, "USD");
+391:    document.getElementById("equityVal").textContent = U.money(Number(S().capital) + Number(S().profit), "USD");
+413:      const n = GP.parseAmount(document.getElementById("lot").value) || 1000;
+414:      if (n > Number(S().capital)) return U.toast("Notional exceeds trading capital", "err");
+415:      openPosition("LONG", n, "MANUAL", Number(document.getElementById("autoClose").value) || 0);
+419:      const n = GP.parseAmount(document.getElementById("lot").value) || 1000;
+420:      if (n > Number(S().capital)) return U.toast("Notional exceeds trading capital", "err");
+421:      openPosition("SHORT", n, "MANUAL", Number(document.getElementById("autoClose").value) || 0);
+451:    if (!isMaster) return U.toast("Only the master administrator can move trading capital", "err");
+455:    if (dir === "DEBIT" && amt > Number(S().capital)) return U.toast("Capital is insufficient", "err");
+456:    S().capital = U.round(Number(S().capital) + (dir === "CREDIT" ? amt : -amt), 2);
+457:    GP.audit("TRADING_CAPITAL_" + dir, U.money(amt, "USD") + " — capital now " + U.money(S().capital, "USD"), GP.OWNER.name);

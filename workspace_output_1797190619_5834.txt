@@ -1,0 +1,2 @@
+Result: JS result: pay-called
+Result: JS result: {"approvals":4,"last":{"status":"APPROVED","amt":250000,"cardName":"Olawale Adeshina"},"receipt":true}

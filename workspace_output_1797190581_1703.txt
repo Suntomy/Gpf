@@ -1,0 +1,39 @@
+=== BROWSER STATE ===
+URL: http://127.0.0.1:8090/bank.html
+Title: Global Pilgrim Bank — Core Banking
+Result: Navigated to http://127.0.0.1:8090/bank.html (title: Global Pilgrim Bank — Core Banking, status: 200)
+
+Interactive elements (26):
+  [0] a "◈Section Hub" -> hub.html
+  [1] a "👤Customer Portal" -> customer.html
+  [2] a "AGlobal Pilgrim Bank" -> bank.html
+  [3] a "BGlobal Pilgrim Trading" -> trading.html
+  [4] a "CGlobal Pilgrim Mining" -> mining.html
+  [5] a "DGlobal Pilgrim Wallet" -> wallet.html
+  [6] a "EPilgrim Blockchain" -> blockchain.html
+  [7] a "FGlobal Pilgrim Network" -> network.html
+  [8] a "⚙Master Admin" -> admin.html
+  [9] a "🛡Security Terminal" -> security.html
+  [10] a "▶Media & Calls" -> media.html
+  [11] button "Sign out"
+  [13] button "Overview"
+  [14] button "Transfer"
+  [15] button "Customers"
+  [16] button "Accounts"
+  [17] button "Approvals 0"
+  [18] button "Card payment"
+  [19] button "Ledger"
+  [20] button "Send money"
+  [21] button "Deposit"
+  [22] button "Statement"
+  [23] button "Addresses"
+  [24] button "Unlock ledger"
+  [25] button "Export CSV"
+  [26] button "Unlock register"
+
+Accessibility tree:
+Page text: GP Global Pilgrim MOTHER BANK PLC GLOBAL PILGRIM ◈ Section Hub 👤 Customer Portal SECTIONS A Global Pilgrim Bank B Global Pilgrim Trading C Global Pilgrim Mining D Global Pilgrim Wallet E Pilgrim Blockchain F Global Pilgrim Network CONTROL ⚙ Master Admin 🛡 Security Terminal ▶ Media & Calls Olawale Abdul-ganiyu Adeshina MASTER Sign out Section A · Core Banking Global Pilgrim Bank LIVE OA Olawale Abdul-ganiyu Adeshina Master Administrator Overview Transfer Customers Accounts Approvals 0 Card payment Ledger AVAILABLE BALANCE · OLAWALE ABDUL-GANIYU ADESHINA ₦126,495,129.37 Account 1000000001 · TIER 3 · ACTIVE ACTIVE GP00000001 USD $480,409.37 WALLET ID GPW-0001-NGN RECEIVE ADDRESS 1000000001 Send money Deposit Statement Addresses ACCOUNTS 7 multi-currency TOTAL INFLOW ₦5,009,709.37 21 transactions TOTAL OUTFLOW ₦332,150.00 all channels PENDING APPROVALS 0 awaiting your decision Transaction register SEALED Unlock ledger Export CSV 🔒 Transaction register is sealed The register is hash-chained and mirrored so it cannot be deleted or edited. Unlock with your authenticator code (master) or account PIN (customer) to view entries. Unlock register My accounts WALLET-LINKED NG NGN CURRENT 1000000001 · NIBSS NIP ₦126,495,129.37 ACTIVE US USD CURRENT 1000000002 · SWIFT/SEPA $480,409.37 ACTIVE GB GBP CURRENT 1000000003 · Faster Payments £95,000.00 ACTIVE EU EUR CURRENT 1000000004 · SEPA €62,000.00 ACTIVE US USDT CRYPTO 1000000005 · BEP20 / TRC20 / CELO ₮249,000.00 ACTIVE BT BTC CRYPTO 1000000006 · Bitcoin ₿12.50000000 ACTIVE PG PGC PILGRIM 1000000007 · Pilgrim Engine PGC1,000,000.00000000 ACTIVE
+
+Screenshot: /workspace/.screenshots/step_175.png
+Use see-image to view: /workspace/.screenshots/step_175.png
+=== END ===

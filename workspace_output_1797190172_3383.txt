@@ -1,0 +1,2 @@
+Result: JS result: set
+Result: JS result: 1000001008=75000 2000001008=0

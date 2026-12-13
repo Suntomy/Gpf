@@ -1,0 +1,11 @@
+js/gp-wallet.js:29:  function acct(no) { return GP.account(no); }
+js/gp-wallet.js:199:    const from = acct((document.getElementById("sFrom") || {}).value);
+js/gp-wallet.js:212:    const from = acct((document.getElementById("sFrom") || {}).value);
+js/gp-wallet.js:235:    const a = acct((document.getElementById("rWallet") || {}).value);
+js/gp-wallet.js:287:    const a = acct((document.getElementById("cFrom") || {}).value);
+js/gp-wallet.js:288:    const b = acct((document.getElementById("cTo") || {}).value);
+js/gp-wallet.js:384:    const from = acct((document.getElementById("sFrom") || {}).value);
+js/gp-wallet.js:457:    const a = acct((document.getElementById("cFrom") || {}).value);
+js/gp-wallet.js:458:    const b = acct((document.getElementById("cTo") || {}).value);
+js/gp-wallet.js:615:    const a = acct(no);
+js/gp-wallet.js:628:    const a = acct(no);

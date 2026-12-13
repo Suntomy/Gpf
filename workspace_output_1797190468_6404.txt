@@ -1,0 +1,120 @@
+/* ============================================================
+   SECTION B — GLOBAL PILGRIM TRADING  (gp-trading.js)
+   Manual / automatic / human-sense robot trading.
+   6-second up-window entry · 6-second down-window exit.
+   Profit sweeps into the profit balance, withdrawable to bank.
+   ============================================================ */
+(function (global) {
+  "use strict";
+  const GP = global.GP;
+  const U = GP.util;
+  const T = (global.GPTrade = {});
+
+  let me = null, isMaster = false;
+  let symbol = "BTCUSD";
+  let tickTimer = null;
+  let ticks = 0;
+  const HISTORY = {};      /* symbol -> [{t,p}] */
+  const PRICE = {};        /* symbol -> current price */
+  const BASE = { BTCUSD: 96420, ETHUSD: 3280.5, XAUUSD: 2640.8, EURUSD: 1.0862, GBPUSD: 1.2714, USDTUSD: 1.0, PGCUSD: 0.045 };
+
+  function S() { return GP.state.trading; }
+
+  T.boot = async function () {
+    await GP.init();
+    const s = GP.getSession();
+    if (!s) { location.replace("index.html?next=trading.html"); return; }
+    isMaster = s.role === "master";
+    me = isMaster ? GP.customer("CUS-0001") : GP.customer(s.customerId);
+
+    GP.shell.mount("trading.html", "Global Pilgrim Trading", "Section B · Markets");
+    GP.tabs("#tradeTabs");
+
+    if (!S().capital && !S().profit) { S().capital = 50000; S().profit = 0; }
+    S().positions = S().positions || [];
+    S().closed = S().closed || [];
+    S().signals = S().signals || [];
+    S().robot = S().robot || { enabled: false, mode: "HUMAN_SENSE" };
+
+    Object.keys(BASE).forEach(function (k) {
+      PRICE[k] = BASE[k];
+      HISTORY[k] = [];
+    });
+
+    await anchorLive();
+    bindUI();
+    renderAll();
+    startFeed();
+    if (S().robot.enabled) startRobot(true);
+  };
+
+  /* ---------------------------------------------------------
+     MARKET FEED
+     --------------------------------------------------------- */
+  async function anchorLive() {
+    try {
+      const p = await GP.prices.get();
+      if (p.BTC) { BASE.BTCUSD = p.BTC; PRICE.BTCUSD = p.BTC; }
+      if (p.ETH) { BASE.ETHUSD = p.ETH; PRICE.ETHUSD = p.ETH; }
+      if (p.USDT) { BASE.USDTUSD = p.USDT; PRICE.USDTUSD = p.USDT; }
+      if (p.PGC) { BASE.PGCUSD = p.PGC; PRICE.PGCUSD = p.PGC; }
+      document.getElementById("feedNote").textContent = "Live CoinGecko anchor · tick simulation · 1s";
+    } catch (e) { }
+  }
+
+  function startFeed() {
+    if (tickTimer) clearInterval(tickTimer);
+    tickTimer = setInterval(tick, 1000);
+  }
+
+  function tick() {
+    Object.keys(BASE).forEach(function (k) {
+      const vol = k === "USDTUSD" ? 0.00005 : k === "EURUSD" || k === "GBPUSD" ? 0.00012 : 0.0016;
+      const drift = (Math.random() - 0.5) * 2 * vol;
+      /* gentle mean reversion so the series stays believable */
+      const pull = (BASE[k] - PRICE[k]) / BASE[k] * 0.06;
+      PRICE[k] = Math.max(0.0001, PRICE[k] * (1 + drift + pull));
+      const h = HISTORY[k];
+      h.push({ t: Date.now(), p: PRICE[k] });
+      if (h.length > 420) h.shift();
+    });
+    ticks++;
+    document.getElementById("tickCount").textContent = ticks + " ticks";
+    updateQuote();
+    drawChart();
+    if (S().robot.enabled) robotStep();
+    markPositions();
+  }
+
+  function windowDelta(k, seconds) {
+    const h = HISTORY[k];
+    if (h.length < seconds + 1) return 0;
+    const now = h[h.length - 1].p;
+    const then = h[h.length - 1 - seconds].p;
+    return (now - then) / then * 100;
+  }
+
+  function updateQuote() {
+    const p = PRICE[symbol];
+    const d = windowDelta(symbol, 6);
+    document.getElementById("priceTag").textContent = p.toFixed(p < 10 ? 5 : 2);
+    const el = document.getElementById("deltaTag");
+    el.textContent = (d >= 0 ? "▲ +" : "▼ ") + d.toFixed(3) + "% / 6s";
+    el.style.color = d >= 0 ? "var(--green)" : "var(--red)";
+    document.getElementById("symTitle").textContent = symbol.slice(0, 3) + "/" + symbol.slice(3);
+  }
+
+  /* ---------------------------------------------------------
+     CHART
+     --------------------------------------------------------- */
+  function drawChart() {
+    const cv = document.getElementById("chart");
+    if (!cv) return;
+    const dpr = window.devicePixelRatio || 1;
+    const w = cv.clientWidth, h = 300;
+    cv.width = w * dpr; cv.height = h * dpr;
+    const ctx = cv.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    const data = HISTORY[symbol].slice(-180);

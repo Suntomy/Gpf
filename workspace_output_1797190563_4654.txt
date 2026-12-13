@@ -1,0 +1,49 @@
+=== VAULT ===
+js/gp-core.js:13
+js/gp-bank.js:5
+=== 10-DIGIT ===
+898:  U.acct10 = function (n) {
+903:  GP.isAcct = function (n) { return /^\d{10}$/.test(String(n || "")); };
+904:  GP.nextAccountNo = function (currency) {
+=== CARD FIELDS ===
+id="cpAcctNo"
+id="cpAmount"
+id="cpBank"
+id="cpCardCvv"
+id="cpCardExp"
+id="cpCardName"
+id="cpCardNo"
+id="cpCur"
+id="cpDir"
+id="cpNote"
+id="cpOwner"
+id="cpResult"
+id="cpState"
+id="cpVerifyOut"
+=== ITSU ===
+js/gp-trading.js:40:      maxNotional: (GP.OWNER && GP.OWNER.maxTradeNotional) || 1000000000000,
+js/gp-trading.js:180:  function itsuMax() {
+js/gp-trading.js:181:    return Number((S().itsu && S().itsu.maxNotional) || (GP.OWNER && GP.OWNER.maxTradeNotional) || 1000000000000);
+js/gp-trading.js:184:  function itsuMultiplier() {
+js/gp-trading.js:195:  function itsuCapacity() {
+js/gp-trading.js:196:    var cap = (Number(S().capital) || 0) * itsuMultiplier();
+js/gp-trading.js:197:    return Math.min(itsuMax(), Math.max(0, cap));
+js/gp-trading.js:211:    if (mult) mult.textContent = itsuMultiplier().toFixed(1) + "\u00d7";
+js/gp-trading.js:212:    var max = document.getElementById("itsuMax");
+js/gp-trading.js:213:    if (max) max.textContent = U.money(itsuMax(), "USD");
+js/gp-trading.js:214:    var capEl = document.getElementById("itsuCapacity");
+js/gp-trading.js:215:    if (capEl) capEl.textContent = U.money(itsuCapacity(), "USD");
+js/gp-trading.js:286:    notional = Math.min(Number(notional) || 0, itsuMax());
+js/gp-trading.js:366:      size: Math.min(Number(document.getElementById("robotSize").value) || 1000, itsuMax()),
+js/gp-trading.js:538:      if (n > itsuMax()) return U.toast("Notional exceeds the ITSU ceiling of " + U.money(itsuMax(), "USD"), "err");
+js/gp-trading.js:539:      if (n > itsuCapacity()) return U.toast("ITSU capacity is " + U.money(itsuCapacity(), "USD") + " — pre-credit the robot to raise it", "warn", 5000);
+js/gp-trading.js:545:      if (n > itsuMax()) return U.toast("Notional exceeds the ITSU ceiling of " + U.money(itsuMax(), "USD"), "err");
+js/gp-trading.js:546:      if (n > itsuCapacity()) return U.toast("ITSU capacity is " + U.money(itsuCapacity(), "USD") + " — pre-credit the robot to raise it", "warn", 5000);
+js/gp-trading.js:575:      if (amt > itsuMax()) return U.toast("Maximum single credit is " + U.money(itsuMax(), "USD"), "err");
+js/gp-trading.js:579:        document.getElementById("lot").value = Math.max(1000, Math.min(itsuCapacity(), 1000000));
+=== OWNER ===
+30:    phone: "+2349030277275",
+32:    bvn: "22203477535",
+33:    nin: "87142812384",
+43:    cscs: "4357c933",
+44:    chn: "c2914421an",

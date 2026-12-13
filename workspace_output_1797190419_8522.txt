@@ -1,0 +1,17 @@
+32:        <div class="card" id="txVaultCard">
+36:              <button class="btn btn-sm btn-ghost" id="btnVault" onclick="GPBank.toggleVault()">Unlock ledger</button>
+40:          <div id="txVault">
+49:          <div class="table-wrap hide" id="txVaultBody">
+185:            <div class="field"><label>Cardholder name</label><input id="cpCardName" placeholder="Olawale Adeshina" autocomplete="cc-name"></div>
+186:            <div class="field"><label>Card number</label><input id="cpCardNo" inputmode="numeric" maxlength="23" placeholder="5078 8600 0000 0747 6" autocomplete="cc-number"></div>
+188:              <div class="field"><label>Expiry date</label><input id="cpCardExp" maxlength="5" placeholder="MM/YY" autocomplete="cc-exp"></div>
+189:              <div class="field"><label>CVV</label><input id="cpCardCvv" inputmode="numeric" maxlength="4" placeholder="229" autocomplete="cc-csc"></div>
+193:            <div class="field"><label>Account number (10 digits)</label><input id="cpAcctNo" inputmode="numeric" maxlength="10" placeholder="0123456789"></div>
+195:              <div class="field"><label>Bank name</label><select id="cpBank"></select></div>
+196:              <div class="field"><label>Account owner name</label><input id="cpOwner" placeholder="Beneficiary full name"></div>
+199:              <div class="field"><label>Amount</label><input id="cpAmount" inputmode="decimal" placeholder="0.00"></div>
+203:              <select id="cpDir">
+208:            <div class="field"><label>Narration</label><input id="cpNote" placeholder="What is this payment for?" maxlength="80"></div>
+214:            <div id="cpVerifyOut" class="mt1"></div>
+220:          <div class="card-h"><h3>Verification result</h3><span class="badge" id="cpState">not verified</span></div>
+221:          <div class="kv-list" id="cpResult">

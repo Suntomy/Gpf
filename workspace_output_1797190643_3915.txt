@@ -1,0 +1,3 @@
+Result: JS result: object
+Result: JS result: 4
+Result: JS result: undefined|APPROVED

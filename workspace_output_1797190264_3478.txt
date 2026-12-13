@@ -1,0 +1,2 @@
+Result: Screenshot saved to /workspace/.screenshots/adm_customers.png
+Screenshot: /workspace/.screenshots/step_174.png

@@ -1,0 +1,22 @@
+847:  GP.approval = {
+848:    create: function (kind, payload, requestedBy) {
+849-      const a = {
+850-        id: U.uid("APR"),
+851-        ts: U.now(),
+852-        kind: kind,
+853-        payload: payload,
+854-        status: "PENDING",
+855-        requestedBy: requestedBy || "CUSTOMER",
+856-        decidedBy: null,
+857-        decidedAt: null,
+858-        note: ""
+859-      };
+860-      GP.state.approvals.unshift(a);
+861-      GP.save();
+862-      GP.emit("approval", a);
+863-      return a;
+864-    },
+865-    decide: function (id, decision, note) {
+866-      const a = (GP.state.approvals || []).find(function (x) { return x.id === id; });
+867-      if (!a) throw new Error("Approval not found");
+868-      a.status = decision;

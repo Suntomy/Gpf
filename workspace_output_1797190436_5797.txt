@@ -1,0 +1,46 @@
+      if (GP.state) {
+        GP.state.alarms = GP.state.alarms || [];
+        GP.state.alarms.unshift({
+          id: U.uid("ALM"), ts: U.now(), level: "HIGH",
+          title: "Transaction register tampering detected",
+          detail: detail
+        });
+        GP.save(true);
+      }
+      return { ok: false, restored: restored, detail: detail };
+    },
+    unlocked: function () {
+      try {
+        var t = Number(sessionStorage.getItem(GP.VAULT_UNLOCK) || 0);
+        return t && (Date.now() - t) < 30 * 60 * 1000;
+      } catch (e) { return false; }
+    },
+    unlock: function () {
+      try { sessionStorage.setItem(GP.VAULT_UNLOCK, String(Date.now())); } catch (e) { }
+      GP.emit("vault:unlocked", true);
+    },
+    lock: function () {
+      try { sessionStorage.removeItem(GP.VAULT_UNLOCK); } catch (e) { }
+      GP.emit("vault:locked", true);
+    }
+  };
+
+  GP.notify = function (customerId, title, body, kind) {
+    GP.state.notifications.unshift({
+      id: U.uid("NTF"), ts: U.now(), customerId: customerId || "ALL",
+      title: title, body: body, kind: kind || "info", read: false
+    });
+    GP.save();
+    GP.emit("notify", { customerId: customerId, title: title });
+  };
+
+  /* ---------------------------------------------------------
+     13. DEVICE FINGERPRINT (used by Security Terminal)
+     --------------------------------------------------------- */
+  GP.device = {
+    info: function () {
+      const ua = navigator.userAgent;
+      const platform = navigator.platform || "unknown";
+      const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+      const browser = /Edg\//.test(ua) ? "Edge" : /OPR\//.test(ua) ? "Opera" : /Chrome\//.test(ua) ? "Chrome" : /Safari\//.test(ua) ? "Safari" : /Firefox\//.test(ua) ? "Firefox" : "Unknown";
+      const os = /Windows/.test(ua) ? "Windows" : /Mac OS X/.test(ua) ? "macOS" : /Android/.test(ua) ? "Android" : /iPhone|iPad|iPod/.test(ua) ? "iOS" : /Linux/.test(ua) ? "Linux" : "Unknown";

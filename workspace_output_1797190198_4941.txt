@@ -1,0 +1,2 @@
+Result: JS result: paid
+Result: JS result: BILL | PENDING | 198000

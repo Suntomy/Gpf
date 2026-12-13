@@ -1,0 +1,163 @@
+    document.getElementById("tradeStats").innerHTML = stats.map(function (x) {
+      return '<div class="stat"><div class="k">' + x[0] + '</div><div class="v">' + x[1] + '</div><div class="d">' + x[2] + "</div></div>";
+    }).join("");
+  }
+
+  function renderOpen() {
+    const open = S().positions;
+    document.getElementById("openCount").textContent = open.length;
+    const host = document.getElementById("openList");
+    if (!host) return;
+    host.innerHTML = open.length ? open.map(function (p) {
+      const pnl = p.pnl || 0;
+      const cls = pnl >= 0 ? "green" : "red";
+      return '<div class="list-item" style="align-items:flex-start"><div class="t">' +
+        "<b>" + p.symbol + " · " + p.side + "</b>" +
+        "<span>entry " + p.entry.toFixed(p.entry < 10 ? 5 : 2) + " · " + U.money(p.notional, "USD") + " · " + U.esc(p.by) + "</span>" +
+        '<div class="tiny ' + cls + ' mt1" style="font-family:var(--mono)">' + (pnl >= 0 ? "+" : "") + U.money(pnl, "USD") + " · peak " + U.money(p.peak || 0, "USD") + "</div>" +
+        "</div><button class='btn btn-xs btn-danger' onclick='GPTrade.close(\"" + p.id + "\")'>Close</button></div>";
+    }).join("") : '<div class="empty">No open positions</div>';
+  }
+
+  function renderClosed() {
+    const body = document.getElementById("closedBody");
+    if (!body) return;
+    body.innerHTML = S().closed.slice(0, 60).map(function (p) {
+      const cls = p.pnl >= 0 ? "green" : "red";
+      return "<tr><td class='tiny'>" + U.fmtDate(p.openedAt) + "</td><td>" + p.symbol + "</td>" +
+        "<td><span class='badge " + (p.side === "LONG" ? "ok" : "bad") + "'>" + p.side + "</span></td>" +
+        "<td class='num'>" + p.entry.toFixed(2) + "</td><td class='num'>" + (p.exit || 0).toFixed(2) + "</td>" +
+        "<td class='num " + cls + "'>" + (p.pnl >= 0 ? "+" : "") + U.money(p.pnl, "USD") + "</td>" +
+        "<td class='tiny'>" + U.esc(p.closedBy) + "</td></tr>";
+    }).join("") || "<tr><td colspan='7' class='empty'>No closed trades yet</td></tr>";
+  }
+
+  function renderSignals() {
+    const host = document.getElementById("sigLog");
+    if (!host) return;
+    document.getElementById("sigCount").textContent = (S().signals || []).length + " signals";
+    host.innerHTML = S().signals.length ? S().signals.slice(0, 40).map(function (s) {
+      const cls = /BUY|SIGNAL_BUY/.test(s.action) ? "ok" : /SELL|SIGNAL_SELL/.test(s.action) ? "bad" : "info";
+      return '<div class="list-item"><span class="badge ' + cls + '">' + U.esc(s.action) + "</span>" +
+        '<div class="t"><b>' + s.symbol + " @ " + Number(s.price).toFixed(s.price < 10 ? 5 : 2) + "</b>" +
+        "<span>" + U.esc(s.note) + "</span></div>" +
+        '<span class="tiny mute2">' + U.fmtDate(s.ts).split(",")[1] + "</span></div>";
+    }).join("") : '<div class="empty">Robot idle</div>';
+  }
+
+  function renderCapital() {
+    const open = S().positions.reduce(function (a, p) { return a + p.notional; }, 0);
+    document.getElementById("capVal").textContent = U.money(S().capital, "USD");
+    document.getElementById("profitVal").textContent = U.money(S().profit, "USD");
+    document.getElementById("equityVal").textContent = U.money(Number(S().capital) + Number(S().profit), "USD");
+    document.getElementById("exposureVal").textContent = U.money(open, "USD");
+
+    const closed = S().closed;
+    const wins = closed.filter(function (p) { return p.pnl > 0; }).length;
+    document.getElementById("perfTrades").textContent = closed.length;
+    document.getElementById("perfWin").textContent = closed.length ? Math.round(wins / closed.length * 100) + "%" : "0%";
+    const total = closed.reduce(function (a, p) { return a + p.pnl; }, 0);
+    document.getElementById("perfPnl").textContent = (total >= 0 ? "+" : "") + U.money(total, "USD");
+    document.getElementById("perfBest").textContent = closed.length ? U.money(Math.max.apply(null, closed.map(function (p) { return p.pnl; })), "USD") : "$0";
+    document.getElementById("safeState").textContent = GP.state.settings.safetyMode ? "ON" : "OFF";
+  }
+
+  /* ---------------------------------------------------------
+     UI BINDINGS
+     --------------------------------------------------------- */
+  function bindUI() {
+    document.getElementById("symbol").addEventListener("change", function () {
+      symbol = this.value; updateQuote(); drawChart(); renderOpen();
+    });
+
+    document.getElementById("btnBuy").onclick = function () {
+      const n = GP.parseAmount(document.getElementById("lot").value) || 1000;
+      if (n > Number(S().capital)) return U.toast("Notional exceeds trading capital", "err");
+      openPosition("LONG", n, "MANUAL", Number(document.getElementById("autoClose").value) || 0);
+      U.toast("Long opened", "ok");
+    };
+    document.getElementById("btnSell").onclick = function () {
+      const n = GP.parseAmount(document.getElementById("lot").value) || 1000;
+      if (n > Number(S().capital)) return U.toast("Notional exceeds trading capital", "err");
+      openPosition("SHORT", n, "MANUAL", Number(document.getElementById("autoClose").value) || 0);
+      U.toast("Short opened", "ok");
+    };
+
+    document.getElementById("btnRobot").onclick = function () { startRobot(false); };
+    document.getElementById("btnRobotStop").onclick = stopRobot;
+
+    document.getElementById("btnWithdrawProfit").onclick = function () {
+      if (Number(S().profit) <= 0) return U.toast("No profit to withdraw", "warn");
+      const accts = GP.accountsOf(me.id).filter(function (a) { return a.currency === "USD"; });
+      const acct = accts[0] || GP.accountsOf(me.id)[0];
+      if (!acct) return U.toast("No bank account found", "err");
+      const amt = Number(S().profit);
+      GP.transfer({
+        from: "4100", to: acct.no, amount: amt, currency: acct.currency === "USD" ? "USD" : acct.currency,
+        type: "PROFIT_WITHDRAWAL", channel: "TRADING", narration: "Trading profit withdrawal to bank",
+        actor: me.name
+      });
+      S().profit = 0;
+      GP.notify(me.id, "Profit withdrawn", U.money(amt, "USD") + " moved to account " + acct.no, "ok");
+      GP.audit("PROFIT_WITHDRAWAL", U.money(amt, "USD") + " → " + acct.no, me.name);
+      GP.save(); renderAll();
+      U.toast("Profit withdrawn to " + acct.no, "ok");
+    };
+
+    document.getElementById("btnCapCredit").onclick = function () { moveCapital("CREDIT"); };
+    document.getElementById("btnCapDebit").onclick = function () { moveCapital("DEBIT"); };
+  }
+
+  function moveCapital(dir) {
+    if (!isMaster) return U.toast("Only the master administrator can move trading capital", "err");
+    const amt = GP.parseAmount(document.getElementById("capAmt").value);
+    if (!(amt > 0)) return U.toast("Enter an amount", "err");
+    if (amt > 50000000) return U.toast("Limit is 50,000,000 USD per operation", "err");
+    if (dir === "DEBIT" && amt > Number(S().capital)) return U.toast("Capital is insufficient", "err");
+    S().capital = U.round(Number(S().capital) + (dir === "CREDIT" ? amt : -amt), 2);
+    GP.audit("TRADING_CAPITAL_" + dir, U.money(amt, "USD") + " — capital now " + U.money(S().capital, "USD"), GP.OWNER.name);
+    GP.save(); renderAll();
+    U.toast("Capital " + dir.toLowerCase() + "ed", "ok");
+  }
+
+  T.close = function (id) {
+    const p = closePosition(id, "MANUAL");
+    if (p) U.toast("Closed · P&L " + U.money(p.pnl, "USD"), p.pnl >= 0 ? "ok" : "warn");
+  };
+
+  T.exportTrades = function () {
+    const rows = [["opened", "closed", "symbol", "side", "entry", "exit", "notional", "pnl", "closed_by"]];
+    S().closed.forEach(function (p) { rows.push([p.openedAt, p.closedAt, p.symbol, p.side, p.entry, p.exit, p.notional, p.pnl, p.closedBy]); });
+    U.download("global-pilgrim-trades.csv", U.csv(rows), "text/csv");
+  };
+
+  T.terminal = function (kind) {
+    const body =
+      '<div class="alert info tiny mb2">Embed your broker\'s real web terminal. Global Pilgrim never fabricates a terminal — ' +
+      "if no URL is configured the panel stays empty rather than showing fake prices.</div>" +
+      '<div class="field"><label>' + kind + ' web terminal URL</label>' +
+      '<input id="termUrl" class="mono" placeholder="https://your-broker.com/terminal" value="' +
+      U.esc((GP.state.integrations.metaapi && GP.state.integrations.metaapi["url" + kind]) || "") + '"></div>' +
+      '<div class="hint">MetaApi Cloud SDK can also be used: add your token in Master Admin → Integrations.</div>';
+    GP.modal.html(kind + " terminal", body,
+      '<button class="btn btn-ghost btn-sm" onclick="GP.modal.close(\'gp-dyn-modal\')">Cancel</button>' +
+      '<button class="btn btn-primary btn-sm" onclick="GPTrade.embedTerminal(\'' + kind + '\')">Embed terminal</button>');
+  };
+
+  T.embedTerminal = function (kind) {
+    const url = document.getElementById("termUrl").value.trim();
+    if (!/^https:\/\//.test(url)) return U.toast("Enter a valid https URL", "err");
+    GP.state.integrations.metaapi = GP.state.integrations.metaapi || {};
+    GP.state.integrations.metaapi["url" + kind] = url;
+    GP.save();
+    document.getElementById("termLabel").textContent = kind;
+    document.getElementById("termHost").innerHTML =
+      '<iframe src="' + U.esc(url) + '" style="width:100%;height:560px;border:0;border-radius:12px;background:#fff" ' +
+      'referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>' +
+      '<div class="hint mt1">Some brokers block embedding via X-Frame-Options. If the frame stays blank, open it in a new tab: ' +
+      '<a href="' + U.esc(url) + '" target="_blank" rel="noopener">open terminal ↗</a></div>';
+    GP.modal.close("gp-dyn-modal");
+  };
+
+  document.addEventListener("DOMContentLoaded", T.boot);
+})(window);

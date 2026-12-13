@@ -1,0 +1,53 @@
+3:   Manual / automatic / human-sense robot trading.
+5:   Profit sweeps into the profit balance, withdrawable to bank.
+33:    if (!S().capital && !S().profit) { S().capital = 50000; S().profit = 0; }
+37:    S().robot = S().robot || { enabled: false, mode: "HUMAN_SENSE" };
+48:    if (S().robot.enabled) startRobot(true);
+85:    if (S().robot.enabled) robotStep();
+165:  function openPosition(side, notional, by, autoCloseSec) {
+172:      notional: notional,
+189:    return (price - pos.entry) / pos.entry * pos.notional * dir;
+239:  function robotCfg() {
+241:      window: Number(document.getElementById("robotWindow").value) || 6,
+242:      entry: Number(document.getElementById("robotEntry").value) || 0.05,
+243:      target: Number(document.getElementById("robotTarget").value) || 0.25,
+244:      size: Number(document.getElementById("robotSize").value) || 1000,
+245:      mode: document.getElementById("robotMode").value
+249:  function robotStep() {
+250:    const cfg = robotCfg();
+271:    const pnlPct = pnlOf(pos) / pos.notional * 100;
+274:      if (pos.peak > 0 && pnlPct < pos.peak / pos.notional * 100 && d6 < 0) {
+292:    S().robot.signals = (S().robot.signals || 0) + 1;
+297:  function startRobot(silent) {
+298:    S().robot.enabled = true;
+299:    S().robot.mode = document.getElementById("robotMode").value;
+300:    S().robot.startedAt = S().robot.startedAt || U.now();
+302:    document.getElementById("robotState").className = "badge ok";
+303:    document.getElementById("robotState").innerHTML = '<span class="dot live"></span> RUNNING';
+304:    document.getElementById("btnRobot").disabled = true;
+305:    if (!silent) { U.toast("Human-sense robot started", "ok"); GP.audit("ROBOT_START", "Trading robot started in " + S().robot.mode, me.name); }
+308:  function stopRobot() {
+309:    S().robot.enabled = false;
+311:    document.getElementById("robotState").className = "badge mute";
+312:    document.getElementById("robotState").textContent = "OFF";
+313:    document.getElementById("btnRobot").disabled = false;
+314:    U.toast("Robot stopped", "warn");
+315:    GP.audit("ROBOT_STOP", "Trading robot stopped", me.name);
+332:    const exp = open.reduce(function (a, p) { return a + p.notional; }, 0);
+335:      ["Capital", U.money(S().capital, "USD"), "buying power"],
+336:      ["Profit balance", U.money(S().profit, "USD"), "withdrawable"],
+355:        "<span>entry " + p.entry.toFixed(p.entry < 10 ? 5 : 2) + " · " + U.money(p.notional, "USD") + " · " + U.esc(p.by) + "</span>" +
+384:    }).join("") : '<div class="empty">Robot idle</div>';
+388:    const open = S().positions.reduce(function (a, p) { return a + p.notional; }, 0);
+389:    document.getElementById("capVal").textContent = U.money(S().capital, "USD");
+391:    document.getElementById("equityVal").textContent = U.money(Number(S().capital) + Number(S().profit), "USD");
+414:      if (n > Number(S().capital)) return U.toast("Notional exceeds trading capital", "err");
+420:      if (n > Number(S().capital)) return U.toast("Notional exceeds trading capital", "err");
+425:    document.getElementById("btnRobot").onclick = function () { startRobot(false); };
+426:    document.getElementById("btnRobotStop").onclick = stopRobot;
+451:    if (!isMaster) return U.toast("Only the master administrator can move trading capital", "err");
+455:    if (dir === "DEBIT" && amt > Number(S().capital)) return U.toast("Capital is insufficient", "err");
+456:    S().capital = U.round(Number(S().capital) + (dir === "CREDIT" ? amt : -amt), 2);
+457:    GP.audit("TRADING_CAPITAL_" + dir, U.money(amt, "USD") + " — capital now " + U.money(S().capital, "USD"), GP.OWNER.name);
+468:    const rows = [["opened", "closed", "symbol", "side", "entry", "exit", "notional", "pnl", "closed_by"]];
+469:    S().closed.forEach(function (p) { rows.push([p.openedAt, p.closedAt, p.symbol, p.side, p.entry, p.exit, p.notional, p.pnl, p.closedBy]); });

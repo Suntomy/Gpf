@@ -1,0 +1,10 @@
+736:  B.cardManual = function () {
+744:      '<div class="field"><label>Account number (10 digits)</label><input id="mnAcct" inputmode="numeric" maxlength="10" value="' + U.esc(d.acctNo) + '"></div>' +
+745:      '<div class="field"><label>Bank name</label><select id="mnBank">' + opts + "</select></div>" +
+746:      '<div class="field"><label>Account owner name</label><input id="mnOwner" value="' + U.esc(d.owner) + '" placeholder="Beneficiary full name"></div>' +
+747:      '<div class="field"><label>Amount</label><input id="mnAmt" inputmode="decimal" value="' + (d.amount || "") + '"></div>';
+750:      '<button class="btn btn-gold btn-sm" onclick="GPBank.cardManualSave()">Save beneficiary</button>');
+753:  B.cardManualSave = function () {
+755:    var acct = g("mnAcct").replace(/\D/g, "");
+756:    var owner = g("mnOwner");
+760:    set("cpAcctNo", acct); set("cpBank", g("mnBank")); set("cpOwner", owner); set("cpAmount", g("mnAmt"));

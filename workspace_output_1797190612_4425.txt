@@ -1,0 +1,2 @@
+Result: JS result: verify-called
+Result: JS result: {"owner":"Olawale Abdul-ganiyu Adeshina","state":"verified","out":"Olawale Abdul-ganiyu Adeshina1000000001 · Global Pilgrim Bank · name enquiry successful","result":"Account number1000000001BankGlobal Pilgrim BankAccount ownerOlawale Abdul-ganiyu AdeshinaAmount₦5,000.00CardVerve •••• 7476"}

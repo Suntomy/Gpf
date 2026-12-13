@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Global Pilgrim Trading — Human-Sense Robot</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/owner-banner.png">
+<link rel="stylesheet" href="css/gp.css?v=3">
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="side" id="gp-side"></aside>
+  <main class="main" id="gp-main">
+
+    <div class="tabs" id="tradeTabs">
+      <button class="tab active" data-tab="t-terminal">Terminal</button>
+      <button class="tab" data-tab="t-robot">Human-Sense Robot</button>
+      <button class="tab" data-tab="t-positions">Positions</button>
+      <button class="tab" data-tab="t-capital">Capital</button>
+      <button class="tab" data-tab="t-terminals">MT4 / MT5 / Max</button>
+    </div>
+
+    <!-- TERMINAL -->
+    <section class="panel active" id="t-terminal">
+      <div class="grid g4 mb2" id="tradeStats"></div>
+
+      <div class="split">
+        <div class="card">
+          <div class="card-h">
+            <div>
+              <div class="card-t">Market</div>
+              <h3 id="symTitle" style="margin:.1rem 0 0">BTC/USD</h3>
+            </div>
+            <div class="row" style="gap:.4rem">
+              <select id="symbol" style="width:auto;font-size:.8rem">
+                <option value="BTCUSD">BTC/USD</option>
+                <option value="ETHUSD">ETH/USD</option>
+                <option value="XAUUSD">XAU/USD (Gold)</option>
+                <option value="EURUSD">EUR/USD</option>
+                <option value="GBPUSD">GBP/USD</option>
+                <option value="USDTUSD">USDT/USD</option>
+                <option value="PGCUSD">PGC/USD</option>
+              </select>
+              <span class="badge ok"><span class="dot live"></span> feed</span>
+            </div>
+          </div>
+
+          <div style="position:relative">
+            <canvas id="chart" height="300" style="width:100%;display:block;border-radius:12px;background:#060f22;border:1px solid var(--line)"></canvas>
+            <div id="priceTag" style="position:absolute;top:10px;left:12px;font-family:var(--mono);font-size:1.35rem;font-weight:700"></div>
+            <div id="deltaTag" style="position:absolute;top:44px;left:12px;font-size:.78rem;font-family:var(--mono)"></div>
+          </div>
+
+          <div class="row-between mt2 tiny mute2">
+            <span id="feedNote">Live anchor price + tick simulation · 1s ticks</span>
+            <span class="mono" id="tickCount">0 ticks</span>
+          </div>
+
+...
+14:  <aside class="side" id="gp-side"></aside>
+15:  <main class="main" id="gp-main">
+17:    <div class="tabs" id="tradeTabs">
+26:    <section class="panel active" id="t-terminal">
+27:      <div class="grid g4 mb2" id="tradeStats"></div>
+34:              <h3 id="symTitle" style="margin:.1rem 0 0">BTC/USD</h3>
+37:              <select id="symbol" style="width:auto;font-size:.8rem">
+51:            <canvas id="chart" height="300" style="width:100%;display:block;border-radius:12px;background:#060f22;border:1px solid var(--line)"></canvas>
+52:            <div id="priceTag" style="position:absolute;top:10px;left:12px;font-family:var(--mono);font-size:1.35rem;font-weight:700"></div>
+53:            <div id="deltaTag" style="position:absolute;top:44px;left:12px;font-size:.78rem;font-family:var(--mono)"></div>
+57:            <span id="feedNote">Live anchor price + tick simulation · 1s ticks</span>
+58:            <span class="mono" id="tickCount">0 ticks</span>
+63:            <button class="btn btn-ok btn-lg" id="btnBuy" style="flex:1">Buy / Long</button>
+64:            <button class="btn btn-danger btn-lg" id="btnSell" style="flex:1">Sell / Short</button>
+69:              <input id="lot" inputmode="decimal" value="1000">
+73:              <input id="autoClose" inputmode="numeric" value="60">
+79:          <div class="card-h"><h3>Open positions</h3><span class="badge info" id="openCount">0</span></div>
+80:          <div id="openList"><div class="empty">No open positions</div></div>
+83:          <div class="bal-amt" style="font-size:1.6rem" id="profitBal">$0.00</div>
+84:          <button class="btn btn-gold btn-sm btn-block mt2" id="btnWithdrawProfit">Withdraw profit to bank</button>
+91:    <section class="panel" id="t-robot">
+94:          <div class="card-h"><h3>Human-sense robot</h3><span class="badge" id="robotState">OFF</span></div>
+106:              <select id="robotMode">
+114:              <input id="robotWindow" value="6" inputmode="numeric">
+121:              <input id="robotEntry" value="0.05" inputmode="decimal">
+125:              <input id="robotTarget" value="0.25" inputmode="decimal">
+131:            <input id="robotSize" value="1000" inputmode="decimal">
+135:            <button class="btn btn-gold" id="btnRobot">Start robot</button>
+136:            <button class="btn btn-ghost" id="btnRobotStop">Stop</button>
+141:          <div class="card-h"><h3>Robot signal log</h3><span class="badge mute" id="sigCount">0 signals</span></div>
+142:          <div class="list" id="sigLog" style="max-height:520px;overflow:auto">
+150:    <section class="panel" id="t-positions">
+159:            <tbody id="closedBody"></tbody>
+166:    <section class="panel" id="t-capital">
+171:            <dt>Capital</dt><dd id="capVal">$0.00</dd>
+172:            <dt>Profit balance</dt><dd id="profitVal">$0.00</dd>
+173:            <dt>Equity</dt><dd id="equityVal">$0.00</dd>
+174:            <dt>Open exposure</dt><dd id="exposureVal">$0.00</dd>
+176:          <div class="field"><label>Amount (USD)</label><input id="capAmt" inputmode="decimal" placeholder="0.00"></div>
+178:            <button class="btn btn-ok btn-sm" id="btnCapCredit">Credit capital</button>
+179:            <button class="btn btn-danger btn-sm" id="btnCapDebit">Debit capital</button>
+186:            <div class="stat"><div class="k">Trades</div><div class="v" id="perfTrades">0</div></div>
+187:            <div class="stat"><div class="k">Win rate</div><div class="v" id="perfWin">0%</div></div>
+188:            <div class="stat"><div class="k">Total P&amp;L</div><div class="v" id="perfPnl">$0</div></div>
+189:            <div class="stat"><div class="k">Best trade</div><div class="v" id="perfBest">$0</div></div>
+194:            Safety mode is <b id="safeState">ON</b>. While on, orders are simulated in this ledger and
+203:    <section class="panel" id="t-terminals">
+214:        <div class="card-h"><h3>Embedded terminal</h3><span class="badge mute" id="termLabel">none</span></div>
+215:        <div id="termHost"><div class="empty">Choose a terminal above to embed it here.</div></div>
+221:<div id="toasts"></div>

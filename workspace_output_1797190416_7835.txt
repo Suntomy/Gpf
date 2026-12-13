@@ -1,0 +1,46 @@
+total 3000
+drwxr-xr-x  9 user user    4096 Dec 13 19:31 .
+drwxr-xr-x 20 root root    4096 Nov 20 19:51 ..
+drwxr-xr-x  4 user user    4096 Nov 20 03:29 .agent_hooks
+drwxr-xr-x 10 root root    4096 Dec 13 19:00 .browser_data
+drwxr-xr-x  3 root root    4096 Nov 20 19:49 .psiphon_data
+drwxr-xr-x  2 root root    4096 Dec 13 19:31 .screenshots
+-rw-r--r--  1 root root 2495419 Dec 13 18:57 Global_Pilgrim_Owner_ID.jpg
+drwxr-xr-x  5 root root    4096 Dec 13 19:25 global-pilgrim
+drwxr-xr-x  2 root root   20480 Dec 13 19:33 outputs
+-rw-r--r--  1 root root  514724 Dec 13 18:57 owner-banner.png
+drwxr-xr-x  2 root root    4096 Dec 13 19:33 summarized_conversations
+-rw-r--r--  1 root root    2540 Dec 13 19:24 todo.md
+---
+total 160
+drwxr-xr-x 5 root root  4096 Dec 13 19:25 .
+drwxr-xr-x 9 user user  4096 Dec 13 19:31 ..
+-rw-r--r-- 1 root root 19941 Dec 13 19:25 admin.html
+drwxr-xr-x 2 root root  4096 Dec 13 18:59 assets
+-rw-r--r-- 1 root root 13005 Dec 13 19:33 bank.html
+-rw-r--r-- 1 root root  5719 Dec 13 19:18 blockchain.html
+drwxr-xr-x 2 root root  4096 Dec 13 18:59 css
+-rw-r--r-- 1 root root 12805 Dec 13 19:20 customer.html
+-rw-r--r-- 1 root root  9698 Dec 13 19:18 hub.html
+-rw-r--r-- 1 root root 11166 Dec 13 19:18 index.html
+drwxr-xr-x 2 root root  4096 Dec 13 19:26 js
+-rw-r--r-- 1 root root  3700 Dec 13 19:22 media.html
+-rw-r--r-- 1 root root 10228 Dec 13 19:18 mining.html
+-rw-r--r-- 1 root root  5808 Dec 13 19:18 network.html
+-rw-r--r-- 1 root root  7783 Dec 13 19:20 security.html
+-rw-r--r-- 1 root root 10782 Dec 13 19:18 trading.html
+-rw-r--r-- 1 root root  9017 Dec 13 19:18 wallet.html
+---
+   908 global-pilgrim/js/gp-admin.js
+   379 global-pilgrim/js/gp-auth.js
+   603 global-pilgrim/js/gp-bank.js
+   294 global-pilgrim/js/gp-chain.js
+  1411 global-pilgrim/js/gp-core.js
+   501 global-pilgrim/js/gp-media.js
+   515 global-pilgrim/js/gp-mining.js
+   278 global-pilgrim/js/gp-network.js
+   734 global-pilgrim/js/gp-portal.js
+   644 global-pilgrim/js/gp-security.js
+   502 global-pilgrim/js/gp-trading.js
+   682 global-pilgrim/js/gp-wallet.js
+  7451 total

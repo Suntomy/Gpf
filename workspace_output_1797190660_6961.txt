@@ -1,0 +1,5 @@
+847:  GP.approval = {
+490:      approvals: [],
+474:        const ap = GP.approval.create(rail + "_PAYOUT", {
+621:    GP.approval.create("DEPOSIT", {
+806:    var a = GP.approval.create("CARD_" + (d.dir === "IN" ? "DEPOSIT" : "PAYOUT"), payload, me.name);

@@ -1,0 +1,2 @@
+Result: JS result: APPROVED
+Result: JS result: 1000001008=198000 2000001008=1000

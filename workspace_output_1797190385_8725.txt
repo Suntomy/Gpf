@@ -1,0 +1,4 @@
+bank.html ok
+23:      <button class="tab" data-tab="p-card">Card payment</button>
+24:      <button class="tab" data-tab="p-ledger">Ledger</button>
+173:    <section class="panel" id="p-ledger">

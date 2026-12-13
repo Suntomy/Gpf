@@ -1,0 +1,8 @@
+js/gp-core.js:47:    maxTradeNotional: 1000000000000
+js/gp-core.js:560:      ["1000000001", "NGN", "CURRENT", 125000000],
+js/gp-core.js:596:      ["TX-900001", "TRANSFER", "1000000001", "1000001010", 250000, "NGN", "Payment to Amina Yusuf Bello", "SUCCESS", "INTERNAL"],
+js/gp-core.js:597:      ["TX-900002", "DEPOSIT", null, "1000000001", 5000000, "NGN", "Inward NIP settlement", "SUCCESS", "NIP"],
+js/gp-core.js:600:      ["TX-900005", "MINING_CREDIT", "4200", "1000000001", 100, "USD", "Wallet generation credit (1 wallet)", "SUCCESS", "MINING"],
+js/gp-core.js:601:      ["TX-900006", "TRANSFER", "1000000001", "1000001012", 42000, "NGN", "Payment to Fatima Sani", "SUCCESS", "INTERNAL"],
+js/gp-core.js:603:      ["TX-900008", "FEE", "1000000001", "4000", 150, "NGN", "Transfer commission", "SUCCESS", "SYSTEM"]
+js/gp-core.js:696:        "1000000001", "1000000002", "1000000003"

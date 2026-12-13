@@ -1,0 +1,2 @@
+Result: JS result: APPROVED | 198000
+Result: JS result: ok

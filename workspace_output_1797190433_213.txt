@@ -1,0 +1,60 @@
+385:    try { GP.vault.seal(); } catch (e) { }
+386-    if (immediate) { clearTimeout(_saveTimer); write(); }
+387-    else { clearTimeout(_saveTimer); _saveTimer = setTimeout(write, 180); }
+388-    GP.emit("state:changed", GP.state);
+389-  };
+--
+643:    try { GP.vault.audit(); } catch (e) { }
+644-    GP.emit("ready", GP.state);
+645-    return GP.state;
+646-  };
+647-
+--
+924:  GP.vault = {
+925-    hash: function (str) {
+926-      var h1 = 0x811c9dc5, h2 = 0x1000193;
+927-      for (var i = 0; i < str.length; i++) {
+928-        var c = str.charCodeAt(i);
+--
+940:        prev = GP.vault.hash(prev + "::" + payload);
+941-        out.push({ id: t.id, h: prev });
+942-      });
+943-      return out;
+944-    },
+--
+946:      var c = GP.vault.chain(txs);
+947-      return c.length ? c[c.length - 1].h : "EMPTY";
+948-    },
+949-    seal: function () {
+950-      if (!GP.state) return null;
+--
+952:      var c = GP.vault.chain(txs);
+953-      var guard = {
+954-        count: txs.length,
+955-        head: c.length ? c[c.length - 1].h : "EMPTY",
+956:        ids: GP.vault.hash(c.map(function (x) { return x.id; }).join(",")),
+957-        sealedAt: U.now()
+958-      };
+959-      GP.state.vault = guard;
+960-      try {
+--
+970:        head: GP.vault.head(txs),
+971:        ids: GP.vault.hash(GP.vault.chain(txs).map(function (x) { return x.id; }).join(","))
+972-      };
+973-      var stored = GP.state.vault || {};
+974-      try {
+975-        var g = JSON.parse(localStorage.getItem(GP.VAULT_GUARD) || "null");
+--
+985:        var check = GP.vault.hash(GP.vault.chain(m.transactions).map(function (x) { return x.id; }).join(","));
+986-        if (m.guard && m.guard.ids !== check) return false;
+987-        GP.state.transactions = m.transactions;
+988-        GP.state.vault = m.guard;
+989-        GP.save(true);
+--
+994:      var v = GP.vault.verify();
+995:      if (v.ok) { GP.vault.seal(); return v; }
+996:      var restored = GP.vault.restore();
+997-      var detail = "Transaction register integrity failure — live " + v.live.count + " / sealed " +
+998-        (v.stored ? v.stored.count : "?") + " entries. " + (restored ? "Mirror restored." : "Mirror could not restore.");
+999-      GP.audit("VAULT_TAMPER", detail, "SYSTEM");
+1000-      if (GP.state) {

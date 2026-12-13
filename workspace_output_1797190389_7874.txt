@@ -1,0 +1,16 @@
+      <div class="row-between mb2">
+        <div><div class="card-t">Maker / checker</div><h2 style="margin:.2rem 0 0">Payment approvals</h2></div>
+        <span class="badge info">All payments credit only after approval</span>
+      </div>
+      <div id="aprList"></div>
+    </section>
+
+    <!-- LEDGER -->
+    <section class="panel" id="p-ledger">
+      <div class="row-between mb2">
+        <div><div class="card-t">Double-entry</div><h2 style="margin:.2rem 0 0">Trial balance &amp; journal</h2></div>
+        <button class="btn btn-sm btn-ghost" onclick="GPBank.exportJournal()">Export journal</button>
+      </div>
+      <div class="split">
+        <div class="card">
+          <div class="card-h"><h3>Trial balance</h3><span class="badge ok" id="tbCheck">balanced</span></div>

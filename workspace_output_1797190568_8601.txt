@@ -1,0 +1,5 @@
+index:200
+bank:200
+trading:200
+manifest:200
+sw:200

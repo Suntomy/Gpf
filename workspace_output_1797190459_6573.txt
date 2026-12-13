@@ -1,0 +1,2 @@
+css ok 46164
+709:.vault-lock{display:flex;flex-direction:column;align-items:center;justify-content:center;

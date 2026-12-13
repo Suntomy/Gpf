@@ -1,0 +1,92 @@
+---BANK JS 340-420---
+        "</select></div></div>" +
+        '<div class="field"><label>Destination wallet address</label><input id="toAcct" class="mono" placeholder="0x… / bc1… / T…"></div>';
+    }
+    quoteFee();
+  }
+
+  function feeFor(rail, amount, currency) {
+    if (rail === "INTERNAL") return 0;
+    if (rail === "NIP") return 50;
+    if (rail === "SWIFT") return Math.max(currency === "NGN" ? 15000 : 10, amount * 0.015);
+    return Math.max(1, amount * 0.01);
+  }
+
+  function quoteFee() {
+    const rail = document.getElementById("rail").value;
+    const amt = GP.parseAmount(document.getElementById("amount").value);
+    const acct = GP.account(document.getElementById("fromAcct").value);
+    const cur = acct ? acct.currency : "NGN";
+    const fee = feeFor(rail, amt, cur);
+    const el = document.getElementById("feeLine");
+    if (!el) return;
+    if (!amt) { el.textContent = "Fees are quoted before you confirm."; return; }
+    el.innerHTML = "Amount <b>" + U.money(amt, cur) + "</b> · fee <b>" + U.money(fee, cur) +
+      "</b> · total debit <b>" + U.money(amt + fee, cur) + "</b>" +
+      (rail === "INTERNAL" ? " · instant settlement" : " · requires administrator approval");
+  }
+
+  function bindTransfer() {
+    document.getElementById("rail").addEventListener("change", railFields);
+    document.getElementById("amount").addEventListener("input", quoteFee);
+    document.getElementById("fromAcct").addEventListener("change", quoteFee);
+    railFields();
+
+    document.getElementById("btnSend").addEventListener("click", function () { B.submitTransfer(); });
+
+    document.getElementById("btnEnq").addEventListener("click", function () {
+      const acct = document.getElementById("enqAcct").value.trim();
+      const bank = document.getElementById("enqBank").value;
+      const r = GP.identity.nameEnquiry(acct, bank);
+      document.getElementById("enqResult").innerHTML = r.ok
+        ? '<div class="alert ok"><b>' + U.esc(r.name) + "</b><br><span class='tiny'>" + U.esc(r.accountNo) + " · " + U.esc(r.bank) + "</span></div>"
+        : '<div class="alert bad">' + U.esc(r.message || "Not found") + "</div>";
+    });
+
+    document.getElementById("idTest").addEventListener("input", U.debounce(function () {
+      const r = GP.identity.resolve(this.value);
+      document.getElementById("idTestOut").innerHTML = r.match
+        ? '<div class="alert ok mt1"><b>' + U.esc(r.name) + "</b><br><span class='tiny'>" + U.esc(r.message) + "</span></div>"
+        : '<div class="alert bad mt1">No identity record found</div>';
+    }, 350));
+  }
+
+  B.submitTransfer = function () {
+    const rail = document.getElementById("rail").value;
+    const fromNo = document.getElementById("fromAcct").value;
+    const from = GP.account(fromNo);
+    const amount = GP.parseAmount(document.getElementById("amount").value);
+    const narration = document.getElementById("narration").value.trim() || "Global Pilgrim transfer";
+    const toAcct = (document.getElementById("toAcct") || {}).value || "";
+    const benName = (document.getElementById("benName") || {}).value || "";
+
+    if (!from) return U.toast("Select a source account", "err");
+    if (!(amount > 0)) return U.toast("Enter a valid amount", "err");
+    if (!toAcct.trim()) return U.toast("Enter the destination", "err");
+    if (amount > from.available) return U.toast("Insufficient available balance", "err");
+
+    const fee = feeFor(rail, amount, from.currency);
+
+    try {
+      if (rail === "INTERNAL") {
+        const dest = GP.account(toAcct.trim());
+        if (!dest) return U.toast("Recipient account not found in Global Pilgrim", "err");
+        if (dest.no === from.no) return U.toast("Cannot send to the same account", "err");
+        if (dest.currency !== from.currency) return U.toast("Cross-currency internal transfer — use the Wallet convert tool", "warn");
+        const tx = GP.transfer({
+          from: from.no, to: dest.no, amount: amount, currency: from.currency,
+          narration: narration, type: "TRANSFER", channel: "INTERNAL",
+          actor: me.name, meta: { receiverName: GP.customer(dest.customerId).name }
+        });
+        if (fee > 0) GP.transfer({ from: from.no, to: "4000", amount: fee, currency: from.currency, narration: "Transfer fee", type: "FEE", channel: "SYSTEM" });
+        GP.notify(dest.customerId, "Credit alert", U.money(amount, from.currency) + " from " + me.name + ". Ref " + tx.ref, "ok");
+        GP.audit("INTERNAL_TRANSFER", U.money(amount, from.currency) + " " + from.no + " → " + dest.no, me.name);
+        U.toast("Transfer complete · " + tx.ref, "ok");
+        showReceipt(tx, { receiverName: GP.customer(dest.customerId).name, bank: "Global Pilgrim Bank" });
+      } else {
+        /* external: hold funds, create approval */
+        const ref = U.ref();
+        GP.transfer({
+          from: from.no, to: "2100", amount: amount, currency: from.currency,
+          narration: narration, type: "TRANSFER", channel: rail, status: "PENDING",
+          actor: me.name, ref: ref,

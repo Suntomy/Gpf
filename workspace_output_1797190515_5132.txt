@@ -1,0 +1,2 @@
+---context---
+16:summarized_conversations/original_conversation_1797190414_2147.txt:160:{'role': 'assistant', 'content': None, 'tool_calls': [{'id': 'call_01a270e40b6473f2b662a1f8', 'type': 'function', 'function': {'name': 'execute_command', 'arguments': '{"command":"cd /workspace && ls -a; cat .deploy* 2>/dev/null; ls /workspace/global-pilgrim; grep -rn \\"pages.dev\\\\|deploy\\" /workspace/*.md 2>/dev/null | head","session_name":"gp"}'}}]}

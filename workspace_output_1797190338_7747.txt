@@ -1,0 +1,41 @@
+
+  /* ---------------------------------------------------------
+     1. OWNER IDENTITY  (single source of truth)
+     --------------------------------------------------------- */
+  GP.OWNER = {
+    name: "Olawale Abdul-ganiyu Adeshina",
+    alias: "Adegan95",
+    role: "Owner & Founder",
+    emails: ["adegan95@gmail.com", "adeganglobal@gmail.com", "pilgrimsares@gmail.com", "adegan95@yahoo.com"],
+    email: "adegan95@gmail.com",
+    phone: "+2349030277275",
+    phoneLocal: "09030277275",
+    bvn: "22203477535",
+    nin: "87142812384",
+    dob: "1985-12-13",
+    state: "Ogun State",
+    city: "Lagos",
+    nationality: "Federal Republic of Nigeria",
+    gpNo: "00000001",
+    serial: "GP00000001",
+    address: "Global Pilgrim House, Victoria Island, Lagos",
+    password: "Adegan95@2026",
+    signature: "Olawale A.-G. Adeshina"
+  };
+
+  /* ---------------------------------------------------------
+     2. CURRENCIES, BANKS, CHART OF ACCOUNTS
+     --------------------------------------------------------- */
+  GP.CUR = {
+    NGN: { sym: "₦", name: "Nigerian Naira", dec: 2 },
+    USD: { sym: "$", name: "US Dollar", dec: 2 },
+    GBP: { sym: "£", name: "Pound Sterling", dec: 2 },
+    EUR: { sym: "€", name: "Euro", dec: 2 },
+    CNY: { sym: "¥", name: "Chinese Yuan", dec: 2 },
+    USDT: { sym: "₮", name: "Tether USD", dec: 2 },
+    USDC: { sym: "$", name: "USD Coin", dec: 2 },
+    BTC: { sym: "₿", name: "Bitcoin", dec: 8 },
+    ETH: { sym: "Ξ", name: "Ether", dec: 6 },
+    TRX: { sym: "TRX", name: "Tron", dec: 2 },
+    CELO: { sym: "CELO", name: "Celo", dec: 4 },
+    PGC: { sym: "PGC", name: "Pilgrim Coin", dec: 8 }

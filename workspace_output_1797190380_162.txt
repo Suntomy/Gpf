@@ -1,0 +1,45 @@
+  }
+
+  function renderTx() {
+    const accts = GP.accountsOf(me.id).map(function (a) { return a.no; });
+    let rows = GP.state.transactions.filter(function (t) {
+      return accts.indexOf(t.from) !== -1 || accts.indexOf(t.to) !== -1;
+    });
+    if (isMaster) rows = GP.state.transactions;
+    rows = rows.slice(0, 25);
+
+    document.getElementById("txBody").innerHTML = rows.map(function (t, i) {
+      const cls = t.status === "SUCCESS" ? "ok" : t.status === "PENDING" ? "warn" : "bad";
+      const sign = accts.indexOf(t.from) !== -1 ? "−" : "+";
+      return "<tr><td class='tiny'>" + U.fmtDate(t.ts) + "</td>" +
+        "<td class='mono tiny'>" + U.esc(t.ref) + "</td>" +
+        "<td>" + U.esc(t.type) + "</td>" +
+        "<td class='muted'>" + U.esc(t.narration || "—") + "</td>" +
+        "<td class='num " + (sign === "+" ? "green" : "red") + "'>" + sign + U.money(t.amount, t.currency) + "</td>" +
+        "<td><span class='badge " + cls + "'>" + t.status + "</span></td>" +
+        "<td><button class='btn btn-xs' onclick='GPBank.receipt(\"" + t.id + "\")'>Receipt</button></td></tr>";
+    }).join("") || "<tr><td colspan='7' class='empty'>No transactions yet</td></tr>";
+  }
+
+  function renderAccounts() {
+    const accts = GP.accountsOf(me.id);
+    document.getElementById("acctList").innerHTML = accts.map(function (a) {
+===
+      <div id="custHero"></div>
+      <div class="grid g4 mt3" id="bankStats"></div>
+      <div class="split mt3">
+        <div class="card">
+          <div class="card-h"><h3>Recent transactions</h3><button class="btn btn-sm btn-ghost" onclick="GPBank.exportStatement()">Export CSV</button></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Date</th><th>Reference</th><th>Type</th><th>Narration</th><th class="num">Amount</th><th>Status</th><th></th></tr></thead>
+              <tbody id="txBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>My accounts</h3><span class="badge gold">wallet-linked</span></div>
+          <div class="list" id="acctList"></div>
+        </div>
+      </div>
+    </section>

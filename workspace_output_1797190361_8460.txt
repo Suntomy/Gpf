@@ -1,0 +1,3 @@
+ok
+OK
+js/gp-portal.js:215:          '<div class="kv"><span>USD account number</span><b class="mono">' + U.esc(String(2000000000 + Number(cust.gpNo))) + '</b></div>' +

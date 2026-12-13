@@ -1,0 +1,3 @@
+Result: JS result: (undefined)
+---receipt---
+Result: JS result: GLOBAL PILGRIMCARD PAYMENT RECEIPTReferenceGP20261213905859Date / Time13 Dec 2026, 19:37CardholderOlawale AdeshinaCardVerve •••• 7476 · exp 06/28Account number1000000001Bank nameGlobal Pilgrim BankAccount ownerOlawale Abdul-ganiyu AdeshinaDirectionCard depositTOTAL₦5,000.00SEALED & SIGNED BY GLOBAL PILGRIM ENGINESTATUS: PENDING ADMINISTRATOR APPROVAL

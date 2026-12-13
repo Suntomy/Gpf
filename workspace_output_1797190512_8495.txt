@@ -1,0 +1,8 @@
+./outputs/workspace_output_1797190509_9962.txt
+---
+total 20
+drwxr-xr-x 4 user user 4096 Nov 20 03:29 .
+drwxr-xr-x 9 user user 4096 Dec 13 19:31 ..
+-rwxrwxr-x 1 user user 3188 Nov 20 03:28 run_all_hooks.py
+drwxr-xr-x 2 user user 4096 Nov 20 03:29 shutdown
+drwxr-xr-x 2 user user 4096 Nov 20 03:29 startup

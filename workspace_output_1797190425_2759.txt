@@ -1,0 +1,43 @@
+7:   registry, owner identity resolution, approvals, audit trail,
+51:     2. CURRENCIES, BANKS, CHART OF ACCOUNTS
+70:  GP.BANKS = [
+106:  GP.INTL_BANKS = [
+688:  /* Owner identity resolution — entering any owner credential returns the owner name */
+689:  GP.identity = {
+703:      const keys = GP.identity.ownerKeys();
+717:          message: "Verified Global Pilgrim owner identity"
+728:      return { match: false, name: null, message: "No identity record found" };
+746:    const b = GP.BANKS.find(function (x) { return x.code === code || x.nip === code; });
+---
+15:  B.boot = async function () {
+35:  function renderAll() {
+51:  function renderHero() {
+82:  function renderStats() {
+102:  function renderTx() {
+123:  function renderAccounts() {
+136:  function renderCustomers() {
+155:  function renderAccountsTable() {
+172:  function renderApprovals() {
+196:  B.decide = function (id, decision) {
+236:  function renderLedger() {
+262:  B.exportJournal = function () {
+273:  function fillBankSelects() {
+281:  function fillFromAccounts() {
+292:  function railFields() {
+346:  function feeFor(rail, amount, currency) {
+353:  function quoteFee() {
+367:  function bindTransfer() {
+392:  B.submitTransfer = function () {
+461:  function showReceipt(tx, extra) {
+467:  B.receipt = function (id) {
+472:  B.statement = function () {
+485:  B.exportStatement = function () {
+493:  B.showAddresses = function () {
+510:  B.credit = function (customerId) { adjust(customerId, "CREDIT"); };
+511:  B.debit = function (customerId) { adjust(customerId, "DEBIT"); };
+513:  function adjust(customerId, dir) {
+530:  B.doAdjust = function (customerId, dir) {
+550:  B.toggleFreeze = function (customerId) {
+557:  B.deposit = function () {
+576:  B.doDeposit = function () {
+593:  B.goTab = function (id) {

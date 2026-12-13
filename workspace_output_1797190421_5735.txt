@@ -1,0 +1,140 @@
+/* ============================================================
+   SECTION A — GLOBAL PILGRIM BANK  (gp-bank.js)
+   Core banking: overview, transfers, customers, accounts,
+   approvals, double-entry ledger, statements.
+   ============================================================ */
+(function (global) {
+  "use strict";
+  const GP = global.GP;
+  const U = GP.util;
+  const B = (global.GPBank = {});
+
+  let me = null;          /* viewing customer */
+  let isMaster = false;
+
+  B.boot = async function () {
+    await GP.init();
+    const s = GP.getSession();
+    if (!s) { location.replace("index.html?next=bank.html"); return; }
+
+    isMaster = s.role === "master";
+    me = isMaster ? GP.customer("CUS-0001") : GP.customer(s.customerId);
+    if (!me) { U.toast("Customer record missing", "err"); return; }
+
+    GP.shell.mount("bank.html", "Global Pilgrim Bank", "Section A · Core Banking");
+    GP.tabs("#bankTabs");
+
+    fillBankSelects();
+    bindTransfer();
+    renderAll();
+
+    GP.on("state:changed", function () { /* keep light */ });
+    GP.on("tx", renderAll);
+  };
+
+  function renderAll() {
+    renderHero();
+    renderStats();
+    renderTx();
+    renderAccounts();
+    renderCustomers();
+    renderAccountsTable();
+    renderApprovals();
+    renderLedger();
+    fillFromAccounts();
+    document.getElementById("aprCount").textContent = GP.approval.pending().length;
+  }
+
+  /* ---------------------------------------------------------
+     HERO
+     --------------------------------------------------------- */
+  function renderHero() {
+    const accts = GP.accountsOf(me.id);
+    const ngn = accts.find(function (a) { return a.currency === "NGN"; }) || { balance: 0, no: "—" };
+    const usd = accts.find(function (a) { return a.currency === "USD"; }) || { balance: 0 };
+    const hero = document.getElementById("custHero");
+    hero.innerHTML =
+      '<section class="balance-hero">' +
+      '<div class="row-between" style="align-items:flex-start">' +
+      "<div>" +
+      '<div class="bal-label">Available balance · ' + U.esc(me.name) + "</div>" +
+      '<div class="bal-amt">' + U.money(ngn.balance, "NGN") + "</div>" +
+      '<div class="bal-sub">Account ' + U.esc(ngn.no) + " · " + U.esc(me.kyc.level) + " · " + U.esc(me.status) + "</div>" +
+      '<div class="row mt2" style="gap:.45rem">' +
+      '<span class="badge ok"><span class="dot live"></span> Active</span>' +
+      '<span class="badge gold">' + U.esc(me.gpNo ? "GP" + me.gpNo : me.id) + "</span>" +
+      '<span class="badge info">USD ' + U.money(usd.balance, "USD") + "</span>" +
+      "</div></div>" +
+      '<div class="tr">' +
+      '<div class="bal-label">Wallet ID</div>' +
+      '<div class="mono" style="font-size:.95rem;margin-top:.2rem">' + U.esc(ngn.walletId || "—") + "</div>" +
+      '<div class="bal-label mt2">Receive address</div>' +
+      '<div class="mono tiny" style="max-width:230px;word-break:break-all">' + U.esc((ngn.addresses || {}).receive || "—") + "</div>" +
+      "</div></div>" +
+      '<div class="bal-actions">' +
+      '<button class="btn btn-gold btn-sm" onclick="GPBank.goTab(\'p-transfer\')">Send money</button>' +
+      '<button class="btn btn-sm" onclick="GPBank.deposit()">Deposit</button>' +
+      '<button class="btn btn-sm" onclick="GPBank.statement()">Statement</button>' +
+      '<button class="btn btn-sm btn-ghost" onclick="GPBank.showAddresses()">Addresses</button>' +
+      "</div></section>";
+  }
+
+  function renderStats() {
+    const accts = GP.accountsOf(me.id);
+    const txs = GP.state.transactions.filter(function (t) {
+      return accts.some(function (a) { return a.no === t.from || a.no === t.to; });
+    });
+    const inflow = txs.filter(function (t) { return accts.some(function (a) { return a.no === t.to; }); })
+      .reduce(function (s, t) { return s + Number(t.amount); }, 0);
+    const outflow = txs.filter(function (t) { return accts.some(function (a) { return a.no === t.from; }); })
+      .reduce(function (s, t) { return s + Number(t.amount); }, 0);
+    const stats = [
+      ["Accounts", accts.length, "multi-currency"],
+      ["Total inflow", U.money(inflow, "NGN"), txs.length + " transactions"],
+      ["Total outflow", U.money(outflow, "NGN"), "all channels"],
+      ["Pending approvals", GP.approval.pending().length, isMaster ? "awaiting your decision" : "awaiting admin"]
+    ];
+    document.getElementById("bankStats").innerHTML = stats.map(function (x) {
+      return '<div class="stat"><div class="k">' + x[0] + '</div><div class="v">' + x[1] + '</div><div class="d">' + x[2] + "</div></div>";
+    }).join("");
+  }
+
+  function renderTx() {
+    const accts = GP.accountsOf(me.id).map(function (a) { return a.no; });
+    let rows = GP.state.transactions.filter(function (t) {
+      return accts.indexOf(t.from) !== -1 || accts.indexOf(t.to) !== -1;
+    });
+    if (isMaster) rows = GP.state.transactions;
+    rows = rows.slice(0, 25);
+
+    document.getElementById("txBody").innerHTML = rows.map(function (t, i) {
+      const cls = t.status === "SUCCESS" ? "ok" : t.status === "PENDING" ? "warn" : "bad";
+      const sign = accts.indexOf(t.from) !== -1 ? "−" : "+";
+      return "<tr><td class='tiny'>" + U.fmtDate(t.ts) + "</td>" +
+        "<td class='mono tiny'>" + U.esc(t.ref) + "</td>" +
+        "<td>" + U.esc(t.type) + "</td>" +
+        "<td class='muted'>" + U.esc(t.narration || "—") + "</td>" +
+        "<td class='num " + (sign === "+" ? "green" : "red") + "'>" + sign + U.money(t.amount, t.currency) + "</td>" +
+        "<td><span class='badge " + cls + "'>" + t.status + "</span></td>" +
+        "<td><button class='btn btn-xs' onclick='GPBank.receipt(\"" + t.id + "\")'>Receipt</button></td></tr>";
+    }).join("") || "<tr><td colspan='7' class='empty'>No transactions yet</td></tr>";
+  }
+
+  function renderAccounts() {
+    const accts = GP.accountsOf(me.id);
+    document.getElementById("acctList").innerHTML = accts.map(function (a) {
+      return '<div class="list-item"><div class="avatar" style="width:32px;height:32px;font-size:.66rem;background:var(--grad-gold);color:#231a02">' +
+        a.currency.slice(0, 2) + "</div>" +
+        '<div class="t"><b>' + U.esc(a.label || a.currency) + "</b><span>" + U.esc(a.no) + " · " + U.esc(a.addresses.network) + "</span></div>" +
+        '<div class="tr"><b class="mono">' + U.money(a.balance, a.currency) + "</b><br><span class='badge " + (a.status === "ACTIVE" ? "ok" : "bad") + "'>" + a.status + "</span></div></div>";
+    }).join("");
+  }
+
+  /* ---------------------------------------------------------
+     CUSTOMERS (admin)
+     --------------------------------------------------------- */
+  function renderCustomers() {
+    if (!isMaster) return;
+    document.getElementById("custBody").innerHTML = GP.state.customers.map(function (c) {
+      const ngn = GP.accountsOf(c.id).find(function (a) { return a.currency === "NGN"; }) || { balance: 0 };
+      const st = c.status === "ACTIVE" ? "ok" : c.status === "FROZEN" ? "bad" : "mute";

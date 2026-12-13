@@ -1,0 +1,66 @@
+374:  GP.save = function (immediate) {
+375-    if (!GP.state) return;
+376-    GP.state.meta.updatedAt = U.now();
+377-    const write = function () {
+378-      try {
+379-        localStorage.setItem(GP.STORE_KEY, JSON.stringify(GP.state));
+380-      } catch (e) {
+381-        console.error("Save failed", e);
+382-        U.toast("Storage full — export a backup and clear old records", "err", 6000);
+383-      }
+384-    };
+385-    if (immediate) { clearTimeout(_saveTimer); write(); }
+386-    else { clearTimeout(_saveTimer); _saveTimer = setTimeout(write, 180); }
+387-    GP.emit("state:changed", GP.state);
+388-  };
+389-
+390-  GP.load = function () {
+391-    try {
+392-      const raw = localStorage.getItem(GP.STORE_KEY);
+393-      if (!raw) return null;
+394-      const s = JSON.parse(raw);
+395-      if (!s || !s.meta) return null;
+396-      return s;
+--
+635:  GP.init = async function () {
+636-    GP.state = GP.load();
+637-    if (!GP.state) {
+638-      GP.state = await GP.seed();
+639-      GP.save(true);
+640-    }
+641-    GP.migrate();
+642-    GP.emit("ready", GP.state);
+643-    return GP.state;
+644-  };
+645-
+646-  GP.migrate = function () {
+647-    const s = GP.state;
+648-    if (!s) return;
+649-    s.settings = s.settings || {};
+650-    if (!s.settings.totpSecret) s.settings.totpSecret = C.newTotpSecret();
+651-    s.integrations = s.integrations || {};
+652-    s.wallets = s.wallets || [];
+653-    s.folders = s.folders || [];
+654-    s.certificates = s.certificates || [];
+655-    s.messages = s.messages || [];
+656-    s.notifications = s.notifications || [];
+657-    s.approvals = s.approvals || [];
+--
+1392:  GP.boot = async function (opts) {
+1393-    const o = opts || {};
+1394-    await GP.init();
+1395-    const s = GP.getSession();
+1396-    if (opts.guard) {
+1397-      const g = GP.guard(opts.guard);
+1398-      if (!g) return null;
+1399-    }
+1400-    if (opts.active) GP.shell.mount(opts.guard === "master" ? opts.active : opts.active, opts.title || "", opts.crumb || "Global Pilgrim");
+1401-    if (GP.state.settings.maintenance && (GP.getSession() || {}).role !== "master") {
+1402-      document.body.innerHTML = '<div class="center" style="min-height:100vh;padding:2rem"><div class="card pad-lg tc"><h2>Maintenance Mode</h3><p class="muted">Global Pilgrim is temporarily offline for scheduled maintenance. Please try again shortly.</p></div></div>';
+1403-      return null;
+1404-    }
+1405-    return GP.state;
+1406-  };
+1407-
+1408-  global.GP = GP;
+1409-})(window);

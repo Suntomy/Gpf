@@ -1,0 +1,12 @@
+admin.html:7:<link rel="manifest" href="manifest.json">
+bank.html:7:<link rel="manifest" href="manifest.json">
+blockchain.html:7:<link rel="manifest" href="manifest.json">
+customer.html:7:<link rel="manifest" href="manifest.json">
+hub.html:7:<link rel="manifest" href="manifest.json">
+index.html:9:<link rel="manifest" href="manifest.json">
+media.html:7:<link rel="manifest" href="manifest.json">
+mining.html:7:<link rel="manifest" href="manifest.json">
+network.html:7:<link rel="manifest" href="manifest.json">
+security.html:7:<link rel="manifest" href="manifest.json">
+trading.html:7:<link rel="manifest" href="manifest.json">
+wallet.html:7:<link rel="manifest" href="manifest.json">

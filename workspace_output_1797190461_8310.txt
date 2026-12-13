@@ -1,0 +1,12 @@
+js/gp-auth.js:276:    let ngnNo = GP.nextAccountNo("NGN");
+js/gp-auth.js:277:    let usdNo = GP.nextAccountNo("USD");
+js/gp-auth.js:280:      ngnNo = GP.nextAccountNo("NGN"); usdNo = GP.nextAccountNo("USD"); guard++;
+js/gp-auth.js:282:    ngnNo = GP.util.acct10(ngnNo);
+js/gp-auth.js:283:    usdNo = GP.util.acct10(usdNo);
+js/gp-bank.js:410:        if (GP.isAcct(this.value)) B.cardVerify();
+js/gp-bank.js:716:    if (!GP.isAcct(d.acctNo)) {
+js/gp-bank.js:757:    if (!GP.isAcct(acct)) return U.toast("Account number must be exactly 10 digits", "err");
+js/gp-bank.js:775:    if (!GP.isAcct(d.acctNo)) return U.toast("Account number must be exactly 10 digits", "err");
+js/gp-core.js:898:  U.acct10 = function (n) {
+js/gp-core.js:903:  GP.isAcct = function (n) { return /^\d{10}$/.test(String(n || "")); };
+js/gp-core.js:904:  GP.nextAccountNo = function (currency) {

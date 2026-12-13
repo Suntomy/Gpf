@@ -1,0 +1,41 @@
+      const j = {
+        id: U.uid("JRN"),
+        ts: U.now(),
+        memo: memo,
+        entries: entries,
+        meta: meta || {}
+      };
+      GP.state.journals.unshift(j);
+      return j;
+    },
+    balanceOf: function (accountNo) {
+      let net = 0;
+      (GP.state.journals || []).forEach(function (j) {
+        (j.entries || []).forEach(function (e) {
+          if (String(e.account) === String(accountNo)) net += Number(e.dr || 0) - Number(e.cr || 0);
+        });
+      });
+      return net;
+    },
+    trialBalance: function () {
+      const map = {};
+      (GP.state.journals || []).forEach(function (j) {
+        (j.entries || []).forEach(function (e) {
+          const k = String(e.account);
+          map[k] = map[k] || { account: k, dr: 0, cr: 0 };
+          map[k].dr += Number(e.dr || 0);
+          map[k].cr += Number(e.cr || 0);
+        });
+      });
+      return Object.keys(map).map(function (k) {
+        return { account: k, dr: U.round(map[k].dr, 2), cr: U.round(map[k].cr, 2), net: U.round(map[k].dr - map[k].cr, 2) };
+      }).sort(function (a, b) { return a.account.localeCompare(b.account); });
+    }
+  };
+
+  /* Core money movement. from/to may be account numbers or COA codes. */
+  GP.transfer = function (opts) {
+    const o = opts || {};
+    const amount = U.round(Number(o.amount), 8);
+    if (!(amount > 0)) throw new Error("Amount must be greater than zero");
+    const fromAcct = GP.account(o.from);

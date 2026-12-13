@@ -1,0 +1,1 @@
+Result: JS result: {"kind":"CARD_DEPOSIT","status":"PENDING","by":"Olawale Abdul-ganiyu Adeshina","p":{"acct":"1000000001","bank":"Global Pilgrim Bank","owner":"Olawale Abdul-ganiyu Adeshina","amount":5000,"cardName":"Olawale Adeshina","cardLast4":"7476","exp":"06/28","brand":"Verve","cur":"NGN","dir":"IN"}}

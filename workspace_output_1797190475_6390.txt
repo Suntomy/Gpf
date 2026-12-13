@@ -1,0 +1,181 @@
+  }
+
+  /* ---------------------------------------------------------
+     POSITIONS
+     --------------------------------------------------------- */
+  function openPosition(side, notional, by, autoCloseSec) {
+    const price = PRICE[symbol];
+    const pos = {
+      id: U.uid("POS"),
+      symbol: symbol,
+      side: side,
+      entry: price,
+      notional: notional,
+      openedAt: U.now(),
+      autoCloseAt: autoCloseSec ? new Date(Date.now() + autoCloseSec * 1000).toISOString() : null,
+      peak: 0,
+      pnl: 0,
+      by: by || "MANUAL"
+    };
+    S().positions.push(pos);
+    GP.save();
+    logSignal(by || "MANUAL", side, symbol, price, "Position opened @" + price.toFixed(price < 10 ? 5 : 2));
+    renderAll();
+    return pos;
+  }
+
+  function pnlOf(pos) {
+    const price = PRICE[pos.symbol] || pos.entry;
+    const dir = pos.side === "LONG" ? 1 : -1;
+    return (price - pos.entry) / pos.entry * pos.notional * dir;
+  }
+
+  function closePosition(id, by) {
+    const idx = S().positions.findIndex(function (p) { return p.id === id; });
+    if (idx === -1) return;
+    const pos = S().positions[idx];
+    const pnl = U.round(pnlOf(pos), 2);
+    const exit = PRICE[pos.symbol];
+    pos.closedAt = U.now();
+    pos.exit = exit;
+    pos.pnl = pnl;
+    pos.closedBy = by || "MANUAL";
+
+    S().positions.splice(idx, 1);
+    S().closed.unshift(pos);
+    if (S().closed.length > 200) S().closed.length = 200;
+    S().profit = U.round(Number(S().profit) + pnl, 2);
+
+    if (pnl > 0) {
+      GP.transfer({
+        from: "4100", to: (GP.accountsOf(me.id).find(function (a) { return a.currency === "USD"; }) || {}).no || "1000000002",
+        amount: pnl, currency: "USD", type: "TRADE_PROFIT", channel: "TRADING",
+        narration: "Trading profit · " + pos.symbol + " " + pos.side, actor: me.name
+      });
+      GP.notify(me.id, "Trade profit", "Profit of $" + pnl.toFixed(2) + " banked from " + pos.symbol + ".", "ok");
+    }
+    GP.audit("TRADE_CLOSED", pos.symbol + " " + pos.side + " P&L " + pnl, me.name);
+    GP.save();
+    renderAll();
+    return pos;
+  }
+
+  function markPositions() {
+    let changed = false;
+    S().positions.forEach(function (p) {
+      p.pnl = U.round(pnlOf(p), 2);
+      if (p.pnl > p.peak) p.peak = p.pnl;
+      if (p.autoCloseAt && Date.now() > new Date(p.autoCloseAt).getTime()) {
+        closePosition(p.id, "AUTO_CLOSE");
+        changed = true;
+      }
+    });
+    if (changed) renderAll();
+    else renderOpen();
+  }
+
+  /* ---------------------------------------------------------
+     ROBOT
+     --------------------------------------------------------- */
+  function robotCfg() {
+    return {
+      window: Number(document.getElementById("robotWindow").value) || 6,
+      entry: Number(document.getElementById("robotEntry").value) || 0.05,
+      target: Number(document.getElementById("robotTarget").value) || 0.25,
+      size: Number(document.getElementById("robotSize").value) || 1000,
+      mode: document.getElementById("robotMode").value
+    };
+  }
+
+  function robotStep() {
+    const cfg = robotCfg();
+    const d6 = windowDelta(symbol, cfg.window);
+    const pos = S().positions.find(function (p) { return p.symbol === symbol; });
+
+    if (!pos) {
+      if (cfg.mode === "MANUAL") {
+        if (d6 > cfg.entry) logSignal("ROBOT", "SIGNAL_BUY", symbol, PRICE[symbol], "6s rise of " + d6.toFixed(3) + "% — manual mode, no order sent");
+        else if (d6 < -cfg.entry) logSignal("ROBOT", "SIGNAL_SELL", symbol, PRICE[symbol], "6s fall of " + d6.toFixed(3) + "% — manual mode, no order sent");
+        return;
+      }
+      if (d6 > cfg.entry) {
+        openPosition("LONG", cfg.size, "ROBOT", 0);
+        logSignal("ROBOT", "BUY", symbol, PRICE[symbol], "Market rose " + d6.toFixed(3) + "% across " + cfg.window + "s → bought");
+      } else if (d6 < -cfg.entry) {
+        openPosition("SHORT", cfg.size, "ROBOT", 0);
+        logSignal("ROBOT", "SELL", symbol, PRICE[symbol], "Market fell " + d6.toFixed(3) + "% across " + cfg.window + "s → sold short");
+      }
+      return;
+    }
+
+    /* exit logic */
+    const pnlPct = pnlOf(pos) / pos.notional * 100;
+    if (cfg.mode === "HUMAN_SENSE") {
+      /* profit stopped rising and market falling across the window → bank it */
+      if (pos.peak > 0 && pnlPct < pos.peak / pos.notional * 100 && d6 < 0) {
+        closePosition(pos.id, "ROBOT");
+        logSignal("ROBOT", "CLOSE", symbol, PRICE[symbol], "Profit peaked then fell " + d6.toFixed(3) + "% across " + cfg.window + "s → profit banked");
+      }
+    } else if (cfg.mode === "AUTOMATIC") {
+      if (pnlPct >= cfg.target) {
+        closePosition(pos.id, "ROBOT_TARGET");
+        logSignal("ROBOT", "CLOSE", symbol, PRICE[symbol], "Target " + cfg.target + "% reached → closed");
+      } else if (pnlPct <= -cfg.target) {
+        closePosition(pos.id, "ROBOT_STOP");
+        logSignal("ROBOT", "CLOSE", symbol, PRICE[symbol], "Stop " + cfg.target + "% hit → closed");
+      }
+    }
+  }
+
+  function logSignal(who, action, sym, price, note) {
+    S().signals.unshift({ ts: U.now(), who: who, action: action, symbol: sym, price: price, note: note });
+    if (S().signals.length > 120) S().signals.length = 120;
+    S().robot.signals = (S().robot.signals || 0) + 1;
+    GP.save();
+    renderSignals();
+  }
+
+  function startRobot(silent) {
+    S().robot.enabled = true;
+    S().robot.mode = document.getElementById("robotMode").value;
+    S().robot.startedAt = S().robot.startedAt || U.now();
+    GP.save();
+    document.getElementById("robotState").className = "badge ok";
+    document.getElementById("robotState").innerHTML = '<span class="dot live"></span> RUNNING';
+    document.getElementById("btnRobot").disabled = true;
+    if (!silent) { U.toast("Human-sense robot started", "ok"); GP.audit("ROBOT_START", "Trading robot started in " + S().robot.mode, me.name); }
+  }
+
+  function stopRobot() {
+    S().robot.enabled = false;
+    GP.save();
+    document.getElementById("robotState").className = "badge mute";
+    document.getElementById("robotState").textContent = "OFF";
+    document.getElementById("btnRobot").disabled = false;
+    U.toast("Robot stopped", "warn");
+    GP.audit("ROBOT_STOP", "Trading robot stopped", me.name);
+  }
+
+  /* ---------------------------------------------------------
+     RENDER
+     --------------------------------------------------------- */
+  function renderAll() {
+    renderStats();
+    renderOpen();
+    renderClosed();
+    renderSignals();
+    renderCapital();
+    document.getElementById("profitBal").textContent = U.money(S().profit, "USD");
+  }
+
+  function renderStats() {
+    const open = S().positions;
+    const exp = open.reduce(function (a, p) { return a + p.notional; }, 0);
+    const upnl = open.reduce(function (a, p) { return a + (p.pnl || 0); }, 0);
+    const stats = [
+      ["Capital", U.money(S().capital, "USD"), "buying power"],
+      ["Profit balance", U.money(S().profit, "USD"), "withdrawable"],
+      ["Open exposure", U.money(exp, "USD"), open.length + " positions"],
+      ["Unrealised P&L", (upnl >= 0 ? "+" : "") + U.money(upnl, "USD"), "live mark-to-market"]
+    ];
+    document.getElementById("tradeStats").innerHTML = stats.map(function (x) {

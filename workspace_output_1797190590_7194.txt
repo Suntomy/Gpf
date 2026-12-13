@@ -1,0 +1,8 @@
+=== BROWSER STATE ===
+URL: http://127.0.0.1:8090/bank.html
+Title: Global Pilgrim Bank — Core Banking
+Result: ERROR: execute_js failed — Error: Page.evaluate: ReferenceError: U is not defined
+    at eval (eval at evaluate (:302:30), <anonymous>:1:233)
+    at eval (<anonymous>)
+    at UtilityScript.evaluate (<anonymous>:302:30)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)

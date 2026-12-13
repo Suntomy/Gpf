@@ -1,0 +1,2 @@
+Result: JS result: saved
+Result: JS result: {"acct":"1000000002","owner":"Olawale Abdul-ganiyu Adeshina","amt":"7500","state":"manual entry"}

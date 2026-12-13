@@ -1,0 +1,31 @@
+75:      '<button class="btn btn-gold btn-sm" onclick="GPBank.goTab(\'p-transfer\')">Send money</button>' +
+76:      '<button class="btn btn-sm" onclick="GPBank.deposit()">Deposit</button>' +
+77:      '<button class="btn btn-sm" onclick="GPBank.statement()">Statement</button>' +
+78:      '<button class="btn btn-sm btn-ghost" onclick="GPBank.showAddresses()">Addresses</button>' +
+119:        "<td><button class='btn btn-xs' onclick='GPBank.receipt(\"" + t.id + "\")'>Receipt</button></td></tr>";
+148:        "<button class='btn btn-xs' onclick='GPBank.credit(\"" + c.id + "\")'>Credit</button>" +
+149:        "<button class='btn btn-xs btn-ghost' onclick='GPBank.debit(\"" + c.id + "\")'>Debit</button>" +
+150:        "<button class='btn btn-xs " + (c.status === "FROZEN" ? "btn-ok" : "btn-danger") + "' onclick='GPBank.toggleFreeze(\"" + c.id + "\")'>" +
+189:          ? '<button class="btn btn-ok btn-sm" onclick="GPBank.decide(\'' + a.id + '\',\'APPROVED\')">Approve &amp; pay</button>' +
+190:            '<button class="btn btn-danger btn-sm" onclick="GPBank.decide(\'' + a.id + '\',\'REJECTED\')">Reject</button>'
+191:          : '<span class="badge mute">awaiting administrator</span>') +
+381:        : '<div class="alert bad">' + U.esc(r.message || "Not found") + "</div>";
+388:        : '<div class="alert bad mt1">No identity record found</div>';
+415:          from: from.no, to: dest.no, amount: amount, currency: from.currency,
+416:          narration: narration, type: "TRANSFER", channel: "INTERNAL",
+417:          actor: me.name, meta: { receiverName: GP.customer(dest.customerId).name }
+428:          from: from.no, to: "2100", amount: amount, currency: from.currency,
+429:          narration: narration, type: "TRANSFER", channel: rail, status: "PENDING",
+430:          actor: me.name, ref: ref,
+431:          meta: { receiverName: benName, destination: toAcct }
+436:          ref: ref, from: from.no, amount: amount, currency: from.currency,
+437:          receiverName: benName || "External beneficiary",
+438:          destination: toAcct, rail: rail, narration: narration,
+439:          customerId: me.id, fee: fee,
+440:          bank: rail === "NIP" ? GP.bankName((document.getElementById("nipBank") || {}).value) :
+481:      '<button class="btn btn-sm" onclick="GPBank.exportStatement()">Download CSV</button>' +
+527:      '<button class="btn ' + (dir === "CREDIT" ? "btn-ok" : "btn-danger") + ' btn-sm" onclick="GPBank.doAdjust(\'' + customerId + '\',\'' + dir + '\')">Post ' + dir.toLowerCase() + "</button>");
+573:      '<button class="btn btn-gold btn-sm" onclick="GPBank.doDeposit()">Submit deposit</button>');
+583:      to: acct.no, amount: amt, currency: acct.currency, rail: method,
+584:      destination: acct.no, receiverName: me.name, customerId: me.id,
+585:      narration: "Deposit via " + method + (ref ? " · " + ref : ""), ref: U.ref()

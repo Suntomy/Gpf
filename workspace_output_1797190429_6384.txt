@@ -1,0 +1,83 @@
+  function fillBankSelects() {
+    const opts = GP.BANKS.map(function (b) {
+      return '<option value="' + b.code + '">' + U.esc(b.name) + " (" + b.nip + ")</option>";
+    }).join("");
+    document.getElementById("enqBank").innerHTML = opts;
+    document.getElementById("enqBank").value = "044";
+  }
+
+  function fillFromAccounts() {
+    const sel = document.getElementById("fromAcct");
+    if (!sel) return;
+    const accts = GP.accountsOf(me.id);
+    const cur = sel.value;
+    sel.innerHTML = accts.map(function (a) {
+      return '<option value="' + a.no + '">' + U.esc(a.label || a.currency) + " — " + U.money(a.balance, a.currency) + " (" + a.no + ")</option>";
+    }).join("");
+    if (cur && accts.some(function (a) { return a.no === cur; })) sel.value = cur;
+  }
+
+  function railFields() {
+    const rail = document.getElementById("rail").value;
+    const host = document.getElementById("railFields");
+    if (rail === "INTERNAL") {
+      host.innerHTML =
+        '<div class="field"><label>Recipient Global Pilgrim account</label>' +
+        '<input id="toAcct" inputmode="numeric" placeholder="1000001010" maxlength="12">' +
+        '<div class="hint">Instant, free, settles in the same ledger.</div></div>' +
+        '<div id="toName" class="alert ok tiny mb2 hide"></div>';
+=== TAIL ===
+  B.toggleFreeze = function (customerId) {
+    if (!isMaster) return;
+    const st = GP.auth.freeze(customerId, "Administrative control from bank console");
+    U.toast("Account " + st.toLowerCase(), st === "FROZEN" ? "warn" : "ok");
+    renderAll();
+  };
+
+  B.deposit = function () {
+    const accts = GP.accountsOf(me.id);
+    const body =
+      '<div class="alert info tiny mb2">Deposits are credited only after the administrator confirms receipt. ' +
+      "The Global Pilgrim Engine API is the primary gateway; NOWPayments, BTCPay, Cryptomus and Binance Pay are fallbacks.</div>" +
+      '<div class="field"><label>Destination account</label><select id="depAcct">' +
+      accts.map(function (a) { return '<option value="' + a.no + '">' + a.currency + " — " + a.no + "</option>"; }).join("") +
+      "</select></div>" +
+      '<div class="field"><label>Amount</label><input id="depAmt" inputmode="decimal" placeholder="0.00"></div>' +
+      '<div class="field"><label>Method</label><select id="depMethod">' +
+      ["Global Pilgrim Engine (primary)", "Bank transfer (NIP)", "Card", "USDT BEP20", "USDT TRC20", "Bitcoin", "Binance Pay", "Western Union", "PayPal"]
+        .map(function (m) { return "<option>" + m + "</option>"; }).join("") +
+      "</select></div>" +
+      '<div class="field"><label>Reference / hash (optional)</label><input id="depRef" class="mono" placeholder="Tx hash or teller reference"></div>';
+    GP.modal.html("Deposit request", body,
+      '<button class="btn btn-ghost btn-sm" onclick="GP.modal.close(\'gp-dyn-modal\')">Cancel</button>' +
+      '<button class="btn btn-gold btn-sm" onclick="GPBank.doDeposit()">Submit deposit</button>');
+  };
+
+  B.doDeposit = function () {
+    const acct = GP.account(document.getElementById("depAcct").value);
+    const amt = GP.parseAmount(document.getElementById("depAmt").value);
+    const method = document.getElementById("depMethod").value;
+    const ref = document.getElementById("depRef").value.trim();
+    if (!acct || !(amt > 0)) return U.toast("Enter a valid amount", "err");
+    GP.approval.create("DEPOSIT", {
+      to: acct.no, amount: amt, currency: acct.currency, rail: method,
+      destination: acct.no, receiverName: me.name, customerId: me.id,
+      narration: "Deposit via " + method + (ref ? " · " + ref : ""), ref: U.ref()
+    }, me.name);
+    GP.audit("DEPOSIT_REQUEST", U.money(amt, acct.currency) + " via " + method, me.name);
+    U.toast("Deposit submitted — credited after administrator confirmation", "warn", 5000);
+    GP.modal.close("gp-dyn-modal");
+    renderAll();
+  };
+
+  B.goTab = function (id) {
+    document.querySelectorAll(".tab").forEach(function (t) {
+      t.classList.toggle("active", t.getAttribute("data-tab") === id);
+    });
+    document.querySelectorAll(".panel").forEach(function (p) { p.classList.remove("active"); });
+    const p = document.getElementById(id);
+    if (p) p.classList.add("active");
+  };
+
+  document.addEventListener("DOMContentLoaded", B.boot);
+})(window);

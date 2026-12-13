@@ -1,0 +1,6 @@
+=== BROWSER STATE ===
+URL: http://127.0.0.1:8090/bank.html
+Title: Global Pilgrim Bank — Core Banking
+Result: JS result: {"GPBank":"object","GP":"object","cardVerify":"function","cardPay":"function","toggleVault":"function","isAcct":"function","nextAcct":"function","unlocked":0,"ownerName":{"match":true,"owner":true,"name":"Olawale Abdul-ganiyu Adeshina","alias":"Adegan95","gpNo":"00000001","serial":"GP00000001","tier":3,"message":"Verified Global Pilgrim owner identity"},"acctTest":[true,false],"next":"1000000008","pwa":"object"}
+
+Interactive elements (26):

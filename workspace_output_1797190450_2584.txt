@@ -1,0 +1,2 @@
+patched 49391
+BANK JS OK

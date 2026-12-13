@@ -1,0 +1,9 @@
+=== BROWSER STATE ===
+URL: http://127.0.0.1:8090/bank.html
+Title: Global Pilgrim Bank — Core Banking
+Result: Clicked: [18]
+
+=== BROWSER STATE ===
+URL: http://127.0.0.1:8090/bank.html
+Title: Global Pilgrim Bank — Core Banking
+Result: JS result: (undefined)

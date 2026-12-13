@@ -1,0 +1,13 @@
+11:  const A = (GP.auth = {});
+83:  A.totpUri = function () {
+84:    const secret = GP.state.settings.totpSecret;
+86:    return "otpauth://totp/" + label + "?secret=" + secret + "&issuer=Global%20Pilgrim&algorithm=SHA1&digits=6&period=30";
+90:    return GP.crypto.totp(GP.state.settings.totpSecret);
+97:  A.verifyTotp = async function (code) {
+98:    return GP.crypto.verifyTotp(GP.state.settings.totpSecret, code);
+132:    if (s.totpEnabled) {
+133:      const valid = await A.verifyTotp(o.totp);
+136:        return { ok: false, step: "totp", message: "Authenticator code is invalid or expired. Codes rotate every 30 seconds." };
+146:      totp: !!s.totpEnabled,
+268:      pin: String(d.pin || "").slice(0, 4) || "0000",
+363:    const ok = await A.verifyTotp(code);
